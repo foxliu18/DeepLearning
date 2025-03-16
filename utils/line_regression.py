@@ -1,12 +1,23 @@
 import numpy as np
-
+from feature import prepare_for_train
 
 class LineRegression:
 
-    def __init__(self):
-        self.data = None
-        self.theta = None
-        self.labels = None
+    def __init__(self, data, labels, polynomial_degree = 0, sinusoid_degree = 0, normalize_data = 0):
+        (data_processed,
+         feature_mean,
+         feature_deviation) = prepare_for_train(data, labels, polynomial_degree, sinusoid_degree, normalize_data)
+        self.data = data_processed
+        self.feature_mean = feature_mean
+        self.feature_deviation = feature_deviation
+
+        self.labels = labels
+        self.polynomial = polynomial_degree
+        self.sinusoid_degree = sinusoid_degree
+        self.normalize_data = normalize_data
+
+        num_feature = self.data.shape[1]
+        self.theta = np.zeros((num_feature,1))
 
     def train(self, alpha, num_iterations = 500):
         cost_history = self.gradient_descent(alpha, num_iterations)
@@ -38,3 +49,7 @@ class LineRegression:
     def hypothesis(self, data, theta):
         predictions = np.dot(data, theta)
         return predictions
+
+    def get_cost(self, data, labels):
+        data_processed = self.prepare_for_train(data, self.polynomial, self.sinusoid_degree, self.normalize_data)[0]
+        return self.cost_function(data_processed, labels)
