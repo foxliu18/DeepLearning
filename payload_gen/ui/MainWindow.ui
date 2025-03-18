@@ -29,71 +29,6 @@
       </property>
       <widget class="QWidget" name="page">
        <layout class="QGridLayout" name="gridLayout_2">
-        <item row="0" column="5">
-         <widget class="QLineEdit" name="local_port_lineEdit">
-          <property name="minimumSize">
-           <size>
-            <width>71</width>
-            <height>31</height>
-           </size>
-          </property>
-          <property name="maximumSize">
-           <size>
-            <width>71</width>
-            <height>31</height>
-           </size>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="3">
-         <widget class="QLineEdit" name="group_port_lineEdit">
-          <property name="minimumSize">
-           <size>
-            <width>71</width>
-            <height>31</height>
-           </size>
-          </property>
-          <property name="maximumSize">
-           <size>
-            <width>71</width>
-            <height>31</height>
-           </size>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="4">
-         <widget class="QLabel" name="local_port_label">
-          <property name="minimumSize">
-           <size>
-            <width>91</width>
-            <height>31</height>
-           </size>
-          </property>
-          <property name="font">
-           <font>
-            <family>Source Code Pro</family>
-            <pointsize>12</pointsize>
-            <italic>false</italic>
-           </font>
-          </property>
-          <property name="text">
-           <string>本地端口</string>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="5">
-         <spacer name="horizontalSpacer">
-          <property name="orientation">
-           <enum>Qt::Horizontal</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>68</width>
-            <height>20</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
         <item row="0" column="0">
          <widget class="QLabel" name="group_ip_label">
           <property name="font">
@@ -107,9 +42,6 @@
            <string>组播地址</string>
           </property>
          </widget>
-        </item>
-        <item row="1" column="0" colspan="8">
-         <widget class="QWidget" name="widget" native="true"/>
         </item>
         <item row="0" column="1">
          <widget class="QLineEdit" name="group_ip_lineEdit">
@@ -150,16 +82,55 @@
           </property>
          </widget>
         </item>
-        <item row="2" column="7">
-         <widget class="QPushButton" name="pushButton">
+        <item row="0" column="3">
+         <widget class="QLineEdit" name="group_port_lineEdit">
           <property name="minimumSize">
            <size>
-            <width>100</width>
+            <width>71</width>
             <height>31</height>
            </size>
           </property>
+          <property name="maximumSize">
+           <size>
+            <width>71</width>
+            <height>31</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="4">
+         <widget class="QLabel" name="local_port_label">
+          <property name="minimumSize">
+           <size>
+            <width>91</width>
+            <height>31</height>
+           </size>
+          </property>
+          <property name="font">
+           <font>
+            <family>Source Code Pro</family>
+            <pointsize>12</pointsize>
+            <italic>false</italic>
+           </font>
+          </property>
           <property name="text">
-           <string>发送</string>
+           <string>本地端口</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="5">
+         <widget class="QLineEdit" name="local_port_lineEdit">
+          <property name="minimumSize">
+           <size>
+            <width>71</width>
+            <height>31</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>71</width>
+            <height>31</height>
+           </size>
           </property>
          </widget>
         </item>
@@ -179,6 +150,35 @@
           </property>
           <property name="text">
            <string>连接</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1" colspan="6">
+         <widget class="QListWidget" name="listWidget"/>
+        </item>
+        <item row="2" column="4">
+         <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>68</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item row="2" column="6">
+         <widget class="QPushButton" name="pushButton">
+          <property name="minimumSize">
+           <size>
+            <width>100</width>
+            <height>31</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>发送</string>
           </property>
          </widget>
         </item>
@@ -224,7 +224,7 @@
      <x>0</x>
      <y>0</y>
      <width>889</width>
-     <height>26</height>
+     <height>37</height>
     </rect>
    </property>
   </widget>
