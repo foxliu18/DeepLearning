@@ -32,6 +32,7 @@ class MainController(QMainWindow):
         self.multicast.setup_send()
 
     def closeEvent(self, event):
-        self.multicast.stop_receiving()
+        if self.multicast is not None:
+            self.multicast.stop_receiving()
 
 

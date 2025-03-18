@@ -52,6 +52,10 @@ class MulticastTool:
 
     # 停止接收线程
     def stop_receiving(self):
+        if self.receive_thread is None:
+            return
+        self.running = False
+        self.receive_thread.join()
         self.receive_socket.close()
         self.running = False
         self.receive_thread.join()
