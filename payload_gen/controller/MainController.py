@@ -1,7 +1,7 @@
 from PyQt5.QtWidgets import QMainWindow
-from gc_system.utils.MulticastTool import MulticastTool
+from payload_gen.utils.MulticastTool import MulticastTool
 
-from gc_system.ui.MainWindow_ui import Ui_MainWindow
+from payload_gen.ui.MainWindow_ui import Ui_MainWindow
 class MainController(QMainWindow):
     def __init__(self):
         super().__init__()

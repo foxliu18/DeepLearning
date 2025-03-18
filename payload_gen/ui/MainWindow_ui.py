@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'D:\code\DeepLearning\gc_system\ui/MainWindow.ui'
+# Form implementation generated from reading ui file 'D:\code\DeepLearning\payload_gen\ui/MainWindow.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.11
 #

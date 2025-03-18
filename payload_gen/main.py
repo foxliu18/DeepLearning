@@ -1,7 +1,7 @@
 import sys
 
 from PyQt5 import QtWidgets
-from gc_system.controller.MainController import MainController
+from payload_gen.controller.MainController import MainController
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)  # 创建一个QApplication，即将开发的软件app
     mainWindow = MainController()
