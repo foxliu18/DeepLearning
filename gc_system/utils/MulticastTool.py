@@ -51,8 +51,14 @@ class MulticastTool:
 
     # 停止接收线程
     def stop_receiving(self):
+        self.receive_socket.close()
         self.running = False
         self.receive_thread.join()
+        self.send_socket.close()
+
+    def stop_sending(self):
+        if self.send_socket:
+            self.send_socket.close()
 
 # Qt 线程类，用于异步执行接收操作
 class ReceiverThread(QThread):
@@ -68,57 +74,4 @@ class ReceiverThread(QThread):
             message, _ = self.multicast_tool.receive_socket.recvfrom(1024)
             self.message_received.emit(message.decode('utf-8'))
 
-# 主窗口
-class MainWindow(QWidget):
-    def __init__(self):
-        super().__init__()
-
-        self.setWindowTitle("Multicast Tool")
-        self.setGeometry(100, 100, 600, 400)
-
-        self.layout = QVBoxLayout()
-
-        self.text_edit = QTextEdit(self)
-        self.text_edit.setReadOnly(True)
-        self.layout.addWidget(self.text_edit)
-
-        self.send_button = QPushButton("Send Message", self)
-        self.send_button.clicked.connect(self.on_send_message)
-        self.layout.addWidget(self.send_button)
-
-        self.stop_button = QPushButton("Stop Receiving", self)
-        self.stop_button.clicked.connect(self.on_stop_receiving)
-        self.layout.addWidget(self.stop_button)
-
-        self.setLayout(self.layout)
-
-        self.group_ip = '224.0.0.1'
-        self.dest_port = 12345
-        self.multicast_tool = MulticastTool(self.group_ip,  self.dest_port, self.dest_port)
-
-        # 设置发送和接收
-        self.multicast_tool.setup_receive()
-        self.multicast_tool.setup_send()
-
-        # 设置接收线程
-        self.receiver_thread = ReceiverThread(self.multicast_tool)
-        self.receiver_thread.message_received.connect(self.display_received_message)
-
-    # 发送消息
-    def on_send_message(self):
-        message = "Hello Multicast!"
-        self.multicast_tool.send_message(message)
-        self.text_edit.append(f"Sent: {message}")
-
-    # 停止接收
-    def on_stop_receiving(self):
-        self.multicast_tool.stop_receiving()
-
-    # 显示接收到的消息
-    def display_received_message(self, message):
-        self.text_edit.append(f"Received: {message}")
-
-    def closeEvent(self, event):
-        self.multicast_tool.stop_receiving()
-        event.accept()
 

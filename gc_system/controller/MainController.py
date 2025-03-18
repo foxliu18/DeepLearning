@@ -18,8 +18,11 @@ class MainController(QMainWindow):
         self.ui.pushButton.clicked.connect(self.send_msg)
         self.ui.conn_pBtn.clicked.connect(self.initMulticast)
 
-    def send_msg(self, msg):
-        self.multicast.send_message(msg)
+    def send_msg(self):
+        if self.multicast is None:
+            print("Multicast not initialized")
+            return
+        self.multicast.send_message("hello msg")
 
     def initMulticast(self):
         self.group_ip = self.ui.group_ip_lineEdit.text()
@@ -27,8 +30,6 @@ class MainController(QMainWindow):
         self.bind_port = int(self.ui.local_port_lineEdit.text())
         self.multicast = MulticastTool(self.group_ip, self.group_port, self.bind_port)
         self.multicast.setup_send()
-        self.multicast.setup_receive()
-        self.multicast.start_receiving()
 
     def closeEvent(self, event):
         self.multicast.stop_receiving()
