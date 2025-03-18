@@ -8,6 +8,7 @@ from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QPushButton, QTe
 # 组播工具类
 class MulticastTool:
     def __init__(self, group_ip, group_port, bind_port):
+        self.receive_thread = None
         self.group_ip = group_ip
         self.bind_port = bind_port
         self.group_port = group_port
