@@ -1,4 +1,5 @@
 import xml.etree.ElementTree as ET
+from payload_gen.entity.NodeEntity import PackageNode, MessageNode, DataNode, SubDataNode
 
 class XMLParse:
     def __init__(self, file_name):
@@ -8,9 +9,27 @@ class XMLParse:
         self.tele_package = None
         self.variable_data = []
         self.labels = []
+        self.package_list = []
 
     def parse_xml(self, note_str):
         for package in self.root.findall('package'):
+            package_node = PackageNode()
+            package_node.__dict__.update(package.attrib)
+            for message in package.findall('message'):
+                message_node = MessageNode()
+                message_node.__dict__.update(message.attrib)
+                for data in message.findall('data'):
+                    data_node = DataNode()
+                    data_node.__dict__.update(data.attrib)
+                    if data_node.type == 'struct' or data_node.type == 'enum':
+                        for sub_data in data.findall('data'):
+                            sub_data_node = SubDataNode()
+                            sub_data_node.__dict__.update(sub_data.attrib)
+                            data_node.sub_data_list.append(sub_data_node)
+                    message_node.data_list.append(data_node)
+                package_node.message_list.append(message_node)
+            self.package_list.append(package_node)
+
             if package.attrib['note'] == note_str:
                 self.tele_package = package
 
