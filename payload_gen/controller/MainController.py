@@ -1,8 +1,12 @@
-from PyQt5.QtWidgets import QMainWindow, QListWidgetItem
-from payload_gen.utils.MulticastTool import MulticastTool
-from payload_gen.ui.ItemWidget_ui import Ui_Item_Form
-
+from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 from payload_gen.ui.MainWindow_ui import Ui_MainWindow
+
+from payload_gen.utils.XMLParse import XMLParse
+from payload_gen.utils.MulticastTool import MulticastTool
+from payload_gen.controller.InputWidget import InputWidget
+from payload_gen.controller.PackageSelectDialog import PackageSelectDialog
+
+
 class MainController(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -12,12 +16,22 @@ class MainController(QMainWindow):
         self.group_ip = ''
         self.group_port = 0
         self.bind_port = 0
+        self.itemList = []
+
+        self.filePath = ''
+
+        self.xml_parser = None
+
+        self.__init_widget__()
+
+    def __init_widget__(self):
         self.ui.group_ip_lineEdit.setText("225.0.0.22")
         self.ui.group_port_lineEdit.setText("6062")
         self.ui.local_port_lineEdit.setText("6064")
 
         self.ui.pushButton.clicked.connect(self.send_msg)
         self.ui.conn_pBtn.clicked.connect(self.initMulticast)
+        self.ui.action_add_file.triggered.connect(self.open_file_dialog)
 
     def send_msg(self):
         if self.multicast is None:
@@ -42,13 +56,52 @@ class MainController(QMainWindow):
             self.multicast.stop_receiving()
 
     def get_byte_msg_to_send(self):
-        item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
-        widget = Ui_Item_Form().widget  # 创建自定义的输入框组件
-
-        item.setSizeHint(widget.sizeHint())  # 设置行高
-        self.list_widget.addItem(item)  # 添加项
-        self.list_widget.setItemWidget(item, widget)  # 设置项的自定义组件
-
         byteArray = bytearray()
-
+        byteArray.extend(self.group_port.to_bytes(2, byteorder='little'))
+        byteArray.extend(self.bind_port.to_bytes(2, byteorder='little'))
         return byteArray
+
+    def add_item_to_list(self):
+        item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
+        widget = InputWidget()  # 创建自定义的输入框组件
+        item.setSizeHint(widget.sizeHint())  # 设置行高
+        self.ui.listWidget.addItem(item)  # 添加项
+        self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
+        self.itemList.append(item)
+    def open_file_dialog(self):
+        # 打开文件选择对话框
+        file_path, _ = QFileDialog.getOpenFileName(
+            self,
+            "选择文件",
+            "",  # 起始目录 (空字符串表示当前目录)
+            "所有文件 (*.*);;文本文件 (*.txt);;Python 文件 (*.py)"  # 文件类型过滤器
+        )
+
+        if file_path:
+            self.filePath = file_path
+            self.ui.state_textBrowser.append("打开文件: " + file_path)
+        else:
+            self.ui.state_textBrowser.append("文件不存在")
+
+        self.xml_parser = XMLParse(file_path)
+        packages = self.xml_parser.get_all_package()
+
+        dialog = PackageSelectDialog(packages)
+        dialog.packageSelected.connect(self.receive_checked_package )
+        dialog.exec_()
+
+
+    def receive_checked_package(self, package_dict):
+        """
+        接受dialog返回选的package，根据选中的package获取message中的变量，
+        根据获取data标签制作ListWidget内容
+        """
+        if package_dict is None:
+            return
+        self.xml_parser.parse_xml(package_dict['note'])
+        self.xml_parser.findAllVariable('message')
+        data_info = self.xml_parser.variableInfo()
+        for item in data_info:
+            self.ui.state_textBrowser.append("选中的包: " + str(item))
+
+

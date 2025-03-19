@@ -32,7 +32,10 @@ class MulticastTool:
 
     # 发送组播消息
     def send_message(self, message):
-        self.send_socket.sendto(message.encode('utf-8'), (self.group_ip, self.group_port))
+        if isinstance(message, bytearray):
+            self.send_socket.sendto(message, (self.group_ip, self.group_port))
+        else:
+            self.send_socket.sendto(message.encode('utf-8'), (self.group_ip, self.group_port))
 
     # 接收组播消息
     def receive_message(self):

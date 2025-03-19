@@ -22,9 +22,18 @@ class XMLParse:
                 # print("int16_t _" + data.attrib['name'] + " = 0 ;     //" + data.attrib['note'])
                 # print("_vc_bit_data.RegisterInput(\""+ data.attrib['name']+"\", _"+data.attrib['name']+");")
 
+    def get_all_package(self):
+        packages = []
+        for package in self.root.findall('package'):
+            packages.append(package.attrib)
+
+        return packages
 
     def variableInfo(self):
+        var_info = []
         for data in self.variable_data:
-            print(data.attrib['name'])
+            var_info.append(data.attrib)
             for term in data.findall('data'):
-                print(term.attrib)
+                pass
+
+        return var_info
