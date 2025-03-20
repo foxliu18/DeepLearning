@@ -106,10 +106,23 @@ class MainController(QMainWindow):
             return
 
         self.xml_parser.find_all_variable_from_message()
+        self.fill_package_ui(package_node)
         messages_info = self.xml_parser.package_dict[package_node.id].message_list
-        for item in messages_info:
-            print("选中的message: " + str(item.__dict__))
-            for data in item.data_list:
-                print("    data: " + str(data.__dict__))
 
 
+    def fill_package_ui(self, package_node):
+        self.ui.package_id_lineEdit.setText(package_node.id)
+        self.ui.package_note_lineEdit.setText(package_node.note)
+        self.ui.msg_id_lineEdit.setText(package_node.message_list[0].id)
+        self.ui.msg_size_lineEdit.setText(package_node.message_list[0].size)
+        self.create_input_widget(package_node.message_list[0])
+
+    def create_input_widget(self, message):
+
+        for data in message.data_list:
+            item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
+            widget = InputWidget(data)  # 创建自定义的输入框组件
+            item.setSizeHint(widget.sizeHint())  # 设置行高
+            self.ui.listWidget.addItem(item)  # 添加项
+            self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
+            self.itemList.append(item)
