@@ -1,5 +1,7 @@
 from PyQt5.QtCore import pyqtSignal
 from PyQt5.QtWidgets import QDialog, QWidget, QCheckBox, QLabel, QHBoxLayout, QListWidgetItem, QRadioButton
+
+from payload_gen.entity.NodeEntity import PackageNode
 from payload_gen.ui.packageSelt_ui import Ui_select_Dialog
 
 class PackageInfoWidget(QWidget):
@@ -9,9 +11,9 @@ class PackageInfoWidget(QWidget):
         self.chk_box = QCheckBox(self)
         self.chk_box.setMaximumWidth(50)
         self.package_label = QLabel(self)
-        self.package_label.setText(package_item['note'])
+        self.package_label.setText(package_item.note)
         self.package_rw = QLabel(self)
-        self.package_rw.setText(package_item['rw'])
+        self.package_rw.setText(package_item.rw)
         self.package_rw.setMaximumWidth(20)
         layout = QHBoxLayout(self)  # 水平布局
         self.chk_box.setDisabled(True)
@@ -23,7 +25,7 @@ class PackageInfoWidget(QWidget):
 
 class PackageSelectDialog(QDialog):
     # 定义一个信号
-    packageSelected = pyqtSignal(dict)
+    packageSelected = pyqtSignal(PackageNode)
     def __init__(self, package_list):
         super().__init__()
         self.ui = Ui_select_Dialog()

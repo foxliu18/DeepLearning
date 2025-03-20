@@ -1,4 +1,8 @@
+import threading
+
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
+from pyexpat.errors import messages
+
 from payload_gen.ui.MainWindow_ui import Ui_MainWindow
 
 from payload_gen.utils.XMLParse import XMLParse
@@ -83,7 +87,9 @@ class MainController(QMainWindow):
         else:
             self.ui.state_textBrowser.append("文件不存在")
 
+        ## 解析xml文件
         self.xml_parser = XMLParse(file_path)
+        self.xml_parser.parse_xml()
         packages = self.xml_parser.get_all_package()
 
         dialog = PackageSelectDialog(packages)
@@ -91,17 +97,19 @@ class MainController(QMainWindow):
         dialog.exec_()
 
 
-    def receive_checked_package(self, package_dict):
+    def receive_checked_package(self, package_node):
         """
         接受dialog返回选的package，根据选中的package获取message中的变量，
         根据获取data标签制作ListWidget内容
         """
-        if package_dict is None:
+        if package_node is None:
             return
-        self.xml_parser.parse_xml(package_dict['note'])
-        self.xml_parser.findAllVariable('message')
-        data_info = self.xml_parser.variableInfo()
-        for item in data_info:
-            self.ui.state_textBrowser.append("选中的包: " + str(item))
+
+        self.xml_parser.find_all_variable_from_message()
+        messages_info = self.xml_parser.package_dict[package_node.id].message_list
+        for item in messages_info:
+            print("选中的message: " + str(item.__dict__))
+            for data in item.data_list:
+                print("    data: " + str(data.__dict__))
 
 

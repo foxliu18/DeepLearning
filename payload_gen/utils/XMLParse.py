@@ -1,17 +1,41 @@
 import xml.etree.ElementTree as ET
+import chardet
+
 from payload_gen.entity.NodeEntity import PackageNode, MessageNode, DataNode, SubDataNode
 
 class XMLParse:
     def __init__(self, file_name):
         self.file_name = file_name
-        self.tree = ET.parse(file_name)
+        try:
+            # 检测文件编码
+            with open(file_name, 'rb') as f:
+                result = chardet.detect(f.read())
+                encoding = result['encoding']
+
+            # 使用检测到的编码打开文件
+            with open(file_name, 'r', encoding=encoding) as f:
+                self.tree = ET.parse(f)
+            print("XML parsed successfully.")
+
+        except FileNotFoundError:
+            print(f"File '{file_name}' not found.")
+        except ET.ParseError as e:
+            print(f"XML parsing error: {e}")
+        except PermissionError:
+            print(f"You don't have permission to read the file '{file_name}'.")
+        except OSError:
+            print(f"Failed to open or read the file '{file_name}'. Please check if it's a valid XML file.")
+        except Exception as e:
+            print(f"An unexpected error occurred: {e}")
+
         self.root = self.tree.getroot()
-        self.tele_package = None
         self.variable_data = []
         self.labels = []
         self.package_list = []
 
-    def parse_xml(self, note_str):
+        self.package_dict = {}
+
+    def parse_xml(self):
         for package in self.root.findall('package'):
             package_node = PackageNode()
             package_node.__dict__.update(package.attrib)
@@ -29,30 +53,26 @@ class XMLParse:
                     message_node.data_list.append(data_node)
                 package_node.message_list.append(message_node)
             self.package_list.append(package_node)
+            self.package_dict[package_node.id] = package_node
 
-            if package.attrib['note'] == note_str:
-                self.tele_package = package
-
-    def findAllVariable(self, msg_str):
-        for message in self.tele_package.findall(msg_str):
-            for data in message.findall('data'):
-                self.variable_data.append(data)
-                # print(data.attrib)
-                # print("int16_t _" + data.attrib['name'] + " = 0 ;     //" + data.attrib['note'])
-                # print("_vc_bit_data.RegisterInput(\""+ data.attrib['name']+"\", _"+data.attrib['name']+");")
+    def find_all_variable_from_message(self):
+        for package in self.package_list:
+            for message in package.message_list:
+                for data in message.data_list:
+                    self.variable_data.append(data)
 
     def get_all_package(self):
         packages = []
-        for package in self.root.findall('package'):
-            packages.append(package.attrib)
+        for package in self.package_dict.values():
+            packages.append(package)
 
         return packages
 
     def variableInfo(self):
         var_info = []
         for data in self.variable_data:
-            var_info.append(data.attrib)
-            for term in data.findall('data'):
+            var_info.append(data)
+            for term in data.sub_data_list:
                 pass
 
         return var_info

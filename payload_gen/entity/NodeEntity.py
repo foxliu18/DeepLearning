@@ -18,9 +18,9 @@ class MessageNode:
         self.__dict__.update(kwargs)
         self.id = None
         self.note = ''
-        self.size = 0
+        self.size = ""
         self.type = ''
-        self.report = False
+        self.report = ""
         self.data_list = []
 
 
@@ -34,8 +34,8 @@ class DataNode:
         self.in_type = ''
         self.out_type = ''
         self.out_data = ''
-        self.size = 0
-        self.len_bit = 0
+        self.size = ""
+        self.len_bit = ""
         self.sub_data_list = []
 
 class SubDataNode:
@@ -44,9 +44,9 @@ class SubDataNode:
         self.__dict__.update(kwargs)
         self.note = ''
         self.type = ''
-        self.size = 0
+        self.size = ''
         self.in_data = ''
         self.out_data = ''
         self.begin_byte = ''
         self.begin_bit = ''
-        self.len_bit = 0
+        self.len_bit = ''
