@@ -104,7 +104,7 @@ class MainController(QMainWindow):
         """
         if package_node is None:
             return
-
+        self.ui.listWidget.clear()
         self.xml_parser.find_all_variable_from_message()
         self.fill_package_ui(package_node)
         messages_info = self.xml_parser.package_dict[package_node.id].message_list

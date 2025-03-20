@@ -5,6 +5,7 @@ from payload_gen.entity.NodeEntity import PackageNode, MessageNode, DataNode, Su
 
 class XMLParse:
     def __init__(self, file_name):
+        self.__clean_data()
         self.file_name = file_name
         try:
             # 检测文件编码
@@ -76,3 +77,10 @@ class XMLParse:
                 pass
 
         return var_info
+
+    def __clean_data(self):
+        self.variable_data = []
+        self.labels = []
+        self.package_list = []
+
+        self.package_dict = {}
