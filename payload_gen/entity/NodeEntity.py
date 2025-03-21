@@ -16,7 +16,7 @@ class MessageNode:
     def __init__(self, **kwargs):
         super().__init__()
         self.__dict__.update(kwargs)
-        self.id = None
+        self.id = ""
         self.note = ''
         self.size = ""
         self.type = ''

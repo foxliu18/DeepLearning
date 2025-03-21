@@ -1,19 +1,16 @@
-import threading
-
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
-from pyexpat.errors import messages
 
+from payload_gen.widget.InputWidget import InputWidget
 from payload_gen.ui.MainWindow_ui import Ui_MainWindow
-
-from payload_gen.utils.XMLParse import XMLParse
 from payload_gen.utils.MulticastTool import MulticastTool
-from payload_gen.controller.InputWidget import InputWidget
-from payload_gen.controller.PackageSelectDialog import PackageSelectDialog
+from payload_gen.utils.XMLParse import XMLParse
 
 
 class MainController(QMainWindow):
     def __init__(self):
         super().__init__()
+        self.checked_package = None
+        self.checked_message = None
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.multicast = None
@@ -36,14 +33,18 @@ class MainController(QMainWindow):
         self.ui.pushButton.clicked.connect(self.send_msg)
         self.ui.conn_pBtn.clicked.connect(self.initMulticast)
         self.ui.action_add_file.triggered.connect(self.open_file_dialog)
+        self.ui.msg_id_comboBox.currentTextChanged.connect(self.change_msg)
+        self.ui.package_comboBox.currentTextChanged.connect(self.change_package)
 
     def send_msg(self):
         if self.multicast is None:
-            print("Multicast not initialized")
+            self.ui.state_textBrowser.append("Multicast not initialized")
             return
         byteArray = self.get_byte_msg_to_send()
 
         self.multicast.send_message(byteArray)
+        byte_str = ' '.join(format(byte, '02x') for byte in byteArray).upper()
+        self.ui.state_textBrowser.append(byte_str)
 
     def initMulticast(self):
         self.group_ip = self.ui.group_ip_lineEdit.text()
@@ -51,7 +52,7 @@ class MainController(QMainWindow):
         self.bind_port = int(self.ui.local_port_lineEdit.text())
         self.multicast = MulticastTool(self.group_ip, self.group_port, self.bind_port)
         if self.multicast is None:
-            print("Multicast initialize failed")
+            self.ui.state_textBrowser.append("Multicast initialize failed")
             return
         self.multicast.setup_send()
 
@@ -65,13 +66,6 @@ class MainController(QMainWindow):
         byteArray.extend(self.bind_port.to_bytes(2, byteorder='little'))
         return byteArray
 
-    def add_item_to_list(self):
-        item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
-        widget = InputWidget()  # 创建自定义的输入框组件
-        item.setSizeHint(widget.sizeHint())  # 设置行高
-        self.ui.listWidget.addItem(item)  # 添加项
-        self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
-        self.itemList.append(item)
     def open_file_dialog(self):
         # 打开文件选择对话框
         file_path, _ = QFileDialog.getOpenFileName(
@@ -84,6 +78,7 @@ class MainController(QMainWindow):
         if file_path:
             self.filePath = file_path
             self.ui.state_textBrowser.append("打开文件: " + file_path)
+            self.setWindowTitle(file_path)
         else:
             self.ui.state_textBrowser.append("文件不存在")
 
@@ -91,34 +86,28 @@ class MainController(QMainWindow):
         self.xml_parser = XMLParse(file_path)
         self.xml_parser.parse_xml()
         packages = self.xml_parser.get_all_package()
-
-        dialog = PackageSelectDialog(packages)
-        dialog.packageSelected.connect(self.receive_checked_package )
-        dialog.exec_()
-
-
-    def receive_checked_package(self, package_node):
-        """
-        接受dialog返回选的package，根据选中的package获取message中的变量，
-        根据获取data标签制作ListWidget内容
-        """
-        if package_node is None:
-            return
-        self.ui.listWidget.clear()
-        self.xml_parser.find_all_variable_from_message()
-        self.fill_package_ui(package_node)
-        messages_info = self.xml_parser.package_dict[package_node.id].message_list
+        self.checked_package = packages[0]
+        self.ui.package_comboBox.clear()
+        for package in packages:
+            self.ui.package_comboBox.addItem(package.id + "_" + package.note)
 
 
     def fill_package_ui(self, package_node):
-        self.ui.package_id_lineEdit.setText(package_node.id)
-        self.ui.package_note_lineEdit.setText(package_node.note)
-        self.ui.msg_id_lineEdit.setText(package_node.message_list[0].id)
+        self.ui.package_comboBox.setCurrentText(package_node.id + "_" + package_node.note)
+        if len(package_node.message_list) > 0:
+            self.ui.msg_id_comboBox.clear()
+            for message in package_node.message_list:
+                if message.id == "":
+                    self.ui.msg_id_comboBox.addItem(message.note)
+                else:
+                    self.ui.msg_id_comboBox.addItem(message.id + "_" + message.note)
+        self.ui.msg_id_comboBox.setCurrentText(package_node.message_list[0].id)
         self.ui.msg_size_lineEdit.setText(package_node.message_list[0].size)
         self.create_input_widget(package_node.message_list[0])
 
     def create_input_widget(self, message):
-
+        if message is None:
+            return
         for data in message.data_list:
             item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
             widget = InputWidget(data)  # 创建自定义的输入框组件
@@ -126,3 +115,36 @@ class MainController(QMainWindow):
             self.ui.listWidget.addItem(item)  # 添加项
             self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
             self.itemList.append(item)
+
+    def change_msg(self, current_id):
+        if current_id is None or len(current_id) == 0:
+            self.ui.state_textBrowser.append("Message not found")
+            return
+        self.checked_message = None
+        self.ui.listWidget.clear()
+        for message in self.checked_package.message_list:
+            if current_id == (message.id + "_"+ message.note) or current_id == message.note:
+                self.ui.msg_size_lineEdit.setText(message.size)
+                self.create_input_widget(message)
+                self.checked_message = message
+                break
+
+    def change_package(self, package_id_note):
+        if package_id_note is None or len(package_id_note) == 0:
+            return
+        pkg_id_list = package_id_note.split("_")
+        self.checked_package = self.xml_parser.find_package_by_id(pkg_id_list[0])
+        self.ui.msg_id_comboBox.clear()
+        if self.checked_package is None:
+            self.ui.listWidget.clear()
+            self.ui.msg_size_lineEdit.setText("")
+            self.ui.state_textBrowser.append("Package not found")
+            return
+
+        for msg in self.checked_package.message_list:
+            if msg.id == "":
+                self.ui.msg_id_comboBox.addItem(msg.note)
+                self.ui.msg_id_comboBox.setCurrentText(self.checked_package.message_list[0].note)
+            else:
+                self.ui.msg_id_comboBox.addItem(msg.id + "_" + msg.note)
+                self.ui.msg_id_comboBox.setCurrentText(self.checked_package.message_list[0].id + "_" +self.checked_package.message_list[0].note)

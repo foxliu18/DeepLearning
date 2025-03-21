@@ -63,11 +63,10 @@ class XMLParse:
                     self.variable_data.append(data)
 
     def get_all_package(self):
-        packages = []
-        for package in self.package_dict.values():
-            packages.append(package)
+        return self.package_list
 
-        return packages
+    def find_package_by_id(self, package_id):
+        return self.package_dict.get(package_id)
 
     def variableInfo(self):
         var_info = []
@@ -82,5 +81,4 @@ class XMLParse:
         self.variable_data = []
         self.labels = []
         self.package_list = []
-
         self.package_dict = {}
