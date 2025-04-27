@@ -56,10 +56,14 @@ class XMLParse:
             self.package_list.append(package_node)
             self.package_dict[package_node.id] = package_node
 
+
     def find_all_variable_from_message(self):
         for package in self.package_list:
             for message in package.message_list:
                 for data in message.data_list:
+                    if package.id== "0x3A":
+                        print("bit_val.insert_or_assign(\"" + data.name + "\", &_" + data
+                            .name + ");")
                     self.variable_data.append(data)
 
     def get_all_package(self):
