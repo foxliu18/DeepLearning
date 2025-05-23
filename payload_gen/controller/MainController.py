@@ -1,5 +1,6 @@
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
+from payload_gen.utils.FrameStruct import data_frame_construct
 from payload_gen.widget.InputWidget import InputWidget
 from payload_gen.ui.MainWindow_ui import Ui_MainWindow
 from payload_gen.utils.MulticastTool import MulticastTool
@@ -41,7 +42,9 @@ class MainController(QMainWindow):
             self.ui.state_textBrowser.append("Multicast not initialized")
             return
         byteArray = self.get_byte_msg_to_send()
-
+        if byteArray is None:
+            self.ui.state_textBrowser.append("Frame Data is None")
+            return
         self.multicast.send_message(byteArray)
         byte_str = ' '.join(format(byte, '02x') for byte in byteArray).upper()
         self.ui.state_textBrowser.append(byte_str)
@@ -61,9 +64,13 @@ class MainController(QMainWindow):
             self.multicast.stop_receiving()
 
     def get_byte_msg_to_send(self):
-        byteArray = bytearray()
-        byteArray.extend(self.group_port.to_bytes(2, byteorder='little'))
-        byteArray.extend(self.bind_port.to_bytes(2, byteorder='little'))
+
+        byteArray  = data_frame_construct(self.get_data_from_widget_list(),
+                                          self.ui.package_comboBox.currentData(),
+                                          int(self.ui.msg_size_lineEdit.text()))
+
+        # byteArray.extend(self.group_port.to_bytes(2, byteorder='little'))
+        # byteArray.extend(self.bind_port.to_bytes(2, byteorder='little'))
         return byteArray
 
     def open_file_dialog(self):
@@ -89,7 +96,7 @@ class MainController(QMainWindow):
         self.checked_package = packages[0]
         self.ui.package_comboBox.clear()
         for package in packages:
-            self.ui.package_comboBox.addItem(package.id + "_" + package.note)
+            self.ui.package_comboBox.addItem(package.id + "_" + package.note, package.id)
 
 
     def fill_package_ui(self, package_node):
@@ -98,9 +105,9 @@ class MainController(QMainWindow):
             self.ui.msg_id_comboBox.clear()
             for message in package_node.message_list:
                 if message.id == "":
-                    self.ui.msg_id_comboBox.addItem(message.note)
+                    self.ui.msg_id_comboBox.addItem(message.note, message.id)
                 else:
-                    self.ui.msg_id_comboBox.addItem(message.id + "_" + message.note)
+                    self.ui.msg_id_comboBox.addItem(message.id + "_" + message.note, message.id)
         self.ui.msg_id_comboBox.setCurrentText(package_node.message_list[0].id)
         self.ui.msg_size_lineEdit.setText(package_node.message_list[0].size)
         self.create_input_widget(package_node.message_list[0])
@@ -116,6 +123,15 @@ class MainController(QMainWindow):
             self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
             self.itemList.append(item)
 
+    def get_data_from_widget_list(self):
+        res_data_list = []
+        for i in range(self.ui.listWidget.count()):
+            item = self.ui.listWidget.item(i)
+            widget = self.ui.listWidget.itemWidget(item)
+            res_data_list.append(widget.get_data_value())
+            print(widget.get_data_value())
+        return res_data_list
+
     def change_msg(self, current_id):
         if current_id is None or len(current_id) == 0:
             self.ui.state_textBrowser.append("Message not found")
@@ -130,21 +146,46 @@ class MainController(QMainWindow):
                 break
 
     def change_package(self, package_id_note):
+        """
+        根据给定的包标识符笔记更新用户界面和内部状态。
+
+        此函数首先检查提供的包标识符笔记是否为空。如果不为空，它将解析包标识符，
+        使用XML解析器查找相应的包，并更新用户界面组合框以显示该包中的消息。
+
+        参数:
+        - package_id_note: 包含包标识符和可能的额外笔记的字符串，用下划线分隔。
+
+        返回:
+        无返回值。
+        """
+        # 检查输入的包标识符笔记是否为空
         if package_id_note is None or len(package_id_note) == 0:
             return
+
+        # 分解包标识符和笔记
         pkg_id_list = package_id_note.split("_")
+
+        # 使用XML解析器根据包标识符查找包
         self.checked_package = self.xml_parser.find_package_by_id(pkg_id_list[0])
+
+        # 清空消息标识符组合框以准备新的填充
         self.ui.msg_id_comboBox.clear()
+
+        # 如果未找到指定的包，则清空列表小部件，重置消息大小输入，并在文本浏览器中追加信息
         if self.checked_package is None:
             self.ui.listWidget.clear()
             self.ui.msg_size_lineEdit.setText("")
             self.ui.state_textBrowser.append("Package not found")
             return
 
+        # 遍历找到的包中的所有消息
         for msg in self.checked_package.message_list:
+            # 如果消息标识符为空，则仅使用消息笔记添加到组合框
             if msg.id == "":
                 self.ui.msg_id_comboBox.addItem(msg.note)
                 self.ui.msg_id_comboBox.setCurrentText(self.checked_package.message_list[0].note)
             else:
+                # 如果消息标识符非空，则组合消息标识符和笔记后添加到组合框
                 self.ui.msg_id_comboBox.addItem(msg.id + "_" + msg.note)
-                self.ui.msg_id_comboBox.setCurrentText(self.checked_package.message_list[0].id + "_" +self.checked_package.message_list[0].note)
+                self.ui.msg_id_comboBox.setCurrentText(
+                    self.checked_package.message_list[0].id + "_" + self.checked_package.message_list[0].note)

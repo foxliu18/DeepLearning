@@ -1,9 +1,13 @@
-import sys
 import socket
 import struct
 import threading
 from PyQt5.QtCore import QThread, pyqtSignal
-from PyQt5.QtWidgets import QApplication, QWidget, QVBoxLayout, QPushButton, QTextEdit
+import socket
+import struct
+import threading
+
+from PyQt5.QtCore import QThread, pyqtSignal
+
 
 # 组播工具类
 class MulticastTool:

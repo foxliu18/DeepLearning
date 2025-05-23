@@ -17,6 +17,8 @@ class InputWidget(QtWidgets.QWidget):
         self.ui.data_type_comboBox.setCurrentText(data_node.type)
         self.ui.intype_lineEdit.setText(data_node.in_type)
         self.ui.outtype_lineEdit.setText(data_node.out_type)
+        self.ui.k1_lineEdit.setText(data_node.k1)
+        self.ui.k2_lineEdit.setText(data_node.k2)
 
         self.data_node = data_node
         self.__init_list_widget()
@@ -47,4 +49,9 @@ class InputWidget(QtWidgets.QWidget):
 
     def init_enum_view(self):
         pass
+
+    def get_data_value(self):
+        item = self.ui.listWidget.item(0)
+        widget = self.ui.listWidget.itemWidget(item)
+        return widget.get_data_value()
 

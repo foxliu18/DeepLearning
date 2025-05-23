@@ -14,10 +14,35 @@ class SubDataItemWidget(QtWidgets.QWidget):
         if self.data_node.type == 'enum':
 
             self.ui.value_lineEdit.hide()
+            self.ui.hex_checkBox.hide()
             self.ui.value_comboBox.setGeometry(rect)
             self.ui.value_label.setText(self.data_node.note)
             for sub_data in self.data_node.sub_data_list:
-                self.ui.value_comboBox.addItem(sub_data.note)
+                self.ui.value_comboBox.addItem(sub_data.note, userData=sub_data.in_data)
+            self.ui.begin_byte_lineEdit.setText(self.data_node.sub_data_list[0].begin_byte)
+            self.ui.begin_bit_lineEdit.setText(self.data_node.sub_data_list[0].begin_bit)
+            self.ui.len_bit_lineEdit.setText(self.data_node.sub_data_list[0].len_bit)
 
         else:
             self.ui.value_comboBox.hide()
+            self.ui.begin_byte_lineEdit.setText(self.data_node.begin_byte)
+            self.ui.begin_bit_lineEdit.setText(self.data_node.begin_bit)
+            self.ui.len_bit_lineEdit.setText(self.data_node.len_bit)
+
+
+    def  get_data_value(self):
+        """
+        返回输入的值
+        """
+        if self.ui.value_lineEdit.text() == "":
+            input_data = 0
+        else:
+            input_data = self.ui.value_lineEdit.text()
+        if self.data_node.type == 'enum':
+            res_data = int(self.ui.value_comboBox.currentData(), 0)
+        else:
+            if  self.ui.hex_checkBox.isChecked() or self.ui.value_lineEdit.text().startswith("0x"):
+                res_data = int(input_data, 16)
+            else:
+                res_data = int(input_data)
+        return res_data,  self.ui.begin_byte_lineEdit.text(), self.ui.begin_bit_lineEdit.text(), self.ui.len_bit_lineEdit.text()

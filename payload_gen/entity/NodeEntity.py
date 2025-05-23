@@ -17,6 +17,7 @@ class MessageNode:
         super().__init__()
         self.__dict__.update(kwargs)
         self.id = ""
+        self.command = ""
         self.note = ''
         self.size = ""
         self.type = ''
@@ -36,6 +37,10 @@ class DataNode:
         self.out_data = ''
         self.size = ""
         self.len_bit = ""
+        self.begin_byte = ''
+        self.begin_bit = ''
+        self.k1 = ""
+        self.k2 = ""
         self.sub_data_list = []
 
 class SubDataNode:
