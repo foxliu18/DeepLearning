@@ -30,7 +30,7 @@ class MainController(QMainWindow):
         self.ui.group_port_lineEdit.setText("6062")
         self.ui.local_port_lineEdit.setText("6064")
 
-        self.ui.pushButton.clicked.connect(self.send_msg)
+        self.ui.send_pBtn.clicked.connect(self.send_msg)
         self.ui.conn_pBtn.clicked.connect(self.initMulticast)
         self.ui.action_add_file.triggered.connect(self.open_file_dialog)
         self.ui.msg_id_comboBox.currentTextChanged.connect(self.change_msg)
