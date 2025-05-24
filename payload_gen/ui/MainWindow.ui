@@ -32,6 +32,12 @@
          <layout class="QHBoxLayout" name="horizontalLayout">
           <item>
            <widget class="QLabel" name="group_ip_label">
+            <property name="minimumSize">
+             <size>
+              <width>91</width>
+              <height>0</height>
+             </size>
+            </property>
             <property name="maximumSize">
              <size>
               <width>80</width>
@@ -40,13 +46,16 @@
             </property>
             <property name="font">
              <font>
-              <family>Source Code Pro</family>
+              <family>微软雅黑</family>
               <pointsize>12</pointsize>
               <italic>false</italic>
              </font>
             </property>
             <property name="text">
              <string>组播地址</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
             </property>
            </widget>
           </item>
@@ -91,7 +100,7 @@
             </property>
             <property name="font">
              <font>
-              <family>Source Code Pro</family>
+              <family>微软雅黑</family>
               <pointsize>12</pointsize>
               <italic>false</italic>
              </font>
@@ -142,7 +151,7 @@
             </property>
             <property name="font">
              <font>
-              <family>Source Code Pro</family>
+              <family>微软雅黑</family>
               <pointsize>12</pointsize>
               <italic>false</italic>
              </font>
@@ -206,7 +215,7 @@
             </property>
             <property name="font">
              <font>
-              <family>Source Code Pro</family>
+              <family>微软雅黑</family>
               <pointsize>12</pointsize>
              </font>
             </property>
@@ -293,7 +302,7 @@
            <widget class="QLabel" name="label_6">
             <property name="minimumSize">
              <size>
-              <width>0</width>
+              <width>100</width>
               <height>31</height>
              </size>
             </property>
@@ -356,7 +365,7 @@
             </property>
             <property name="font">
              <font>
-              <family>Source Code Pro</family>
+              <family>微软雅黑</family>
               <pointsize>12</pointsize>
              </font>
             </property>
@@ -434,7 +443,7 @@
      <x>0</x>
      <y>0</y>
      <width>1373</width>
-     <height>30</height>
+     <height>26</height>
     </rect>
    </property>
    <property name="font">

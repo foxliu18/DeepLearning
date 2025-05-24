@@ -37,25 +37,6 @@
        </widget>
       </item>
       <item>
-       <widget class="QCheckBox" name="hex_checkBox">
-        <property name="minimumSize">
-         <size>
-          <width>50</width>
-          <height>0</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>13</width>
-          <height>16777215</height>
-         </size>
-        </property>
-        <property name="text">
-         <string>HEX</string>
-        </property>
-       </widget>
-      </item>
-      <item>
        <widget class="QLineEdit" name="value_lineEdit">
         <property name="minimumSize">
          <size>

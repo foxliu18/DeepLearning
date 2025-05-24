@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'D:\code\DeepLearning\payload_gen\ui/MainWindow.ui'
+# Form implementation generated from reading ui file 'MainWindow.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.11
 #
@@ -32,9 +32,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout = QtWidgets.QHBoxLayout()
         self.horizontalLayout.setObjectName("horizontalLayout")
         self.group_ip_label = QtWidgets.QLabel(self.page)
+        self.group_ip_label.setMinimumSize(QtCore.QSize(91, 0))
         self.group_ip_label.setMaximumSize(QtCore.QSize(80, 16777215))
         font = QtGui.QFont()
-        font.setFamily("Source Code Pro")
+        font.setFamily("微软雅黑")
         font.setPointSize(12)
         font.setItalic(False)
         self.group_ip_label.setFont(font)
@@ -54,7 +55,7 @@ class Ui_MainWindow(object):
         self.group_port_label.setMinimumSize(QtCore.QSize(91, 31))
         self.group_port_label.setMaximumSize(QtCore.QSize(91, 31))
         font = QtGui.QFont()
-        font.setFamily("Source Code Pro")
+        font.setFamily("微软雅黑")
         font.setPointSize(12)
         font.setItalic(False)
         self.group_port_label.setFont(font)
@@ -74,7 +75,7 @@ class Ui_MainWindow(object):
         self.local_port_label.setMinimumSize(QtCore.QSize(91, 31))
         self.local_port_label.setMaximumSize(QtCore.QSize(91, 31))
         font = QtGui.QFont()
-        font.setFamily("Source Code Pro")
+        font.setFamily("微软雅黑")
         font.setPointSize(12)
         font.setItalic(False)
         self.local_port_label.setFont(font)
@@ -96,7 +97,7 @@ class Ui_MainWindow(object):
         self.conn_pBtn.setMinimumSize(QtCore.QSize(100, 31))
         self.conn_pBtn.setMaximumSize(QtCore.QSize(100, 31))
         font = QtGui.QFont()
-        font.setFamily("Source Code Pro")
+        font.setFamily("微软雅黑")
         font.setPointSize(12)
         self.conn_pBtn.setFont(font)
         self.conn_pBtn.setObjectName("conn_pBtn")
@@ -125,7 +126,7 @@ class Ui_MainWindow(object):
         self.msg_id_comboBox.setObjectName("msg_id_comboBox")
         self.horizontalLayout_2.addWidget(self.msg_id_comboBox)
         self.label_6 = QtWidgets.QLabel(self.page)
-        self.label_6.setMinimumSize(QtCore.QSize(0, 31))
+        self.label_6.setMinimumSize(QtCore.QSize(72, 31))
         self.label_6.setMaximumSize(QtCore.QSize(100, 16777215))
         self.label_6.setObjectName("label_6")
         self.horizontalLayout_2.addWidget(self.label_6)
@@ -141,7 +142,7 @@ class Ui_MainWindow(object):
         self.send_pBtn.setMinimumSize(QtCore.QSize(100, 31))
         self.send_pBtn.setMaximumSize(QtCore.QSize(100, 31))
         font = QtGui.QFont()
-        font.setFamily("Source Code Pro")
+        font.setFamily("微软雅黑")
         font.setPointSize(12)
         self.send_pBtn.setFont(font)
         self.send_pBtn.setObjectName("send_pBtn")
@@ -175,7 +176,7 @@ class Ui_MainWindow(object):
         self.gridLayout.addWidget(self.stackedWidget, 0, 0, 1, 1)
         MainWindow.setCentralWidget(self.centralwidget)
         self.menuBar = QtWidgets.QMenuBar(MainWindow)
-        self.menuBar.setGeometry(QtCore.QRect(0, 0, 1373, 30))
+        self.menuBar.setGeometry(QtCore.QRect(0, 0, 1373, 26))
         font = QtGui.QFont()
         font.setPointSize(11)
         self.menuBar.setFont(font)

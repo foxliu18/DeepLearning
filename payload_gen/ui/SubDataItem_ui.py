@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'D:\code\DeepLearning\payload_gen\ui/SubDataItem.ui'
+# Form implementation generated from reading ui file 'SubDataItem.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.11
 #
@@ -26,11 +26,6 @@ class Ui_SubDataWidget(object):
         self.value_label.setMaximumSize(QtCore.QSize(150, 16777215))
         self.value_label.setObjectName("value_label")
         self.horizontalLayout.addWidget(self.value_label)
-        self.hex_checkBox = QtWidgets.QCheckBox(self.widget)
-        self.hex_checkBox.setMinimumSize(QtCore.QSize(50, 0))
-        self.hex_checkBox.setMaximumSize(QtCore.QSize(13, 16777215))
-        self.hex_checkBox.setObjectName("hex_checkBox")
-        self.horizontalLayout.addWidget(self.hex_checkBox)
         self.value_lineEdit = QtWidgets.QLineEdit(self.widget)
         self.value_lineEdit.setMinimumSize(QtCore.QSize(200, 0))
         self.value_lineEdit.setMaximumSize(QtCore.QSize(11111, 16777215))
@@ -79,7 +74,6 @@ class Ui_SubDataWidget(object):
         _translate = QtCore.QCoreApplication.translate
         SubDataWidget.setWindowTitle(_translate("SubDataWidget", "Form"))
         self.value_label.setText(_translate("SubDataWidget", "value"))
-        self.hex_checkBox.setText(_translate("SubDataWidget", "HEX"))
         self.begin_byte_label.setText(_translate("SubDataWidget", "begin_byte"))
         self.begin_bit_label.setText(_translate("SubDataWidget", "begin_bit"))
         self.len_bit_label.setText(_translate("SubDataWidget", "len_bit"))
