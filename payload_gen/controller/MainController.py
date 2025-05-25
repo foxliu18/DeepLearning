@@ -1,5 +1,7 @@
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
+from payload_gen.controller.FrameConfigController import FrameConfigController
+from payload_gen.utils.ConfigUtil import ConfigUtil
 from payload_gen.utils.FrameStruct import data_frame_construct
 from payload_gen.widget.InputWidget import InputWidget
 from payload_gen.ui.MainWindow_ui import Ui_MainWindow
@@ -10,6 +12,7 @@ from payload_gen.utils.XMLParse import XMLParse
 class MainController(QMainWindow):
     def __init__(self):
         super().__init__()
+        self.configUtil = ConfigUtil()
         self.checked_package = None
         self.checked_message = None
         self.ui = Ui_MainWindow()
@@ -27,13 +30,28 @@ class MainController(QMainWindow):
         self.__init_widget__()
 
     def __init_widget__(self):
-        self.ui.group_ip_lineEdit.setText("225.0.0.22")
-        self.ui.group_port_lineEdit.setText("6062")
-        self.ui.local_port_lineEdit.setText("6064")
+        ini_config_dict = self.configUtil.read_ini_config()
+        if ini_config_dict is not None:
+            if ini_config_dict["ip"] is not None:
+                self.ui.group_ip_lineEdit.setText(ini_config_dict["ip"])
+            else:
+                self.ui.group_ip_lineEdit.setText("225.0.0.22")
+
+            if ini_config_dict["local_port"] is not None:
+                self.ui.local_port_lineEdit.setText(str(ini_config_dict["local_port"]))
+            else:
+                self.ui.local_port_lineEdit.setText("6064")
+
+            if ini_config_dict["host_port"] is not None:
+                self.ui.group_port_lineEdit.setText(str(ini_config_dict["host_port"]))
+            else:
+                self.ui.group_port_lineEdit.setText("6062")
+
 
         self.ui.send_pBtn.clicked.connect(self.send_msg)
         self.ui.conn_pBtn.clicked.connect(self.initMulticast)
         self.ui.action_add_file.triggered.connect(self.open_file_dialog)
+        self.ui.f_action.triggered.connect(self.frame_config)
         self.ui.msg_id_comboBox.currentTextChanged.connect(self.change_msg)
         self.ui.package_comboBox.currentTextChanged.connect(self.change_package)
 
@@ -58,6 +76,14 @@ class MainController(QMainWindow):
             self.ui.state_textBrowser.append("Multicast initialize failed")
             return
         self.multicast.setup_send()
+        ini_config_dict = {"ip": self.group_ip, "local_port": self.group_port, "host_port": self.bind_port}
+        self.configUtil.write_ini_config(ini_config_dict)
+
+    def frame_config(self):
+        frameConfig = FrameConfigController()
+        result = frameConfig.exec_()
+        print(result)
+
 
     def closeEvent(self, event):
         if self.multicast is not None:
@@ -96,7 +122,8 @@ class MainController(QMainWindow):
         self.checked_package = packages[0]
         self.ui.package_comboBox.clear()
         for package in packages:
-            self.ui.package_comboBox.addItem(package.id + "_" + package.note, package.id)
+            if package.rw == "r":
+                self.ui.package_comboBox.addItem(package.id + "_" + package.note, package.id)
 
 
     def fill_package_ui(self, package_node):
@@ -129,7 +156,6 @@ class MainController(QMainWindow):
             item = self.ui.listWidget.item(i)
             widget = self.ui.listWidget.itemWidget(item)
             res_data_list.append(widget.get_data_value())
-            print(widget.get_data_value())
         return res_data_list
 
     def change_msg(self, current_id):

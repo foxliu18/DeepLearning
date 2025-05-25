@@ -41,6 +41,8 @@ class DataNode:
         self.begin_bit = ''
         self.k1 = ""
         self.k2 = ""
+        self.size = "0"
+        self.struct_data_node = []
         self.sub_data_list = []
 
 class SubDataNode:

@@ -46,11 +46,20 @@ class XMLParse:
                 for data in message.findall('data'):
                     data_node = DataNode()
                     data_node.__dict__.update(data.attrib)
-                    if data_node.type == 'struct' or data_node.type == 'enum':
+                    if data_node.type == 'enum':
                         for sub_data in data.findall('data'):
                             sub_data_node = SubDataNode()
                             sub_data_node.__dict__.update(sub_data.attrib)
                             data_node.sub_data_list.append(sub_data_node)
+                    elif data_node.type == 'struct':
+                        for struct_data in data.findall('data'):
+                            struct_data_node = DataNode()
+                            struct_data_node.__dict__.update(struct_data.attrib)
+                            for sub_data in struct_data.findall('data'):
+                                sub_data_node = SubDataNode()
+                                sub_data_node.__dict__.update(sub_data.attrib)
+                                struct_data_node.sub_data_list.append(sub_data_node)
+                            data_node.struct_data_node.append(struct_data_node)
                     message_node.data_list.append(data_node)
                 package_node.message_list.append(message_node)
             self.package_list.append(package_node)

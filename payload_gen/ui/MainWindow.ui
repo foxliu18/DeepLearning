@@ -473,7 +473,7 @@
      <string>设置</string>
     </property>
     <addaction name="actionzu"/>
-    <addaction name="action"/>
+    <addaction name="f_action"/>
    </widget>
    <addaction name="file_menu"/>
    <addaction name="setting_menu"/>
@@ -494,9 +494,9 @@
     <string>组播设置</string>
    </property>
   </action>
-  <action name="action">
+  <action name="f_action">
    <property name="text">
-    <string>配置设置</string>
+    <string>帧设置</string>
    </property>
   </action>
  </widget>

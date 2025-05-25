@@ -40,9 +40,9 @@ class InputWidget(QtWidgets.QWidget):
         self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
 
     def init_struct_view(self):
-        for sub_data_node in self.data_node.sub_data_list:
+        for struct_data_node in self.data_node.struct_data_node:
             item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
-            widget = SubDataItemWidget(sub_data_node)  # 创建自定义的输入框组件
+            widget = SubDataItemWidget(struct_data_node)  # 创建自定义的输入框组件
             item.setSizeHint(widget.sizeHint())  # 设置行高
             self.ui.listWidget.addItem(item)  # 添加项
             self.ui.listWidget.setItemWidget(item, widget)
