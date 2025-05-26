@@ -64,7 +64,7 @@ class MainController(QMainWindow):
             self.ui.state_textBrowser.append("Frame Data is None")
             return
         self.multicast.send_message(byteArray)
-        byte_str = ' '.join(format(byte, '02x') for byte in byteArray).upper()
+        byte_str = str(len(byteArray)) + '['+ ' '.join(format(byte, '02x') for byte in byteArray).upper() +']'
         self.ui.state_textBrowser.append(byte_str)
 
     def initMulticast(self):
@@ -76,7 +76,7 @@ class MainController(QMainWindow):
             self.ui.state_textBrowser.append("Multicast initialize failed")
             return
         self.multicast.setup_send()
-        ini_config_dict = {"ip": self.group_ip, "local_port": self.group_port, "host_port": self.bind_port}
+        ini_config_dict = {"ip": self.group_ip, "local_port": self.bind_port, "host_port": self.group_port}
         self.configUtil.write_ini_config(ini_config_dict)
 
     def frame_config(self):
@@ -90,16 +90,16 @@ class MainController(QMainWindow):
             self.multicast.stop_receiving()
 
     def get_byte_msg_to_send(self):
-
+        if len(self.get_data_from_widget_list()) == 0:
+            return None
         byteArray  = data_frame_construct(self.get_data_from_widget_list(),
                                           self.ui.package_comboBox.currentData(),
-                                          int(self.ui.msg_size_lineEdit.text()))
-
-        # byteArray.extend(self.group_port.to_bytes(2, byteorder='little'))
-        # byteArray.extend(self.bind_port.to_bytes(2, byteorder='little'))
+                                          int(self.ui.msg_size_lineEdit.text()),
+                                          self.ui.msg_id_comboBox.currentData())
         return byteArray
 
     def open_file_dialog(self):
+
         # 打开文件选择对话框
         file_path, _ = QFileDialog.getOpenFileName(
             self,
@@ -114,6 +114,7 @@ class MainController(QMainWindow):
             self.setWindowTitle(file_path)
         else:
             self.ui.state_textBrowser.append("文件不存在")
+            return
 
         ## 解析xml文件
         self.xml_parser = XMLParse(file_path)
@@ -127,6 +128,7 @@ class MainController(QMainWindow):
 
 
     def fill_package_ui(self, package_node):
+        """填充package message 的下拉选项"""
         self.ui.package_comboBox.setCurrentText(package_node.id + "_" + package_node.note)
         if len(package_node.message_list) > 0:
             self.ui.msg_id_comboBox.clear()
@@ -155,10 +157,13 @@ class MainController(QMainWindow):
         for i in range(self.ui.listWidget.count()):
             item = self.ui.listWidget.item(i)
             widget = self.ui.listWidget.itemWidget(item)
-            res_data_list.append(widget.get_data_value())
+            data_list = widget.get_data_value()
+            for data in data_list:
+                res_data_list.append(data)
         return res_data_list
 
     def change_msg(self, current_id):
+        """ message 选择框变动"""
         if current_id is None or len(current_id) == 0:
             self.ui.state_textBrowser.append("Message not found")
             return
@@ -212,6 +217,6 @@ class MainController(QMainWindow):
                 self.ui.msg_id_comboBox.setCurrentText(self.checked_package.message_list[0].note)
             else:
                 # 如果消息标识符非空，则组合消息标识符和笔记后添加到组合框
-                self.ui.msg_id_comboBox.addItem(msg.id + "_" + msg.note)
+                self.ui.msg_id_comboBox.addItem(msg.id + "_" + msg.note, msg.id)
                 self.ui.msg_id_comboBox.setCurrentText(
                     self.checked_package.message_list[0].id + "_" + self.checked_package.message_list[0].note)

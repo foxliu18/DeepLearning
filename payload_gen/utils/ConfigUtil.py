@@ -30,6 +30,24 @@ class ConfigUtil:
         else:
             return None
 
+    def read_ini_frame_config(self):
+        config = configparser.ConfigParser()
+        config.read(self.ini_config)
+
+        if config.has_section("frame"):
+            frame_header = config.get('frame', 'frame_header')
+            sender_info = config.get('frame', 'sender_info')
+            rec_info = config.get('frame', 'rec_info')
+            count_type = config.get('frame', 'count_type')
+            count_value = config.get('frame', 'count_value')
+
+            frame_config_dict = {'frame_header': frame_header, 'sender_info': sender_info,
+                                 'rec_info': rec_info,  'count_type': count_type, 'count_value':count_value}
+
+            return frame_config_dict
+        else:
+            return None
+
     def read_json_config(self):
         with open(self.json_config, 'r') as f:
             config = json.load(f)
@@ -47,6 +65,12 @@ class ConfigUtil:
 
     def write_ini_config(self, ini_config_dict):
         config = configparser.ConfigParser()
+        # 读取已有配置（如果存在）
+        if os.path.exists(self.ini_config):
+            config.read(self.ini_config)
+        # 添加/更新配置项
+        if not config.has_section("socket"):
+            config.add_section("socket")
         config['socket'] = {
             'ip': ini_config_dict["ip"],
             'local_port': ini_config_dict["local_port"],
@@ -56,6 +80,24 @@ class ConfigUtil:
         with open(self.ini_config, 'w') as configfile:
             config.write(configfile)
 
+
+    def write_ini_frame_config(self, frame_config_dict):
+        config = configparser.ConfigParser()
+        # 读取已有配置（如果存在）
+        if os.path.exists(self.ini_config):
+            config.read(self.ini_config)
+        if not config.has_section("frame"):
+            config.add_section("frame")
+        config['frame'] = {
+            'frame_header': frame_config_dict["frame_header"],
+            'sender_info': frame_config_dict["sender_info"],
+            'rec_info': frame_config_dict["rec_info"],
+            'count_type': frame_config_dict["count_type"],
+            'count_value': frame_config_dict["count_value"],
+        }
+
+        with open(self.ini_config, 'w') as configfile:
+            config.write(configfile)
 
     def write_json_config(self, json_config_dict):
         config = {

@@ -7,6 +7,7 @@ class XMLParse:
     def __init__(self, file_name):
         self.__clean_data()
         self.file_name = file_name
+        self.root = None
         try:
             # 检测文件编码
             with open(file_name, 'rb') as f:
@@ -16,6 +17,7 @@ class XMLParse:
             # 使用检测到的编码打开文件
             with open(file_name, 'r', encoding=encoding) as f:
                 self.tree = ET.parse(f)
+                self.root = self.tree.getroot()
             print("XML parsed successfully.")
 
         except FileNotFoundError:
@@ -29,7 +31,7 @@ class XMLParse:
         except Exception as e:
             print(f"An unexpected error occurred: {e}")
 
-        self.root = self.tree.getroot()
+
         self.variable_data = []
         self.labels = []
         self.package_list = []
@@ -37,6 +39,8 @@ class XMLParse:
         self.package_dict = {}
 
     def parse_xml(self):
+        if self.root is None:
+            return
         for package in self.root.findall('package'):
             package_node = PackageNode()
             package_node.__dict__.update(package.attrib)

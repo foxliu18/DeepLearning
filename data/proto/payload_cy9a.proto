@@ -769,8 +769,8 @@
           <data note="203所" type="data" in_data="1" out_data="85" begin_byte="2" begin_bit="0" len_bit="8"/>
           <data note="624厂" type="data" in_data="2" out_data="86" begin_byte="2" begin_bit="0" len_bit="8"/>
           <data note="JK-2K" type="data" in_data="3" out_data="90" begin_byte="2" begin_bit="0" len_bit="8"/>
-          <data note="导控所GG8" type="data" in_data="4" out_data="94" begin_byte="2" begin_bit="0" len_bit="8"/>
-          <data note="861所" type="data" in_data="5" out_data="92" begin_byte="2" begin_bit="0" len_bit="8"/>
+          <data note="导控所GG8" type="data" in_data="4" out_data="92" begin_byte="2" begin_bit="0" len_bit="8"/>
+          <data note="861所" type="data" in_data="5" out_data="94" begin_byte="2" begin_bit="0" len_bit="8"/>
           <data note="014所" type="data" in_data="6" out_data="93" begin_byte="2" begin_bit="0" len_bit="8"/>
         </data>
         <data note="左外悬挂物标识高字节" type="enum" in_type="int16" out_type="uint8" >
@@ -784,8 +784,8 @@
           <data note="203所" type="data" in_data="1" out_data="85" begin_byte="4" begin_bit="0" len_bit="8"/>
           <data note="624厂" type="data" in_data="2" out_data="86" begin_byte="4" begin_bit="0" len_bit="8"/>
           <data note="JK-2K" type="data" in_data="3" out_data="90" begin_byte="4" begin_bit="0" len_bit="8"/>
-          <data note="导控所GG8" type="data" in_data="4" out_data="94" begin_byte="4" begin_bit="0" len_bit="8"/>
-          <data note="861所" type="data" in_data="5" out_data="92" begin_byte="4" begin_bit="0" len_bit="8"/>
+          <data note="导控所GG8" type="data" in_data="4" out_data="92" begin_byte="4" begin_bit="0" len_bit="8"/>
+          <data note="861所" type="data" in_data="5" out_data="94" begin_byte="4" begin_bit="0" len_bit="8"/>
           <data note="014所" type="data" in_data="6" out_data="93" begin_byte="4" begin_bit="0" len_bit="8"/>
         </data>
         <data note="左内悬挂物标识高字节" type="enum" in_type="int16" out_type="uint8" >
@@ -799,8 +799,8 @@
           <data note="203所" type="data" in_data="1" out_data="85" begin_byte="6" begin_bit="0" len_bit="8"/>
           <data note="624厂" type="data" in_data="2" out_data="86" begin_byte="6" begin_bit="0" len_bit="8"/>
           <data note="JK-2K" type="data" in_data="3" out_data="90" begin_byte="6" begin_bit="0" len_bit="8"/>
-          <data note="导控所GG8" type="data" in_data="4" out_data="94" begin_byte="6" begin_bit="0" len_bit="8"/>
-          <data note="861所" type="data" in_data="5" out_data="92" begin_byte="6" begin_bit="0" len_bit="8"/>
+          <data note="导控所GG8" type="data" in_data="4" out_data="92" begin_byte="6" begin_bit="0" len_bit="8"/>
+          <data note="861所" type="data" in_data="5" out_data="94" begin_byte="6" begin_bit="0" len_bit="8"/>
           <data note="014所" type="data" in_data="6" out_data="93" begin_byte="6" begin_bit="0" len_bit="8"/>
         </data>
         <data note="右内悬挂物标识高字节" type="enum" in_type="int16" out_type="uint8">
@@ -814,8 +814,8 @@
           <data note="203所" type="data" in_data="1" out_data="85"  begin_byte="8" begin_bit="0" len_bit="8"/>
           <data note="624厂" type="data" in_data="2" out_data="86"  begin_byte="8" begin_bit="0" len_bit="8"/>
           <data note="JK-2K" type="data" in_data="3" out_data="90"  begin_byte="8" begin_bit="0" len_bit="8"/>
-          <data note="导控所GG8" type="data" in_data="4" out_data="94" begin_byte="8" begin_bit="0" len_bit="8"/>
-          <data note="861所" type="data" in_data="5" out_data="92" begin_byte="8" begin_bit="0" len_bit="8"/>
+          <data note="导控所GG8" type="data" in_data="4" out_data="92" begin_byte="8" begin_bit="0" len_bit="8"/>
+          <data note="861所" type="data" in_data="5" out_data="94" begin_byte="8" begin_bit="0" len_bit="8"/>
           <data note="014所" type="data" in_data="6" out_data="93" begin_byte="8" begin_bit="0" len_bit="8"/>
         </data>
         <data note="右外悬挂物标识高字节" type="enum" in_type="int16" out_type="uint8" >
@@ -829,8 +829,8 @@
           <data note="203所" type="data" in_data="1" out_data="85" begin_byte="10" begin_bit="0" len_bit="8"/>
           <data note="624厂" type="data" in_data="2" out_data="86" begin_byte="10" begin_bit="0" len_bit="8"/>
           <data note="JK-2K" type="data" in_data="3" out_data="90" begin_byte="10" begin_bit="0" len_bit="8"/>
-          <data note="导控所GG8" type="data" in_data="4" out_data="94" begin_byte="10" begin_bit="0" len_bit="8"/>
-          <data note="861所" type="data" in_data="5" out_data="92" begin_byte="10" begin_bit="0" len_bit="8"/>
+          <data note="导控所GG8" type="data" in_data="4" out_data="92" begin_byte="10" begin_bit="0" len_bit="8"/>
+          <data note="861所" type="data" in_data="5" out_data="94" begin_byte="10" begin_bit="0" len_bit="8"/>
           <data note="014所" type="data" in_data="6" out_data="93" begin_byte="10" begin_bit="0" len_bit="8"/>
         </data>
         <data note="机腹悬挂物标识高字节" type="enum" in_type="int16" out_type="uint8" >
@@ -844,8 +844,8 @@
           <data note="203所" type="data" in_data="1" out_data="85" begin_byte="12" begin_bit="0" len_bit="8"/>
           <data note="624厂" type="data" in_data="2" out_data="86" begin_byte="12" begin_bit="0" len_bit="8"/>
           <data note="JK-2K" type="data" in_data="3" out_data="90" begin_byte="12" begin_bit="0" len_bit="8"/>
-          <data note="导控所GG8" type="data" in_data="4" out_data="94" begin_byte="12" begin_bit="0" len_bit="8"/>
-          <data note="861所" type="data" in_data="5" out_data="92" begin_byte="12" begin_bit="0" len_bit="8"/>
+          <data note="导控所GG8" type="data" in_data="4" out_data="92" begin_byte="12" begin_bit="0" len_bit="8"/>
+          <data note="861所" type="data" in_data="5" out_data="94" begin_byte="12" begin_bit="0" len_bit="8"/>
           <data note="014所" type="data" in_data="6" out_data="93" begin_byte="12" begin_bit="0" len_bit="8"/>
         </data>
         <data note="预留悬挂物标识高字节" type="enum" in_type="int16" out_type="uint8" >
@@ -950,6 +950,7 @@
           <data note="4号" 	type="data" in_data="3" out_data="3" begin_byte="0" begin_bit="3" len_bit="3"/>
           <data note="全部" 	type="data" in_data="4" out_data="7" begin_byte="0" begin_bit="3" len_bit="3"/>
         </data>
+        
         <data note="悬挂物控制指令" type="enum" in_type="int16" out_type="uint8" >
           <data type="data" note="允许自动投放" 	in_data="0" out_data="0x50" begin_byte="1" begin_bit="0" len_bit="8"/>
           <data type="data" note="开始对准" 		in_data="1" out_data="0x51" begin_byte="1" begin_bit="0" len_bit="8"/>
@@ -966,7 +967,11 @@
           <data type="data" note="手动攻击" 			in_data="12" 	out_data="0x5C" begin_byte="1" begin_bit="0" len_bit="8"/>
           <data type="data" note="上电并快速对准" 		in_data="13" 	out_data="0x5D" begin_byte="1" begin_bit="0" len_bit="8"/>
           <data type="data" note="GPS降级投放" 	        in_data="14" 	out_data="0x5E" begin_byte="1" begin_bit="0" len_bit="8"/>
+          <data type="data" note="切换弹位" 	        in_data="15" 	out_data="0x00" begin_byte="1" begin_bit="0" len_bit="8"/>
+          <data type="data" note="发射装置控制" 	    in_data="16" 	out_data="0x00" begin_byte="1" begin_bit="0" len_bit="8"/>
         </data>
+        <data note="发射装置上下电控制" type="data" in_type="int16" out_type="uint8" begin_byte="2" begin_bit="0" len_bit="8"/>
+
       </data>
     </message>
     <message id="0x85" note="武器链路控制-IDLE" size="14" type="fixed">
@@ -1181,6 +1186,7 @@
         <data note="目标编号" type="data" in_type="int16" out_type="uint8" begin_byte="12" begin_bit="0" len_bit="8"/>
       </data>
     </message>
+   
     <message id="0x86" note="火控计算机重启指令" size="14" type="fixed">
       <data name="wpn_cpt_restart_cmd" note="火控计算机重启" type="struct" size="1" len_bit="8">
         <data note="指令重启" type="enum" in_type="int16" out_type="uint8">
@@ -1195,6 +1201,22 @@
         </data>
       </data>
     </message>
+    <message id="0x86" note="挂点通断检测" size="14" type="fixed">
+      <data name="wpn_slot_on_cmd" note="挂点通断检测" type="struct" size="4" len_bit="32">
+        <data note="挂点通断检测" type="enum" in_type="int16" out_type="uint32">
+          <data type="data" note="全部上电" in_data="1" out_data="0xAC0000"	begin_byte="0" begin_bit="0" len_bit="32"/>
+          
+        </data>
+      </data>
+    </message>
+    <message id="0x86" note="挂点通断检测" size="14" type="fixed">
+      <data name="wpn_slot_off_cmd" note="挂点通断检测" type="struct" size="4" len_bit="32">
+        <data note="挂点通断检测" type="enum" in_type="int16" out_type="uint32">
+          <data type="data" note="全部断电" in_data="1" out_data="0x350000"	begin_byte="0" begin_bit="0" len_bit="32"/>
+        </data>
+      </data>
+    </message>
+    
   </package>
 
   <!--**************************************************************************************************-->
@@ -1208,11 +1230,11 @@
         <data note="锁定" 		type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x16" out_data="2"/>
         <data note="扫描" 		type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x19" out_data="3"/>
         <data note="速率" 		type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x1A" out_data="4"/>
-        <data note="跟搜" 		type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x1C" out_data="5"/>
-        <data note="小区搜索" 	type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x23" out_data="6"/>
+        <!-- <data note="跟搜" 		type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x1C" out_data="5"/> -->
+        <!-- <data note="小区搜索" 	type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x23" out_data="6"/> -->
         <data note="随动" 		type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x25" out_data="7"/>
-        <data note="地理跟踪" 	type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x26" out_data="8"/>
-        <data note="空闲"	 	type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x29" out_data="9"/>
+        <!-- <data note="地理跟踪" 	type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x26" out_data="8"/> -->
+        <!-- <data note="空闲"	 	type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x29" out_data="9"/> -->
         <data note="前视"	 	type="data" begin_byte="2" begin_bit="0" len_bit="8" in_data="0x2A" out_data="10"/>
       </data>
 
@@ -1244,7 +1266,7 @@
         <data note="正常" type="data" begin_byte="3" begin_bit="6" len_bit="1" in_data="0" out_data="0"/>
         <data note="故障" type="data" begin_byte="3" begin_bit="6" len_bit="1" in_data="1" out_data="1"/>
       </data>
-      <data name="eo_panel_bit_fault" note="伺编码板自检结果" type="enum" in_type="uint8" out_type="int16" out_data="-1">
+      <data name="eo_panel_bit_fault" note="编码板自检结果" type="enum" in_type="uint8" out_type="int16" out_data="-1">
         <data note="正常" type="data" begin_byte="3" begin_bit="7" len_bit="1" in_data="0" out_data="0"/>
         <data note="故障" type="data" begin_byte="3" begin_bit="7" len_bit="1" in_data="1" out_data="1"/>
       </data>
@@ -1259,7 +1281,7 @@
       </data>
 
       <data name="eo_laser_state" 	note="激光传感器状态" type="enum" in_type="uint8" out_type="int16" out_data="-1">
-        <data note="待机" 			type="data" begin_byte="5" begin_bit="0" len_bit="8" in_data="0x1C" out_data="0"/>
+        <!-- <data note="待机" 			type="data" begin_byte="5" begin_bit="0" len_bit="8" in_data="0x1C" out_data="0"/> -->
         <data note="激光单次测距" 	type="data" begin_byte="5" begin_bit="0" len_bit="8" in_data="0x13" out_data="1"/>
         <data note="激光连续测距" 	type="data" begin_byte="5" begin_bit="0" len_bit="8" in_data="0x15" out_data="2"/>
         <data note="激光照射" 		type="data" begin_byte="5" begin_bit="0" len_bit="8" in_data="0x19" out_data="3"/>
@@ -1341,10 +1363,10 @@
         <data note="未加热" type="data" begin_byte="45" begin_bit="3" len_bit="1" in_data="0" out_data="0"/>
         <data note="加热" 	type="data" begin_byte="45" begin_bit="3" len_bit="1" in_data="1" out_data="1"/>
       </data>
-      <data name="eo_laser_lvl_state" note="激光挡位状态" type="enum" in_type="uint8" out_type="int16" out_data="-1">
+      <!-- <data name="eo_laser_lvl_state" note="激光挡位状态" type="enum" in_type="uint8" out_type="int16" out_data="-1">
         <data note="低挡" 	type="data" begin_byte="45" begin_bit="6" len_bit="1" in_data="0" out_data="0"/>
         <data note="高挡" 	type="data" begin_byte="45" begin_bit="6" len_bit="1" in_data="1" out_data="1"/>
-      </data>
+      </data> -->
       <data name="eo_aim_snsr_state" note="观瞄传感器类型" type="enum" in_type="uint8" out_type="int16" out_data="-1">
         <data note="电视" 	type="data" begin_byte="45" begin_bit="7" len_bit="1" in_data="0" out_data="0"/>
         <data note="红外" 	type="data" begin_byte="45" begin_bit="7" len_bit="1" in_data="1" out_data="1"/>
@@ -2484,13 +2506,13 @@
       </data>
       <data name="wcc_laser_code"  	note="激光编码" type="data" in_type="uint8" out_type="int32" begin_byte="65" len_bit="8"/>
 <!-- 添加 -->
-      <data name="wcc_hit_time"  	note="命中目标时间" type="data" in_type="uint16" out_type="int32" begin_byte="66" len_bit="16" k1="30" k2="512"/>
-      <data name="wcc_light_delay"  	note="启照延迟时间" type="data" in_type="uint16" out_type="int32" begin_byte="68" len_bit="16" k1="20" k2="256"/>
+      <data name="wcc_hit_time"  	note="命中目标时间" type="data" in_type="uint16" out_type="int32" begin_byte="66" len_bit="16" />
+      <data name="wcc_light_delay"  	note="启照延迟时间" type="data" in_type="uint16" out_type="int32" begin_byte="68" len_bit="16"/>
       <data name="wcc_forward_dist"  	note="前飞距离" type="data" in_type="uint16" out_type="int32" begin_byte="70" len_bit="16"/>
       <data name="wcc_distance"  	note="剩余距离" type="data" in_type="uint16" out_type="int32" begin_byte="72" len_bit="16"/>
       <data name="wcc_laser_dist_state" 	note="激光测距状态" type="enum" in_type="uint8" out_type="int16" out_data="-1">
-        <data note="满足" type="data" 	begin_byte="74" begin_bit="0" len_bit="1" in_data="1" out_data="0"/>
-        <data note="不满足" type="data" 	begin_byte="74" begin_bit="0" len_bit="1" in_data="0" out_data="1"/>
+        <data note="不满足"  type="data" 	begin_byte="74" begin_bit="0" len_bit="1" in_data="0" out_data="0"/>
+		<data note="满足"	 type="data" 	begin_byte="74" begin_bit="0" len_bit="1" in_data="1" out_data="1"/>
       </data>
     </message>
   </package>
@@ -2649,22 +2671,22 @@
       <data name="ba11_roll_delta" 		note="横滚角偏差" 		type="data" in_type="int16" out_type="float"  begin_byte="26" len_bit="16" k1="180" k2="32767"/>
       <data name="ba11_distance" 		note="剩余距离" 		type="data" in_type="uint16" out_type="int32"  begin_byte="28" len_bit="16"/>
       <data name="ba11_ctrl_fb_state" 		note="接受悬挂物控制指令反馈" 	 type="enum" in_type="uint8" out_type="int16" out_data="-1">
-          <data type="data" note="允许自动投放" 	    in_data="0x50"  out_data="0"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="开始对准" 		    in_data="0x51"  out_data="1"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="模拟发射/投放" 	    in_data="0x52"  out_data="2"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="应急发射/投放" 	    in_data="0x53"  out_data="3"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="发射/投放" 		    in_data="0x54"  out_data="4"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="上电自检" 		    in_data="0x55"  out_data="5"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="下电指令" 		    in_data="0x56"  out_data="6"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="任务数据装订" 		in_data="0x57"	out_data="7"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="准备攻击" 			in_data="0x58"	out_data="8"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="取消准备攻击" 		in_data="0x59"	out_data="9"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="取消自动投放" 		in_data="0x5A" 	out_data="10" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="任务数据加载查询" 	in_data="0x5B" 	out_data="11" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="手动攻击" 			in_data="0x5C" 	out_data="12" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="上电并快速对准" 		in_data="0x5D" 	out_data="13" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="GPS降级投放"       	in_data="0x5E" 	out_data="14" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="默认"       	        in_data="0x00" 	out_data="15" begin_byte="35" begin_bit="0" len_bit="8"/>
+		  <data type="data" note="默认"       	        in_data="0x00" 	out_data="0" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="允许自动投放" 	    in_data="0x50"  out_data="1"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="开始对准" 		    in_data="0x51"  out_data="2"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="模拟发射/投放" 	    in_data="0x52"  out_data="3"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="应急发射/投放" 	    in_data="0x53"  out_data="4"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="发射/投放" 		    in_data="0x54"  out_data="5"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="上电自检" 		    in_data="0x55"  out_data="6"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="下电指令" 		    in_data="0x56"  out_data="7"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="任务数据装订" 		in_data="0x57"	out_data="8"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="准备攻击" 			in_data="0x58"	out_data="9"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="取消准备攻击" 		in_data="0x59"	out_data="10"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="取消自动投放" 		in_data="0x5A" 	out_data="11" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="任务数据加载查询" 	in_data="0x5B" 	out_data="12" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="手动攻击" 			in_data="0x5C" 	out_data="13" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="上电并快速对准" 		in_data="0x5D" 	out_data="14" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="GPS降级投放"       	in_data="0x5E" 	out_data="15" begin_byte="35" begin_bit="0" len_bit="8"/>
       </data>
     </message>
 
@@ -2910,21 +2932,22 @@
       <data name="ba5_wind_spd"  note="风速" type="data" in_type="uint16" out_type="float" begin_byte="28" len_bit="16" k1="40" k2="65535"/>
       <data name="ba5_temp"  note="温度" type="data" in_type="int16" out_type="float" begin_byte="30" len_bit="16" k1="1" k2="32"/>
       <data name="ba5_ctrl_fb_state" 		note="接受悬挂物控制指令反馈" 	 type="enum" in_type="uint8" out_type="int16" out_data="-1">
-          <data type="data" note="允许自动投放" 	    in_data="0x50"  out_data="0"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="开始对准" 		    in_data="0x51"  out_data="1"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="模拟发射/投放" 	    in_data="0x52"  out_data="2"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="应急发射/投放" 	    in_data="0x53"  out_data="3"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="发射/投放" 		    in_data="0x54"  out_data="4"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="上电自检" 		    in_data="0x55"  out_data="5"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="下电指令" 		    in_data="0x56"  out_data="6"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="任务数据装订" 		in_data="0x57"	out_data="7"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="准备攻击" 			in_data="0x58"	out_data="8"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="取消准备攻击" 		in_data="0x59"	out_data="9"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="取消自动投放" 		in_data="0x5A" 	out_data="10" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="任务数据加载查询" 	in_data="0x5B" 	out_data="11" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="手动攻击" 			in_data="0x5C" 	out_data="12" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="上电并快速对准" 		in_data="0x5D" 	out_data="13" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="GPS降级投放"       	in_data="0x5E" 	out_data="14" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="默认"       	        in_data="0x00" 	out_data="0" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="允许自动投放" 	    in_data="0x50"  out_data="1"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="开始对准" 		    in_data="0x51"  out_data="2"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="模拟发射/投放" 	    in_data="0x52"  out_data="3"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="应急发射/投放" 	    in_data="0x53"  out_data="4"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="发射/投放" 		    in_data="0x54"  out_data="5"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="上电自检" 		    in_data="0x55"  out_data="6"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="下电指令" 		    in_data="0x56"  out_data="7"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="任务数据装订" 		in_data="0x57"	out_data="8"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="准备攻击" 			in_data="0x58"	out_data="9"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="取消准备攻击" 		in_data="0x59"	out_data="10"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="取消自动投放" 		in_data="0x5A" 	out_data="11" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="任务数据加载查询" 	in_data="0x5B" 	out_data="12" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="手动攻击" 			in_data="0x5C" 	out_data="13" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="上电并快速对准" 		in_data="0x5D" 	out_data="14" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="GPS降级投放"       	in_data="0x5E" 	out_data="15" begin_byte="35" begin_bit="0" len_bit="8"/>
       </data>
       
     </message>
@@ -3063,25 +3086,26 @@
         <data note="负向超边界" 	type="data" begin_byte="33" begin_bit="6" len_bit="2" in_data="2" out_data="2"/>
       </data>
       <data name="gb50_receive_loacte_state" note="接收机定位状态" type="enum" in_type="uint8" out_type="int16" out_data="-1">
-        <data note="定位" 		type="data" begin_byte="34" begin_bit="0" len_bit="1" in_data="1" out_data="0"/>
-        <data note="不定位" 	type="data" begin_byte="34" begin_bit="0" len_bit="1" in_data="0" out_data="1"/>
+        <data note="定位" 		type="data" begin_byte="34" begin_bit="0" len_bit="1" in_data="1" out_data="1"/>
+        <data note="不定位" 	type="data" begin_byte="34" begin_bit="0" len_bit="1" in_data="0" out_data="0"/>
       </data>
       <data name="gb50_ctrl_fb_state" 		note="接受悬挂物控制指令反馈" 	 type="enum" in_type="uint8" out_type="int16" out_data="-1">
-          <data type="data" note="允许自动投放" 	    in_data="0x50"  out_data="0"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="开始对准" 		    in_data="0x51"  out_data="1"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="模拟发射/投放" 	    in_data="0x52"  out_data="2"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="应急发射/投放" 	    in_data="0x53"  out_data="3"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="发射/投放" 		    in_data="0x54"  out_data="4"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="上电自检" 		    in_data="0x55"  out_data="5"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="下电指令" 		    in_data="0x56"  out_data="6"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="任务数据装订" 		in_data="0x57"	out_data="7"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="准备攻击" 			in_data="0x58"	out_data="8"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="取消准备攻击" 		in_data="0x59"	out_data="9"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="取消自动投放" 		in_data="0x5A" 	out_data="10" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="任务数据加载查询" 	in_data="0x5B" 	out_data="11" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="手动攻击" 			in_data="0x5C" 	out_data="12" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="上电并快速对准" 		in_data="0x5D" 	out_data="13" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="GPS降级投放"       	in_data="0x5E" 	out_data="14" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="默认"       	        in_data="0x00" 	out_data="0" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="允许自动投放" 	    in_data="0x50"  out_data="1"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="开始对准" 		    in_data="0x51"  out_data="2"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="模拟发射/投放" 	    in_data="0x52"  out_data="3"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="应急发射/投放" 	    in_data="0x53"  out_data="4"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="发射/投放" 		    in_data="0x54"  out_data="5"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="上电自检" 		    in_data="0x55"  out_data="6"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="下电指令" 		    in_data="0x56"  out_data="7"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="任务数据装订" 		in_data="0x57"	out_data="8"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="准备攻击" 			in_data="0x58"	out_data="9"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="取消准备攻击" 		in_data="0x59"	out_data="10"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="取消自动投放" 		in_data="0x5A" 	out_data="11" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="任务数据加载查询" 	in_data="0x5B" 	out_data="12" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="手动攻击" 			in_data="0x5C" 	out_data="13" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="上电并快速对准" 		in_data="0x5D" 	out_data="14" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="GPS降级投放"       	in_data="0x5E" 	out_data="15" begin_byte="35" begin_bit="0" len_bit="8"/>
       </data>
     </message>
 
@@ -3220,7 +3244,7 @@
         <data note="正常" type="data" 	begin_byte="3" begin_bit="0" len_bit="1" in_data="1" out_data="0"/>
         <data note="异常" type="data" 	begin_byte="3" begin_bit="0" len_bit="1" in_data="0" out_data="1"/>
       </data>
-      <data name="jk2k_mssl1_recv_warn" 		note="1#导弹惯组自检结果" 	type="enum" in_type="uint8" out_type="int16" out_data="-1">
+      <data name="jk2k_mssl1_recv_warn" 		note="1#导弹接收机功能状态" 	type="enum" in_type="uint8" out_type="int16" out_data="-1">
         <data note="正常" type="data" 	begin_byte="3" begin_bit="1" len_bit="1" in_data="1" out_data="0"/>
         <data note="异常" type="data" 	begin_byte="3" begin_bit="1" len_bit="1" in_data="0" out_data="1"/>
       </data>
@@ -3285,11 +3309,6 @@
         <data note="测试模式" 	type="data" begin_byte="4" begin_bit="6" len_bit="2" in_data="3" out_data="3"/>
       </data>
       <!--
-      <data name="jk2k_mssl2_load_state" 		note="2#弹任务数据加载状态" type="enum" in_type="uint8" out_type="int16" out_data="-1">
-        <data note="加载正常" 	type="data" begin_byte="4" begin_bit="5" len_bit="2" in_data="1" out_data="0"/>
-        <data note="加载故障" 	type="data" begin_byte="4" begin_bit="5" len_bit="2" in_data="3" out_data="1"/>
-        <data note="未加载" 	type="data" begin_byte="4" begin_bit="5" len_bit="2" in_data="0" out_data="4"/>
-      </data>
       <data name="jk2k_mssl2_transf_state" 		note="2#弹转电状态" type="enum" in_type="uint8" out_type="int16" out_data="-1">
         <data note="转电正常" 			type="data" begin_byte="5" begin_bit="0" len_bit="2" in_data="2" out_data="0"/>
         <data note="控制电池激活故障" 	type="data" begin_byte="5" begin_bit="0" len_bit="2" in_data="1" out_data="1"/>
@@ -3393,7 +3412,7 @@
         <data note="正常" type="data" 	begin_byte="7" begin_bit="0" len_bit="1" in_data="1" out_data="0"/>
         <data note="异常" type="data" 	begin_byte="7" begin_bit="0" len_bit="1" in_data="0" out_data="1"/>
       </data>
-      <data name="jk2k_mssl2_recv_warn" 		note="2#导弹惯组自检结果" 	type="enum" in_type="uint8" out_type="int16" out_data="-1">
+      <data name="jk2k_mssl2_recv_warn" 		note="2#导弹接收机功能状态" 	type="enum" in_type="uint8" out_type="int16" out_data="-1">
         <data note="正常" type="data" 	begin_byte="7" begin_bit="1" len_bit="1" in_data="1" out_data="0"/>
         <data note="异常" type="data" 	begin_byte="7" begin_bit="1" len_bit="1" in_data="0" out_data="1"/>
       </data>
@@ -3535,22 +3554,23 @@
         <data note="次版本号第一位"  	type="data" in_type="uint8" out_type="uint8" begin_byte="34" begin_bit="0" len_bit="4"/>
         <data note="次版本号第二位"  	type="data" in_type="uint8" out_type="uint8" begin_byte="34" begin_bit="4" len_bit="4"/>
       </data>
-      <data name="jk2k_cmd_report_state" 	note="接收悬挂物控制指令反馈" type="enum" in_type="uint8" out_type="int16" out_data="-1">
-          <data type="data" note="允许自动投放" 	    in_data="0x50"  out_data="0"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="开始对准" 		    in_data="0x51"  out_data="1"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="模拟发射/投放" 	    in_data="0x52"  out_data="2"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="应急发射/投放" 	    in_data="0x53"  out_data="3"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="发射/投放" 		    in_data="0x54"  out_data="4"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="上电自检" 		    in_data="0x55"  out_data="5"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="下电指令" 		    in_data="0x56"  out_data="6"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="任务数据装订" 		in_data="0x57"	out_data="7"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="准备攻击" 			in_data="0x58"	out_data="8"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="取消准备攻击" 		in_data="0x59"	out_data="9"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="取消自动投放" 		in_data="0x5A" 	out_data="10" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="任务数据加载查询" 	in_data="0x5B" 	out_data="11" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="手动攻击" 			in_data="0x5C" 	out_data="12" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="上电并快速对准" 		in_data="0x5D" 	out_data="13" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="GPS降级投放"       	in_data="0x5E" 	out_data="14" begin_byte="35" begin_bit="0" len_bit="8"/>
+      <data name="jk2k_ctrl_fb_state" 	note="接收悬挂物控制指令反馈" type="enum" in_type="uint8" out_type="int16" out_data="-1">
+         <data type="data" note="默认"       	        in_data="0x00" 	out_data="0" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="允许自动投放" 	    in_data="0x50"  out_data="1"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="开始对准" 		    in_data="0x51"  out_data="2"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="模拟发射/投放" 	    in_data="0x52"  out_data="3"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="应急发射/投放" 	    in_data="0x53"  out_data="4"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="发射/投放" 		    in_data="0x54"  out_data="5"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="上电自检" 		    in_data="0x55"  out_data="6"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="下电指令" 		    in_data="0x56"  out_data="7"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="任务数据装订" 		in_data="0x57"	out_data="8"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="准备攻击" 			in_data="0x58"	out_data="9"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="取消准备攻击" 		in_data="0x59"	out_data="10"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="取消自动投放" 		in_data="0x5A" 	out_data="11" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="任务数据加载查询" 	in_data="0x5B" 	out_data="12" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="手动攻击" 			in_data="0x5C" 	out_data="13" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="上电并快速对准" 		in_data="0x5D" 	out_data="14" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="GPS降级投放"       	in_data="0x5E" 	out_data="15" begin_byte="35" begin_bit="0" len_bit="8"/>
       </data>
     </message>
 	<message id="0xd7" note="悬挂物反馈帧B GG8" 	size="37" type="fixed">
@@ -3733,27 +3753,28 @@
         <data note="离轴角不满足，右转" 	type="data" 	begin_byte="33" begin_bit="4" len_bit="2" in_data="1" out_data="1"/>
         <data note="离轴角不满足，左转" 	type="data" 	begin_byte="33" begin_bit="4" len_bit="2" in_data="2" out_data="2"/>
       </data>
-      <data name="gg8_roll_state" 	note="滚转角有效性" 	type="enum" in_type="uint8" out_type="int16" out_data="-1">
+      <data name="gg8_roll_state" 	note="滚转角满足状态" 	type="enum" in_type="uint8" out_type="int16" out_data="-1">
         <data note="滚转角满足" 	    type="data" 	begin_byte="33" begin_bit="6" len_bit="2" in_data="0" out_data="0"/>
         <data note="滚转角不满足，左转" 	type="data" 	begin_byte="33" begin_bit="6" len_bit="2" in_data="1" out_data="1"/>
         <data note="滚转角不满足，右转" 	type="data" 	begin_byte="33" begin_bit="6" len_bit="2" in_data="2" out_data="2"/>
       </data>
       <data name="gg8_ctrl_fb_state" 		note="接受悬挂物控制指令反馈" 	 type="enum" in_type="uint8" out_type="int16" out_data="-1">
-          <data type="data" note="允许自动投放" 	    in_data="0x50"  out_data="0"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="开始对准" 		    in_data="0x51"  out_data="1"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="模拟发射/投放" 	    in_data="0x52"  out_data="2"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="应急发射/投放" 	    in_data="0x53"  out_data="3"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="发射/投放" 		    in_data="0x54"  out_data="4"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="上电自检" 		    in_data="0x55"  out_data="5"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="下电指令" 		    in_data="0x56"  out_data="6"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="任务数据装订" 		in_data="0x57"	out_data="7"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="准备攻击" 			in_data="0x58"	out_data="8"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="取消准备攻击" 		in_data="0x59"	out_data="9"  begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="取消自动投放" 		in_data="0x5A" 	out_data="10" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="任务数据加载查询" 	in_data="0x5B" 	out_data="11" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="手动攻击" 			in_data="0x5C" 	out_data="12" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="上电并快速对准" 		in_data="0x5D" 	out_data="13" begin_byte="35" begin_bit="0" len_bit="8"/>
-          <data type="data" note="GPS降级投放"       	in_data="0x5E" 	out_data="14" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="默认"       	        in_data="0x00" 	out_data="0" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="允许自动投放" 	    in_data="0x50"  out_data="1"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="开始对准" 		    in_data="0x51"  out_data="2"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="模拟发射/投放" 	    in_data="0x52"  out_data="3"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="应急发射/投放" 	    in_data="0x53"  out_data="4"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="发射/投放" 		    in_data="0x54"  out_data="5"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="上电自检" 		    in_data="0x55"  out_data="6"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="下电指令" 		    in_data="0x56"  out_data="7"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="任务数据装订" 		in_data="0x57"	out_data="8"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="准备攻击" 			in_data="0x58"	out_data="9"  begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="取消准备攻击" 		in_data="0x59"	out_data="10" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="取消自动投放" 		in_data="0x5A" 	out_data="11" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="任务数据加载查询" 	in_data="0x5B" 	out_data="12" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="手动攻击" 			in_data="0x5C" 	out_data="13" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="上电并快速对准" 		in_data="0x5D" 	out_data="14" begin_byte="35" begin_bit="0" len_bit="8"/>
+          <data type="data" note="GPS降级投放"       	in_data="0x5E" 	out_data="15" begin_byte="35" begin_bit="0" len_bit="8"/>
       </data>
 	  
 	  
