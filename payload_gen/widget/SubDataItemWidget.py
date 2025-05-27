@@ -51,7 +51,7 @@ class SubDataItemWidget(QtWidgets.QWidget):
             if  self.ui.value_lineEdit.text().startswith("0x"):
                 res_data = int(input_data, 0)
             else:
-                res_data = int(input_data)
+                res_data = float(input_data)
         if self.ui.begin_bit_lineEdit.text() == "":
             begin_bit = "0"
         else:

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'FrameConfig.ui'
+# Form implementation generated from reading ui file 'D:\code\DeepLearning\payload_gen\ui/FrameConfig.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.11
 #
@@ -14,7 +14,7 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_FrameConfigWidget(object):
     def setupUi(self, FrameConfigWidget):
         FrameConfigWidget.setObjectName("FrameConfigWidget")
-        FrameConfigWidget.resize(490, 711)
+        FrameConfigWidget.resize(490, 226)
         self.verticalLayout = QtWidgets.QVBoxLayout(FrameConfigWidget)
         self.verticalLayout.setObjectName("verticalLayout")
         self.frame = QtWidgets.QFrame(FrameConfigWidget)

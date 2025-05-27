@@ -1,3 +1,5 @@
+from PyQt5.QtCore import QSize
+from PyQt5.QtGui import QIcon
 from PyQt5.QtWidgets import QListWidgetItem
 
 from payload_gen.ui.ItemWidget_ui import Ui_Item_Form
@@ -33,6 +35,12 @@ class InputWidget(QtWidgets.QWidget):
             self.init_data_view()
 
         self.ui.data_type_comboBox.currentTextChanged.connect(self.data_type_change)
+        self.ui.add_pushButton.clicked.connect(lambda: {
+
+        })
+        self.ui.min_pushButton.clicked.connect(lambda:{
+
+        })
 
     def data_type_change(self, data_type):
         if self.data_node.type == "struct":
@@ -87,12 +95,26 @@ class InputWidget(QtWidgets.QWidget):
         data_value_list = []
         item = self.ui.listWidget.item(0)
         widget = self.ui.listWidget.itemWidget(item)
+        ret_data_value = 0
+        ret_data_tuple = ()
         if self.data_node.type == "struct":
             for i in range(self.ui.listWidget.count()):
                 item = self.ui.listWidget.item(i)
                 widget = self.ui.listWidget.itemWidget(item)
-                data_value_list.append(widget.get_data_value("data"))
+                res_data_tuple = widget.get_data_value("data")
+                ret_data_value = res_data_tuple[0]
+                if self.ui.k1_lineEdit.text() != "" and self.ui.k2_lineEdit.text() != "":
+                    ret_data_value = int(res_data_tuple[0]
+                                        * int(self.ui.k2_lineEdit.text()) / int(self.ui.k1_lineEdit.text()))
+                ret_data_tuple = (round(ret_data_value), res_data_tuple[1], res_data_tuple[2],  res_data_tuple[3])
+                data_value_list.append(ret_data_tuple)
         else:
-            data_value_list.append(widget.get_data_value(self.ui.data_type_comboBox.currentText()))
+            res_data_tuple = widget.get_data_value(self.ui.data_type_comboBox.currentText())
+            ret_data_value = res_data_tuple[0]
+            if self.ui.k1_lineEdit.text() != "" and self.ui.k2_lineEdit.text() != "":
+                ret_data_value = int(res_data_tuple[0]
+                                    * int(self.ui.k2_lineEdit.text()) / int(self.ui.k1_lineEdit.text()))
+            ret_data_tuple = (round(ret_data_value), res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
+            data_value_list.append(ret_data_tuple)
         return data_value_list
 

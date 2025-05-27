@@ -2,10 +2,6 @@
 from payload_gen.utils.CRCUtils import *
 from payload_gen.utils.ConfigUtil import ConfigUtil
 
-
-
-
-
 def data_frame_construct(data_list, package_id, frame_size, msg_id):
     if frame_size == 0:
         return None
@@ -59,6 +55,14 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id):
         full_data_package[0] = 0xCB
         full_data_package[1] = len(package_data_array)
         full_data_package[2:] = package_data_array
+    else:
+        # 数据包不带校验
+        res_data_array = build_no_check_frame(res_data_array, data_list)
+        full_data_package = bytearray(frame_size + 2)
+        full_data_package[0] = int(package_id, 0)
+        full_data_package[1] = len(res_data_array)
+        full_data_package[2:] = res_data_array
+
 
     full_frame_array = bytearray(len(full_data_package) + 13)
     full_frame_array[0:2] = fh.to_bytes(2, byteorder='big')
@@ -72,82 +76,50 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id):
 
     return full_frame_array
 
+def build_no_check_frame(data_array, data_list):
+    for data_config in data_list:
+        byte_num = int(data_config[1])
+        if int(data_config[3]) <= 8:
+            bit_mode = (1 << int(data_config[3])) - 1
+            if data_config[2] != "":
+                shit_data = (data_config[0] & bit_mode) << int(data_config[2])
+            data_array[byte_num] |= (shit_data & 0xFF)
+        if int(data_config[3]) > 8:
+            # 生成bit_len个0b1
+            shift_mode = (1 << int(data_config[3])) - 1
+            byte_size = int(int(data_config[3]) / 8)
+            data_byte_arr = (data_config[0] & shift_mode).to_bytes(byte_size, byteorder='little')
+            data_array[byte_num:byte_num + byte_size] = data_byte_arr
+
+    return data_array
 def build_slot_B_frame(data_array, data_list, msg_id):
     data_array[0] = int(msg_id, 0)
 
     missile_data = bytearray(36)
-    for data_config in data_list:
-        byte_num = int(data_config[1])
-        if int(data_config[3]) <= 8:
-            if data_config[2] != "":
-                shit_data = data_config[0] << int(data_config[2])
-            missile_data[byte_num] |= (shit_data & 0xFF)
-        if int(data_config[3]) > 8:
-            # 生成bit_len个0b1
-            shift_mode = (1 << int(data_config[3])) - 1
-            byte_size = int(int(data_config[3]) / 8)
-            data_byte_arr = (data_config[0] & shift_mode).to_bytes(byte_size, byteorder='little')
-            missile_data[byte_num:byte_num + byte_size] = data_byte_arr
+    missile_data = build_no_check_frame(missile_data, data_list)
     data_array[1:] = missile_data
     return data_array
 
 def build_slot_A_frame(data_array, data_list):
+    data_array = build_no_check_frame(data_array, data_list)
     data_array[0] = 0xAA
     data_array[1] = 0x51
     data_array[2] = 0xD2
-    for data_config in data_list:
-        byte_num = int(data_config[1])
-        if int(data_config[3]) <= 8:
-            bit_mode = (1 << int(data_config[3])) - 1
-            if data_config[2] != "":
-                shit_data = (data_config[0] & bit_mode) << int(data_config[2])
-            data_array[byte_num] |= (shit_data & 0xFF)
-        if int(data_config[3]) > 8:
-            # 生成bit_len个0b1
-            shift_mode = (1 << int(data_config[3])) - 1
-            byte_size = int(int(data_config[3]) / 8)
-            data_byte_arr = (data_config[0] & shift_mode).to_bytes(byte_size, byteorder='little')
-            data_array[byte_num:byte_num + byte_size] = data_byte_arr
+
     data_array[-2:] = CRC16(data_array[0:-2]).to_bytes(2, byteorder='little')
     return data_array
 
 def build_slot_desc_frame(data_array, data_list):
+    data_array = build_no_check_frame(data_array, data_list)
     data_array[0] = 0xAA
     data_array[1] = 0x51
     data_array[2] = 0xD1
-    for data_config in data_list:
-        byte_num = int(data_config[1])
-        if int(data_config[3]) <= 8:
-            bit_mode = (1 << int(data_config[3])) - 1
-            if data_config[2] != "":
-                shit_data = (data_config[0] & bit_mode)<< int(data_config[2])
-            data_array[byte_num] |= (shit_data & 0xFF)
-        if int(data_config[3]) > 8:
-            # 生成bit_len个0b1
-            shift_mode = (1 << int(data_config[3])) - 1
-            byte_size = int(int(data_config[3]) / 8)
-            data_byte_arr = (data_config[0] & shift_mode).to_bytes(byte_size, byteorder='little')
-            data_array[byte_num:byte_num + byte_size] = data_byte_arr
     data_array[-2:] = CRC16(data_array[0:-2]).to_bytes(2, byteorder='little')
     return data_array
 def build_eo_frame(data_array, data_list):
+
+    data_array = build_no_check_frame(data_array, data_list)
     data_array[0] = 0xAA
     data_array[1] = 0x55
-    for data_config in data_list:
-        byte_num = int(data_config[1])
-        if int(data_config[3]) <= 8:
-            bit_mode = (1 << int(data_config[3])) - 1
-            if data_config[2] != "":
-                shit_data = (data_config[0] & bit_mode) << int(data_config[2])
-            data_array[byte_num] |= (shit_data & 0xFF)
-        if int(data_config[3]) > 8:
-            # 生成bit_len个0b1
-            shift_mode =  (1 << int(data_config[3])) - 1
-            byte_size = int(int(data_config[3]) / 8)
-            data_byte_arr = (data_config[0]&shift_mode).to_bytes(byte_size, byteorder='little')
-            data_array[byte_num:byte_num+byte_size] = data_byte_arr
-
     data_array[-1] = getChecksum(data_array[0:-1])
-
-
     return data_array

@@ -25,7 +25,7 @@ class ConfigUtil:
             host_port = config.getint('socket', 'host_port')
 
             ini_config_dict = {'ip': ip, 'local_port': local_port, 'host_port': host_port}
-
+            ini_config_dict = self.clean_null_dict(ini_config_dict)
             return ini_config_dict
         else:
             return None
@@ -41,9 +41,10 @@ class ConfigUtil:
             count_type = config.get('frame', 'count_type')
             count_value = config.get('frame', 'count_value')
 
+
             frame_config_dict = {'frame_header': frame_header, 'sender_info': sender_info,
                                  'rec_info': rec_info,  'count_type': count_type, 'count_value':count_value}
-
+            frame_config_dict = self.clean_null_dict(frame_config_dict)
             return frame_config_dict
         else:
             return None
@@ -58,10 +59,18 @@ class ConfigUtil:
             host_port = config['socket']['host_port']
 
             ini_json_dict = {'ip': ip, 'local_port': local_port, 'host_port': host_port}
+            ini_json_dict = self.clean_null_dict(ini_json_dict)
             return ini_json_dict
 
         else:
             return None
+
+
+    def clean_null_dict(self, data_dict):
+        for key in data_dict:
+            if data_dict[key] == "":
+                data_dict[key] = "0"
+        return  data_dict
 
     def write_ini_config(self, ini_config_dict):
         config = configparser.ConfigParser()

@@ -1,3 +1,4 @@
+import os
 from warnings import catch_warnings
 
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
@@ -92,6 +93,7 @@ class MainController(QMainWindow):
 
     def frame_config(self):
         frameConfig = FrameConfigController()
+        frameConfig.setWindowTitle("帧结构设置")
         result = frameConfig.exec_()
         print(result)
 
@@ -111,11 +113,14 @@ class MainController(QMainWindow):
 
     def open_file_dialog(self):
 
+        root_file = "D:/gc_system/services"
+        if os.path.exists(root_file) is False:
+            root_file = "../data/proto"
         # 打开文件选择对话框
         file_path, _ = QFileDialog.getOpenFileName(
             self,
             "选择文件",
-            "",  # 起始目录 (空字符串表示当前目录)
+            root_file,  # 起始目录 (空字符串表示当前目录)
             "所有文件 (*.*);;文本文件 (*.txt);;Python 文件 (*.py)"  # 文件类型过滤器
         )
 
@@ -171,6 +176,7 @@ class MainController(QMainWindow):
             data_list = widget.get_data_value()
             for data in data_list:
                 res_data_list.append(data)
+                print(data)
         return res_data_list
 
     def change_msg(self, current_text):
