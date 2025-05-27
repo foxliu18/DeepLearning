@@ -30,7 +30,7 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id):
         full_data_package[2:] = res_data_array
     elif int(package_id, 0) == int("0xC6", 0):
         # 获取悬挂物描述据段
-        res_data_array = build_slot_A_frame(res_data_array, data_list)
+        res_data_array = build_slot_desc_frame(res_data_array, data_list)
         # 拼接光数据段数据包ID和数据包长度
         full_data_package = bytearray(frame_size + 2)
         full_data_package[0] = 0xC6
@@ -52,7 +52,7 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id):
         package_data_array[1] = 0x51
         package_data_array[2] = 0xD2
         package_data_array[3:40] = missile_data_array
-        package_data_array[-2:] = CRC16(package_data_array[0:-2]).to_bytes(2, byteorder='little')
+        package_data_array[-2:] = CRC16(package_data_array[2:-2]).to_bytes(2, byteorder='little')
 
         # 拼接悬挂物反馈A包ID和数据包长度
         full_data_package = bytearray(frame_size + 2)
@@ -98,8 +98,9 @@ def build_slot_A_frame(data_array, data_list):
     for data_config in data_list:
         byte_num = int(data_config[1])
         if int(data_config[3]) <= 8:
+            bit_mode = (1 << int(data_config[3])) - 1
             if data_config[2] != "":
-                shit_data = data_config[0] << int(data_config[2])
+                shit_data = (data_config[0] & bit_mode) << int(data_config[2])
             data_array[byte_num] |= (shit_data & 0xFF)
         if int(data_config[3]) > 8:
             # 生成bit_len个0b1
@@ -117,8 +118,9 @@ def build_slot_desc_frame(data_array, data_list):
     for data_config in data_list:
         byte_num = int(data_config[1])
         if int(data_config[3]) <= 8:
+            bit_mode = (1 << int(data_config[3])) - 1
             if data_config[2] != "":
-                shit_data = data_config[0] << int(data_config[2])
+                shit_data = (data_config[0] & bit_mode)<< int(data_config[2])
             data_array[byte_num] |= (shit_data & 0xFF)
         if int(data_config[3]) > 8:
             # 生成bit_len个0b1
@@ -134,8 +136,9 @@ def build_eo_frame(data_array, data_list):
     for data_config in data_list:
         byte_num = int(data_config[1])
         if int(data_config[3]) <= 8:
+            bit_mode = (1 << int(data_config[3])) - 1
             if data_config[2] != "":
-                shit_data = data_config[0] << int(data_config[2])
+                shit_data = (data_config[0] & bit_mode) << int(data_config[2])
             data_array[byte_num] |= (shit_data & 0xFF)
         if int(data_config[3]) > 8:
             # 生成bit_len个0b1

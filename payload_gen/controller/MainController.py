@@ -1,3 +1,5 @@
+from warnings import catch_warnings
+
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
 from payload_gen.controller.FrameConfigController import FrameConfigController
@@ -63,7 +65,16 @@ class MainController(QMainWindow):
         if byteArray is None:
             self.ui.state_textBrowser.append("Frame Data is None")
             return
-        self.multicast.send_message(byteArray)
+
+        try:
+            self.multicast.send_message(byteArray)
+        except ValueError as e:
+            self.ui.state_textBrowser.append(f"{e}")
+        except RuntimeError as e:
+            self.ui.state_textBrowser.append(f"{e}")
+        except Exception as e:
+            self.ui.state_textBrowser.append(f"{e}")
+
         byte_str = str(len(byteArray)) + '['+ ' '.join(format(byte, '02x') for byte in byteArray).upper() +']'
         self.ui.state_textBrowser.append(byte_str)
 
@@ -162,15 +173,14 @@ class MainController(QMainWindow):
                 res_data_list.append(data)
         return res_data_list
 
-    def change_msg(self, current_id):
+    def change_msg(self, current_text):
         """ message 选择框变动"""
-        if current_id is None or len(current_id) == 0:
-            self.ui.state_textBrowser.append("Message not found")
+        if current_text is None or len(current_text) == 0:
             return
         self.checked_message = None
         self.ui.listWidget.clear()
         for message in self.checked_package.message_list:
-            if current_id == (message.id + "_"+ message.note) or current_id == message.note:
+            if current_text == (message.id + "_" + message.note) or current_text == message.note:
                 self.ui.msg_size_lineEdit.setText(message.size)
                 self.create_input_widget(message)
                 self.checked_message = message
@@ -213,7 +223,7 @@ class MainController(QMainWindow):
         for msg in self.checked_package.message_list:
             # 如果消息标识符为空，则仅使用消息笔记添加到组合框
             if msg.id == "":
-                self.ui.msg_id_comboBox.addItem(msg.note)
+                self.ui.msg_id_comboBox.addItem(msg.note, 0)
                 self.ui.msg_id_comboBox.setCurrentText(self.checked_package.message_list[0].note)
             else:
                 # 如果消息标识符非空，则组合消息标识符和笔记后添加到组合框

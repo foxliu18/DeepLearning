@@ -36,10 +36,23 @@ class MulticastTool:
 
     # 发送组播消息
     def send_message(self, message):
-        if isinstance(message, bytearray):
-            self.send_socket.sendto(message, (self.group_ip, self.group_port))
-        else:
-            self.send_socket.sendto(message.encode('utf-8'), (self.group_ip, self.group_port))
+        # 提取地址元组为局部变量，避免重复构造
+        address = (self.group_ip, self.group_port)
+
+        # 判断消息长度是否合理（示例限制为64KB）
+        if isinstance(message, (str, bytearray)) and len(message) > 65507:
+            raise ValueError("Message length exceeds UDP packet size limit (65507 bytes)")
+
+        try:
+            if isinstance(message, bytearray):
+                self.send_socket.sendto(message, address)
+            else:
+                self.send_socket.sendto(message.encode('utf-8'), address)
+        except UnicodeEncodeError as e:
+            raise ValueError(f"Failed to encode message: {e}") from e
+        except Exception as e:
+            # 可选：记录日志或进行错误处理
+            raise RuntimeError(f"Failed to send message: {e}") from e
 
     # 接收组播消息
     def receive_message(self):

@@ -33,8 +33,11 @@ class SubDataItemWidget(QtWidgets.QWidget):
             self.ui.begin_bit_lineEdit.setText(self.data_node.begin_bit)
             self.ui.len_bit_lineEdit.setText(self.data_node.len_bit)
 
+    def change_to_data(self):
+        self.ui.value_lineEdit.show()
+        self.ui.value_comboBox.hide()
 
-    def  get_data_value(self):
+    def  get_data_value(self,data_type):
         """
         返回输入的值
         """
@@ -42,7 +45,7 @@ class SubDataItemWidget(QtWidgets.QWidget):
             input_data = 0
         else:
             input_data = self.ui.value_lineEdit.text()
-        if self.data_node.type == 'enum':
+        if data_type == 'enum':
             res_data = int(self.ui.value_comboBox.currentData(), 0)
         else:
             if  self.ui.value_lineEdit.text().startswith("0x"):

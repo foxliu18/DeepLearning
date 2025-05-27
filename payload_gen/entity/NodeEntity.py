@@ -42,7 +42,7 @@ class DataNode:
         self.k1 = ""
         self.k2 = ""
         self.size = "0"
-        self.struct_data_node = []
+        self.struct_data_node_list = []
         self.sub_data_list = []
 
 class SubDataNode:
