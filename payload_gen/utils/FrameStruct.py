@@ -2,7 +2,7 @@
 from payload_gen.utils.CRCUtils import *
 from payload_gen.utils.ConfigUtil import ConfigUtil
 
-def data_frame_construct(data_list, package_id, frame_size, msg_id):
+def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count):
     if frame_size == 0:
         return None
     res_data_array = bytearray(frame_size)
@@ -13,7 +13,7 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id):
     fh = int(frame_config_dict["frame_header"], 0)
     si = int(frame_config_dict["sender_info"], 0)
     ri = int(frame_config_dict["rec_info"], 0)
-    count_byte = int(frame_config_dict["count_type"])
+    count_type = int(frame_config_dict["count_type"])
     count_value = int(frame_config_dict["count_value"], 0)
     # 光电帧结构
     if int(package_id, 0) == int("0xC3", 0):
@@ -58,17 +58,26 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id):
     else:
         # 数据包不带校验
         res_data_array = build_no_check_frame(res_data_array, data_list)
-        full_data_package = bytearray(frame_size + 2)
-        full_data_package[0] = int(package_id, 0)
-        full_data_package[1] = len(res_data_array)
-        full_data_package[2:] = res_data_array
+        if msg_id == 0:
+            full_data_package = bytearray(frame_size + 2)
+            full_data_package[2:] = res_data_array
+        else:
+            full_data_package = bytearray(frame_size + 3)
+            full_data_package[2] = int(msg_id,0)
+            full_data_package[3:] = res_data_array
 
+        full_data_package[0] = int(package_id, 0)
+        full_data_package[1] = len(res_data_array)+1
 
     full_frame_array = bytearray(len(full_data_package) + 13)
     full_frame_array[0:2] = fh.to_bytes(2, byteorder='big')
     full_frame_array[2] = len(full_data_package) + 2 # 帧长度 = 数据区长度 + 2
     full_frame_array[3:5] = si.to_bytes(2, byteorder='big')
-    full_frame_array[5:9] = count_value.to_bytes(4, byteorder='little')
+    if count_type == 1:
+        full_frame_array[5:9] = count_value.to_bytes(4, byteorder='little')
+    else:
+        full_frame_array[5:9] = frame_count.to_bytes(4, byteorder='little')
+
     full_frame_array[9:11] = ri.to_bytes(2, byteorder='big')
     full_frame_array[11: 11 + len(full_data_package)] = full_data_package
     full_frame_array[-2:] = CRC16(full_frame_array[0:-2]).to_bytes(2,  byteorder='little')
