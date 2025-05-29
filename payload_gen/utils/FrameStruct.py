@@ -61,13 +61,15 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count)
         if msg_id == 0:
             full_data_package = bytearray(frame_size + 2)
             full_data_package[2:] = res_data_array
+            full_data_package[1] = len(res_data_array)
         else:
             full_data_package = bytearray(frame_size + 3)
             full_data_package[2] = int(msg_id,0)
             full_data_package[3:] = res_data_array
+            full_data_package[1] = len(res_data_array) + 1
 
         full_data_package[0] = int(package_id, 0)
-        full_data_package[1] = len(res_data_array)+1
+
 
     full_frame_array = bytearray(len(full_data_package) + 13)
     full_frame_array[0:2] = fh.to_bytes(2, byteorder='big')

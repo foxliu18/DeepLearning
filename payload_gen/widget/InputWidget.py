@@ -118,7 +118,7 @@ class InputWidget(QtWidgets.QWidget):
                     ret_data_value = res_data_tuple[0]
                     if self.ui.k1_lineEdit.text() != "" and self.ui.k2_lineEdit.text() != "":
                         ret_data_value = int(res_data_tuple[0]
-                                            * int(self.ui.k2_lineEdit.text()) / int(self.ui.k1_lineEdit.text()))
+                                            * float(self.ui.k2_lineEdit.text()) / float(self.ui.k1_lineEdit.text()))
                     ret_data_tuple = (round(ret_data_value), res_data_tuple[1], res_data_tuple[2],  res_data_tuple[3])
                 data_value_list.append(ret_data_tuple)
         else:
@@ -132,7 +132,7 @@ class InputWidget(QtWidgets.QWidget):
                 ret_data_value = res_data_tuple[0]
                 if self.ui.k1_lineEdit.text() != "" and self.ui.k2_lineEdit.text() != "":
                     ret_data_value = int(res_data_tuple[0]
-                                        * int(self.ui.k2_lineEdit.text()) / int(self.ui.k1_lineEdit.text()))
+                                        * float(self.ui.k2_lineEdit.text()) / float(self.ui.k1_lineEdit.text()))
                 ret_data_tuple = (round(ret_data_value), res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
             data_value_list.append(ret_data_tuple)
         return data_value_list
