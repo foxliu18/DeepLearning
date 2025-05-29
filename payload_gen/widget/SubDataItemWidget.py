@@ -1,7 +1,10 @@
 from PyQt5 import QtWidgets
+from PyQt5.QtCore import pyqtSignal
+
 from payload_gen.ui.SubDataItem_ui import Ui_SubDataWidget
 
 class SubDataItemWidget(QtWidgets.QWidget):
+    error_signal = pyqtSignal(str)
     def __init__(self, data_node, widget_type="data", parent=None):
         super().__init__(parent)
         self.type = widget_type
@@ -45,15 +48,25 @@ class SubDataItemWidget(QtWidgets.QWidget):
             input_data = 0
         else:
             input_data = self.ui.value_lineEdit.text()
+        isHexData = False
+        res_data = 0
         if data_type == 'enum':
             res_data = int(self.ui.value_comboBox.currentData(), 0)
         else:
-            if  self.ui.value_lineEdit.text().startswith("0x"):
-                res_data = int(input_data, 0)
-            else:
-                res_data = float(input_data)
+            try:
+                if  self.ui.value_lineEdit.text().startswith("0x"):
+
+                    res_data = int(input_data, 0)
+
+                else:
+                    res_data = float(input_data)
+            except ValueError as e:
+                self.error_signal.emit(f"输入错误->{e}")
+                print(f"{e}")
+
+
         if self.ui.begin_bit_lineEdit.text() == "":
             begin_bit = "0"
         else:
             begin_bit = self.ui.begin_bit_lineEdit.text()
-        return res_data,  self.ui.begin_byte_lineEdit.text(), begin_bit, self.ui.len_bit_lineEdit.text()
+        return res_data,  self.ui.begin_byte_lineEdit.text(), begin_bit, self.ui.len_bit_lineEdit.text(), isHexData

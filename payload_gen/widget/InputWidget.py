@@ -1,4 +1,4 @@
-from PyQt5.QtCore import QSize
+from PyQt5.QtCore import QSize, pyqtSignal
 from PyQt5.QtGui import QIcon
 from PyQt5.QtWidgets import QListWidgetItem
 
@@ -8,6 +8,7 @@ from PyQt5 import QtWidgets
 
 
 class InputWidget(QtWidgets.QWidget):
+    input_error = pyqtSignal(str)
     def __init__(self, data_node, parent=None):
         super().__init__(parent)
         self.ui = Ui_Item_Form()
@@ -42,6 +43,9 @@ class InputWidget(QtWidgets.QWidget):
 
         })
 
+    def error_handle(self, error_msg):
+        self.input_error.emit(error_msg)
+
     def data_type_change(self, data_type):
         if self.data_node.type == "struct":
             if data_type == "data":
@@ -64,15 +68,16 @@ class InputWidget(QtWidgets.QWidget):
     def init_data_view(self):
         item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
         widget = SubDataItemWidget(self.data_node)  # 创建自定义的输入框组件
+        widget.error_signal.connect(self.error_handle)
         item.setSizeHint(widget.sizeHint())  # 设置行高
         self.ui.listWidget.addItem(item)  # 添加项
         self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
 
     def init_struct_view(self):
         for struct_data_node in self.data_node.struct_data_node_list:
-
             item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
             widget = SubDataItemWidget(struct_data_node,  "struct")  # 创建自定义的输入框组件
+            widget.error_signal.connect(self.error_handle)
             item.setSizeHint(widget.sizeHint())  # 设置行高
             self.ui.listWidget.addItem(item)  # 添加项
             self.ui.listWidget.setItemWidget(item, widget)
@@ -82,6 +87,7 @@ class InputWidget(QtWidgets.QWidget):
             self.ui.listWidget.clear()
             item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
             widget = SubDataItemWidget(self.data_node)  # 创建自定义的输入框组件
+            widget.error_signal.connect(self.error_handle)
             item.setSizeHint(widget.sizeHint())  # 设置行高
             self.ui.listWidget.addItem(item)  # 添加项
             self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
@@ -95,26 +101,39 @@ class InputWidget(QtWidgets.QWidget):
         data_value_list = []
         item = self.ui.listWidget.item(0)
         widget = self.ui.listWidget.itemWidget(item)
+
         ret_data_value = 0
         ret_data_tuple = ()
         if self.data_node.type == "struct":
             for i in range(self.ui.listWidget.count()):
                 item = self.ui.listWidget.item(i)
                 widget = self.ui.listWidget.itemWidget(item)
-                res_data_tuple = widget.get_data_value("data")
+                try:
+                    res_data_tuple = widget.get_data_value("data")
+                except ValueError as e:
+                    raise
+                if res_data_tuple[4]: ## 判断是否是0x开头的16进制输入
+                    ret_data_tuple = (round(res_data_tuple[0]), res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
+                else:
+                    ret_data_value = res_data_tuple[0]
+                    if self.ui.k1_lineEdit.text() != "" and self.ui.k2_lineEdit.text() != "":
+                        ret_data_value = int(res_data_tuple[0]
+                                            * float(self.ui.k2_lineEdit.text()) / float(self.ui.k1_lineEdit.text()))
+                    ret_data_tuple = (round(ret_data_value), res_data_tuple[1], res_data_tuple[2],  res_data_tuple[3])
+                data_value_list.append(ret_data_tuple)
+        else:
+            try:
+                res_data_tuple = widget.get_data_value(self.ui.data_type_comboBox.currentText())
+            except:
+                raise
+            if res_data_tuple[4]:## 判断是否是0x开头的16进制输入
+                ret_data_tuple = (round(res_data_tuple[0]), res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
+            else:
                 ret_data_value = res_data_tuple[0]
                 if self.ui.k1_lineEdit.text() != "" and self.ui.k2_lineEdit.text() != "":
                     ret_data_value = int(res_data_tuple[0]
-                                        * int(self.ui.k2_lineEdit.text()) / int(self.ui.k1_lineEdit.text()))
-                ret_data_tuple = (round(ret_data_value), res_data_tuple[1], res_data_tuple[2],  res_data_tuple[3])
-                data_value_list.append(ret_data_tuple)
-        else:
-            res_data_tuple = widget.get_data_value(self.ui.data_type_comboBox.currentText())
-            ret_data_value = res_data_tuple[0]
-            if self.ui.k1_lineEdit.text() != "" and self.ui.k2_lineEdit.text() != "":
-                ret_data_value = int(res_data_tuple[0]
-                                    * int(self.ui.k2_lineEdit.text()) / int(self.ui.k1_lineEdit.text()))
-            ret_data_tuple = (round(ret_data_value), res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
+                                        * float(self.ui.k2_lineEdit.text()) / float(self.ui.k1_lineEdit.text()))
+                ret_data_tuple = (round(ret_data_value), res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
             data_value_list.append(ret_data_tuple)
         return data_value_list
 

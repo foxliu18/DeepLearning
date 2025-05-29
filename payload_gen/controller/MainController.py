@@ -25,6 +25,7 @@ class MainController(QMainWindow):
         self.group_port = 0
         self.bind_port = 0
         self.itemList = []
+        self.frame_count = 0
 
         self.filePath = ''
 
@@ -76,8 +77,10 @@ class MainController(QMainWindow):
         except Exception as e:
             self.ui.state_textBrowser.append(f"{e}")
 
-        byte_str = str(len(byteArray)) + '['+ ' '.join(format(byte, '02x') for byte in byteArray).upper() +']'
+        byte_str = str(self.frame_count) + ':' +str(len(byteArray)) + ' ['+ ' '.join(format(byte, '02x') for byte in byteArray).upper() +']'
         self.ui.state_textBrowser.append(byte_str)
+        self.frame_count += 1
+        self.frame_count &= 0xFFFFFFFF
 
     def initMulticast(self):
         self.group_ip = self.ui.group_ip_lineEdit.text()
@@ -95,7 +98,6 @@ class MainController(QMainWindow):
         frameConfig = FrameConfigController()
         frameConfig.setWindowTitle("帧结构设置")
         result = frameConfig.exec_()
-        print(result)
 
 
     def closeEvent(self, event):
@@ -103,12 +105,15 @@ class MainController(QMainWindow):
             self.multicast.stop_receiving()
 
     def get_byte_msg_to_send(self):
-        if len(self.get_data_from_widget_list()) == 0:
+        res_data_list = self.get_data_from_widget_list()
+        if len(res_data_list) == 0:
             return None
-        byteArray  = data_frame_construct(self.get_data_from_widget_list(),
+
+        byteArray  = data_frame_construct(res_data_list,
                                           self.ui.package_comboBox.currentData(),
                                           int(self.ui.msg_size_lineEdit.text()),
-                                          self.ui.msg_id_comboBox.currentData())
+                                          self.ui.msg_id_comboBox.currentData(),
+                                          self.frame_count)
         return byteArray
 
     def open_file_dialog(self):
@@ -163,10 +168,15 @@ class MainController(QMainWindow):
         for data in message.data_list:
             item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
             widget = InputWidget(data)  # 创建自定义的输入框组件
+            widget.input_error.connect(self.error_handler)
             item.setSizeHint(widget.sizeHint())  # 设置行高
             self.ui.listWidget.addItem(item)  # 添加项
             self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
             self.itemList.append(item)
+
+
+    def error_handler(self, error_msg):
+        self.ui.state_textBrowser.append(error_msg)
 
     def get_data_from_widget_list(self):
         res_data_list = []
@@ -176,7 +186,7 @@ class MainController(QMainWindow):
             data_list = widget.get_data_value()
             for data in data_list:
                 res_data_list.append(data)
-                print(data)
+                # print(data)
         return res_data_list
 
     def change_msg(self, current_text):
