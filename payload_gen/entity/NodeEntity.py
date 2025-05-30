@@ -10,7 +10,9 @@ class PackageNode:
         self.note = ""
         self.rw = ""
         self.type = ""
+        self.unpack = ''
         self.message_list = []
+
 
 class MessageNode:
     def __init__(self, **kwargs):
@@ -42,6 +44,7 @@ class DataNode:
         self.k1 = ""
         self.k2 = ""
         self.size = "0"
+        self.unpack = ''
         self.struct_data_node_list = []
         self.sub_data_list = []
 

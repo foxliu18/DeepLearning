@@ -91,44 +91,6 @@ border-radius: 10px;
           </property>
          </widget>
         </item>
-        <item>
-         <widget class="QPushButton" name="add_pushButton">
-          <property name="minimumSize">
-           <size>
-            <width>21</width>
-            <height>21</height>
-           </size>
-          </property>
-          <property name="maximumSize">
-           <size>
-            <width>21</width>
-            <height>21</height>
-           </size>
-          </property>
-          <property name="text">
-           <string/>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QPushButton" name="min_pushButton">
-          <property name="minimumSize">
-           <size>
-            <width>21</width>
-            <height>21</height>
-           </size>
-          </property>
-          <property name="maximumSize">
-           <size>
-            <width>21</width>
-            <height>21</height>
-           </size>
-          </property>
-          <property name="text">
-           <string/>
-          </property>
-         </widget>
-        </item>
        </layout>
       </item>
       <item>
@@ -148,7 +110,7 @@ border-radius: 10px;
            </size>
           </property>
           <property name="text">
-           <string>data type</string>
+           <string>数据类型</string>
           </property>
          </widget>
         </item>
@@ -172,7 +134,7 @@ border-radius: 10px;
          <widget class="QLabel" name="in_type_label">
           <property name="minimumSize">
            <size>
-            <width>61</width>
+            <width>81</width>
             <height>21</height>
            </size>
           </property>
@@ -183,7 +145,7 @@ border-radius: 10px;
            </size>
           </property>
           <property name="text">
-           <string>in type</string>
+           <string>输出类型</string>
           </property>
          </widget>
         </item>
@@ -207,7 +169,7 @@ border-radius: 10px;
          <widget class="QLabel" name="out_type_label">
           <property name="minimumSize">
            <size>
-            <width>0</width>
+            <width>81</width>
             <height>21</height>
            </size>
           </property>
@@ -218,7 +180,7 @@ border-radius: 10px;
            </size>
           </property>
           <property name="text">
-           <string>out type</string>
+           <string>输入类型</string>
           </property>
          </widget>
         </item>
@@ -258,7 +220,7 @@ border-radius: 10px;
          <widget class="QLabel" name="k1_label">
           <property name="minimumSize">
            <size>
-            <width>20</width>
+            <width>30</width>
             <height>0</height>
            </size>
           </property>
@@ -287,7 +249,7 @@ border-radius: 10px;
          <widget class="QLabel" name="k2_label">
           <property name="minimumSize">
            <size>
-            <width>20</width>
+            <width>30</width>
             <height>0</height>
            </size>
           </property>

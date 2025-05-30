@@ -16,7 +16,7 @@ class InputWidget(QtWidgets.QWidget):
 
         self.ui.data_name_label.setText(data_node.name)
         self.ui.data_note_label.setText(data_node.note)
-        self.ui.data_type_comboBox.addItems(["data", "struct", "enum"])
+        self.ui.data_type_comboBox.addItems(["data", "struct", "enum", "string"])
         self.ui.data_type_comboBox.setCurrentText(data_node.type)
         self.ui.intype_lineEdit.setText(data_node.in_type)
         self.ui.outtype_lineEdit.setText(data_node.out_type)
@@ -28,20 +28,12 @@ class InputWidget(QtWidgets.QWidget):
 
 
     def __init_list_widget(self):
-        if self.data_node.type == "data":
+        if self.data_node.type == "data" or self.data_node.type == "enum" or self.data_node.type == "string":
             self.init_data_view()
         elif self.data_node.type == "struct":
             self.init_struct_view()
-        elif self.data_node.type == "enum":
-            self.init_data_view()
 
         self.ui.data_type_comboBox.currentTextChanged.connect(self.data_type_change)
-        self.ui.add_pushButton.clicked.connect(lambda: {
-
-        })
-        self.ui.min_pushButton.clicked.connect(lambda:{
-
-        })
 
     def error_handle(self, error_msg):
         self.input_error.emit(error_msg)
@@ -62,6 +54,13 @@ class InputWidget(QtWidgets.QWidget):
                 self.change_data_view()
             else:
                 self.ui.data_type_comboBox.setCurrentText("enum")
+                self.ui.listWidget.clear()
+                self.init_data_view()
+        elif  self.data_node.type == "string":
+            if data_type == "data":
+                self.change_data_view()
+            else:
+                self.ui.data_type_comboBox.setCurrentText("string")
                 self.ui.listWidget.clear()
                 self.init_data_view()
 
@@ -112,28 +111,40 @@ class InputWidget(QtWidgets.QWidget):
                     res_data_tuple = widget.get_data_value("data")
                 except ValueError as e:
                     raise
-                if res_data_tuple[4]: ## 判断是否是0x开头的16进制输入
+                if res_data_tuple[4]: ## 判断是否是0x开头的16进制输入, 16进制输入不参与k1 k2计算
                     ret_data_tuple = (round(res_data_tuple[0]), res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
                 else:
                     ret_data_value = res_data_tuple[0]
                     if self.ui.k1_lineEdit.text() != "" and self.ui.k2_lineEdit.text() != "":
-                        ret_data_value = int(res_data_tuple[0]
-                                            * float(self.ui.k2_lineEdit.text()) / float(self.ui.k1_lineEdit.text()))
+                        try:
+                            ret_data_value = int(res_data_tuple[0]
+                                                * float(self.ui.k2_lineEdit.text()) / float(self.ui.k1_lineEdit.text()))
+                        except ValueError as e:
+                            self.input_error.emit(f"输入数据有误-> {e}")
+                            ret_data_value = 0
                     ret_data_tuple = (round(ret_data_value), res_data_tuple[1], res_data_tuple[2],  res_data_tuple[3])
                 data_value_list.append(ret_data_tuple)
         else:
             try:
                 res_data_tuple = widget.get_data_value(self.ui.data_type_comboBox.currentText())
-            except:
+            except Exception as e:
                 raise
             if res_data_tuple[4]:## 判断是否是0x开头的16进制输入
-                ret_data_tuple = (round(res_data_tuple[0]), res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
+
+                    ret_data_tuple = (round(res_data_tuple[0]), res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
             else:
                 ret_data_value = res_data_tuple[0]
-                if self.ui.k1_lineEdit.text() != "" and self.ui.k2_lineEdit.text() != "":
-                    ret_data_value = int(res_data_tuple[0]
-                                        * float(self.ui.k2_lineEdit.text()) / float(self.ui.k1_lineEdit.text()))
-                ret_data_tuple = (round(ret_data_value), res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
+                if isinstance(ret_data_value, str):
+                    ret_data_tuple = (ret_data_value, res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
+                else:
+                    if self.ui.k1_lineEdit.text() != "" and self.ui.k2_lineEdit.text() != "":
+                        try:
+                            ret_data_value = int(res_data_tuple[0]
+                                                * float(self.ui.k2_lineEdit.text()) / float(self.ui.k1_lineEdit.text()))
+                        except ValueError as e:
+                            self.input_error.emit(f"输入数据有误-> {e}")
+                            ret_data_value = 0
+                    ret_data_tuple = (round(ret_data_value), res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
             data_value_list.append(ret_data_tuple)
         return data_value_list
 

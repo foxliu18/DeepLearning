@@ -44,6 +44,8 @@ class XMLParse:
         for package in self.root.findall('package'):
             package_node = PackageNode()
             package_node.__dict__.update(package.attrib)
+            if package_node.rw != 'r':
+                continue
             for message in package.findall('message'):
                 message_node = MessageNode()
                 message_node.__dict__.update(message.attrib)
@@ -70,6 +72,7 @@ class XMLParse:
                             data_node.struct_data_node_list.append(struct_data_node)
                         data_node.begin_byte = str(min_begin_byte)
                         data_node.begin_bit = "0"
+                        data_node.unpack = package_node.unpack
                     message_node.data_list.append(data_node)
                 package_node.message_list.append(message_node)
             self.package_list.append(package_node)

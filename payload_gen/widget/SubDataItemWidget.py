@@ -52,6 +52,8 @@ class SubDataItemWidget(QtWidgets.QWidget):
         res_data = 0
         if data_type == 'enum':
             res_data = int(self.ui.value_comboBox.currentData(), 0)
+        elif data_type == 'string':
+            res_data = self.ui.value_lineEdit.text()
         else:
             try:
                 if  self.ui.value_lineEdit.text().startswith("0x"):

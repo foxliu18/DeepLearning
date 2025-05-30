@@ -113,7 +113,8 @@ class MainController(QMainWindow):
                                           self.ui.package_comboBox.currentData(),
                                           int(self.ui.msg_size_lineEdit.text()),
                                           self.ui.msg_id_comboBox.currentData(),
-                                          self.frame_count)
+                                          self.frame_count,
+                                          self.checked_package.unpack)
         return byteArray
 
     def open_file_dialog(self):

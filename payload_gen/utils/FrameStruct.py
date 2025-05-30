@@ -2,7 +2,7 @@
 from payload_gen.utils.CRCUtils import *
 from payload_gen.utils.ConfigUtil import ConfigUtil
 
-def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count):
+def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count, unpack):
     if frame_size == 0:
         return None
     res_data_array = bytearray(frame_size)
@@ -32,7 +32,7 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count)
         full_data_package[0] = 0xC6
         full_data_package[1] = len(res_data_array)
         full_data_package[2:] = res_data_array
-    elif int(package_id, 0) == int("0xC9", 0):
+    elif int(package_id, 0) == int("0xC9", 0) :
         # 获取悬挂物反馈A据段
         res_data_array = build_slot_A_frame(res_data_array, data_list)
         # 拼接悬挂物反馈A包ID和数据包长度
@@ -40,7 +40,7 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count)
         full_data_package[0] = 0xC9
         full_data_package[1] = len(res_data_array)
         full_data_package[2:] = res_data_array
-    elif int(package_id, 0) == int("0xCB", 0):
+    elif int(package_id, 0) == int("0xCB", 0) and unpack == '../device/package_mssl_telem_cy15.dll':
         missile_data_array = build_slot_B_frame(res_data_array, data_list, msg_id)
         package_data_array = bytearray(frame_size +6)
 
@@ -55,6 +55,17 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count)
         full_data_package[0] = 0xCB
         full_data_package[1] = len(package_data_array)
         full_data_package[2:] = package_data_array
+    elif unpack == '../device/package_complete_variable.dll': # 应答机器数据包
+        res_data_array = build_no_check_frame(res_data_array, data_list)
+        full_data_package = bytearray(frame_size + 7)
+        full_data_package[0] = int(package_id, 0)
+        full_data_package[1] = len(res_data_array) + 5
+        full_data_package[2] = 0xEB
+        full_data_package[3] = 0x90
+        full_data_package[4] = 0x1D
+        full_data_package[5] = int(msg_id,0)
+        full_data_package[6:-1] = res_data_array
+        full_data_package[-1] = getChecksum(full_data_package[5:-1])
     else:
         # 数据包不带校验
         res_data_array = build_no_check_frame(res_data_array, data_list)
@@ -87,6 +98,12 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count)
 
     return full_frame_array
 
+def str_to_fixed_length_bytes(s: str, length: int, encoding='utf-8') -> bytearray:
+    encoded = s.encode(encoding)        # 编码字符串为字节
+    truncated = encoded[:length]        # 截断超出部分
+    padded = truncated.ljust(length, b'\x00')  # 不足部分补0
+    return bytearray(padded)
+
 def build_no_check_frame(data_array, data_list):
     for data_config in data_list:
         byte_num = int(data_config[1])
@@ -99,8 +116,12 @@ def build_no_check_frame(data_array, data_list):
             # 生成bit_len个0b1
             shift_mode = (1 << int(data_config[3])) - 1
             byte_size = int(int(data_config[3]) / 8)
-            data_byte_arr = (data_config[0] & shift_mode).to_bytes(byte_size, byteorder='little')
-            data_array[byte_num:byte_num + byte_size] = data_byte_arr
+            data_byte_arr = bytearray(byte_size)
+            if isinstance(data_config[0], str):
+                data_byte_arr = str_to_fixed_length_bytes(data_config[0], byte_size)
+            else:
+                data_byte_arr = (data_config[0] & shift_mode).to_bytes(byte_size, byteorder='little')
+            data_array[byte_num:byte_num + byte_size] = data_byte_arr[0:byte_size]
 
     return data_array
 def build_slot_B_frame(data_array, data_list, msg_id):
