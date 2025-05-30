@@ -81,7 +81,6 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count,
 
         full_data_package[0] = int(package_id, 0)
 
-
     full_frame_array = bytearray(len(full_data_package) + 13)
     full_frame_array[0:2] = fh.to_bytes(2, byteorder='big')
     full_frame_array[2] = len(full_data_package) + 2 # 帧长度 = 数据区长度 + 2
@@ -94,8 +93,6 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count,
     full_frame_array[9:11] = ri.to_bytes(2, byteorder='big')
     full_frame_array[11: 11 + len(full_data_package)] = full_data_package
     full_frame_array[-2:] = CRC16(full_frame_array[0:-2]).to_bytes(2,  byteorder='little')
-
-
     return full_frame_array
 
 def str_to_fixed_length_bytes(s: str, length: int, encoding='utf-8') -> bytearray:

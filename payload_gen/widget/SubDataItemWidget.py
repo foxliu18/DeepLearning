@@ -57,9 +57,8 @@ class SubDataItemWidget(QtWidgets.QWidget):
         else:
             try:
                 if  self.ui.value_lineEdit.text().startswith("0x"):
-
                     res_data = int(input_data, 0)
-
+                    isHexData = True
                 else:
                     res_data = float(input_data)
             except ValueError as e:
