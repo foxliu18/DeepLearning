@@ -26,6 +26,8 @@ class FrameConfigController(QDialog):
                 self.ui.fcount_comboBox.setCurrentIndex(int(frame_config_dict["count_type"]))
             if frame_config_dict["count_value"] is not None:
                 self.ui.fcount_lineEdit.setText(frame_config_dict["count_value"])
+            if frame_config_dict["time_interval"] is not None:
+                self.ui.send_interval_lineEdit.setText(frame_config_dict["time_interval"])
 
 
     def accept(self):
@@ -38,6 +40,7 @@ class FrameConfigController(QDialog):
                              "rec_info": self.ui.fh_lineEdit_3.text(),
                              "count_type": self.ui.fcount_comboBox.currentData(),
                              "count_value": self.ui.fcount_lineEdit.text(),
+                             "time_interval":self.ui.send_interval_lineEdit.text()
                              }
         self.ConfigUtil.write_ini_frame_config(frame_config_dict)
         super().accept()

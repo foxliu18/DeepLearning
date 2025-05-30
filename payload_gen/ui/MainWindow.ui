@@ -350,6 +350,13 @@
            </spacer>
           </item>
           <item>
+           <widget class="QCheckBox" name="auto_send_checkBox">
+            <property name="text">
+             <string>连续</string>
+            </property>
+           </widget>
+          </item>
+          <item>
            <widget class="QPushButton" name="send_pBtn">
             <property name="minimumSize">
              <size>
@@ -443,7 +450,7 @@
      <x>0</x>
      <y>0</y>
      <width>1373</width>
-     <height>26</height>
+     <height>30</height>
     </rect>
    </property>
    <property name="font">

@@ -1,10 +1,6 @@
 import socket
 import struct
 import threading
-from PyQt5.QtCore import QThread, pyqtSignal
-import socket
-import struct
-import threading
 
 from PyQt5.QtCore import QThread, pyqtSignal
 
@@ -49,10 +45,10 @@ class MulticastTool:
             else:
                 self.send_socket.sendto(message.encode('utf-8'), address)
         except UnicodeEncodeError as e:
-            raise ValueError(f"Failed to encode message: {e}") from e
+            raise ValueError(f"Failed to encode message: {e}")
         except Exception as e:
             # 可选：记录日志或进行错误处理
-            raise RuntimeError(f"Failed to send message: {e}") from e
+            raise RuntimeError(f"Failed to send message: {e}")
 
     # 接收组播消息
     def receive_message(self):

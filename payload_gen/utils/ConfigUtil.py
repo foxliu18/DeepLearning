@@ -1,6 +1,7 @@
 import configparser
 import json
 import os
+from configparser import NoOptionError
 
 
 class ConfigUtil:
@@ -18,11 +19,16 @@ class ConfigUtil:
     def read_ini_config(self):
         config = configparser.ConfigParser()
         config.read(self.ini_config)
-
+        ip = ""
+        local_port = ""
+        host_port = ""
         if config.has_section("socket"):
-            ip = config.get('socket', 'ip')
-            local_port = config.getint('socket', 'local_port')
-            host_port = config.getint('socket', 'host_port')
+            try:
+                ip = config.get('socket', 'ip')
+                local_port = config.getint('socket', 'local_port')
+                host_port = config.getint('socket', 'host_port')
+            except  NoOptionError as e:
+                print(f"读取配置缺失{e}")
 
             ini_config_dict = {'ip': ip, 'local_port': local_port, 'host_port': host_port}
             ini_config_dict = self.clean_null_dict(ini_config_dict)
@@ -33,17 +39,27 @@ class ConfigUtil:
     def read_ini_frame_config(self):
         config = configparser.ConfigParser()
         config.read(self.ini_config)
-
+        frame_header= ""
+        sender_info = ""
+        rec_info = ""
+        count_type = ""
+        count_value = ""
+        time_interval = ""
         if config.has_section("frame"):
-            frame_header = config.get('frame', 'frame_header')
-            sender_info = config.get('frame', 'sender_info')
-            rec_info = config.get('frame', 'rec_info')
-            count_type = config.get('frame', 'count_type')
-            count_value = config.get('frame', 'count_value')
+            try:
+                frame_header = config.get('frame', 'frame_header')
+                sender_info = config.get('frame', 'sender_info')
+                rec_info = config.get('frame', 'rec_info')
+                count_type = config.get('frame', 'count_type')
+                count_value = config.get('frame', 'count_value')
+                time_interval = config.get('frame', 'time_interval')
+            except NoOptionError as e:
+                print(f"读取配置缺失{e}")
 
 
             frame_config_dict = {'frame_header': frame_header, 'sender_info': sender_info,
-                                 'rec_info': rec_info,  'count_type': count_type, 'count_value':count_value}
+                                 'rec_info': rec_info,  'count_type': count_type, 'count_value':count_value,
+                                 'time_interval': time_interval}
             frame_config_dict = self.clean_null_dict(frame_config_dict)
             return frame_config_dict
         else:
@@ -103,6 +119,7 @@ class ConfigUtil:
             'rec_info': frame_config_dict["rec_info"],
             'count_type': frame_config_dict["count_type"],
             'count_value': frame_config_dict["count_value"],
+            'time_interval': frame_config_dict["time_interval"]
         }
 
         with open(self.ini_config, 'w') as configfile:

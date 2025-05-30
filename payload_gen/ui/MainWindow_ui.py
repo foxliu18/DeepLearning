@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'MainWindow.ui'
+# Form implementation generated from reading ui file 'D:\code\DeepLearning\payload_gen\ui/MainWindow.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.11
 #
@@ -139,6 +139,9 @@ class Ui_MainWindow(object):
         self.horizontalLayout_2.addWidget(self.msg_size_lineEdit)
         spacerItem1 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.horizontalLayout_2.addItem(spacerItem1)
+        self.auto_send_checkBox = QtWidgets.QCheckBox(self.page)
+        self.auto_send_checkBox.setObjectName("auto_send_checkBox")
+        self.horizontalLayout_2.addWidget(self.auto_send_checkBox)
         self.send_pBtn = QtWidgets.QPushButton(self.page)
         self.send_pBtn.setMinimumSize(QtCore.QSize(100, 31))
         self.send_pBtn.setMaximumSize(QtCore.QSize(100, 31))
@@ -177,7 +180,7 @@ class Ui_MainWindow(object):
         self.gridLayout.addWidget(self.stackedWidget, 0, 0, 1, 1)
         MainWindow.setCentralWidget(self.centralwidget)
         self.menuBar = QtWidgets.QMenuBar(MainWindow)
-        self.menuBar.setGeometry(QtCore.QRect(0, 0, 1373, 26))
+        self.menuBar.setGeometry(QtCore.QRect(0, 0, 1373, 30))
         font = QtGui.QFont()
         font.setPointSize(11)
         self.menuBar.setFont(font)
@@ -224,6 +227,7 @@ class Ui_MainWindow(object):
         self.label_3.setText(_translate("MainWindow", "Package"))
         self.label_5.setText(_translate("MainWindow", "MSG"))
         self.label_6.setText(_translate("MainWindow", "msg size"))
+        self.auto_send_checkBox.setText(_translate("MainWindow", "连续"))
         self.send_pBtn.setText(_translate("MainWindow", "发送"))
         self.label_2.setText(_translate("MainWindow", "TextLabel"))
         self.label.setText(_translate("MainWindow", "TextLabel"))

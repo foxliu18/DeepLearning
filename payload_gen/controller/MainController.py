@@ -1,6 +1,9 @@
+import ipaddress
 import os
+import threading
 from warnings import catch_warnings
 
+from PyQt5.QtCore import QTimer
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
 from payload_gen.controller.FrameConfigController import FrameConfigController
@@ -26,6 +29,8 @@ class MainController(QMainWindow):
         self.bind_port = 0
         self.itemList = []
         self.frame_count = 0
+        self.timer = QTimer()
+        self.send_interval = 0
 
         self.filePath = ''
 
@@ -58,11 +63,29 @@ class MainController(QMainWindow):
         self.ui.f_action.triggered.connect(self.frame_config)
         self.ui.msg_id_comboBox.currentTextChanged.connect(self.change_msg)
         self.ui.package_comboBox.currentTextChanged.connect(self.change_package)
+        self.timer.timeout.connect(self.send_msg)
+        self.ui.auto_send_checkBox.stateChanged.connect(self.is_auto_send)
+
+    def is_auto_send(self, state):
+        ini_frame_dict = self.configUtil.read_ini_frame_config()
+        if ini_frame_dict['time_interval'] == '' or ini_frame_dict['time_interval'] == 0:
+            self.send_interval = 1000
+        else:
+            try:
+                self.send_interval = int(ini_frame_dict["time_interval"])
+            except ValueError as e:
+                self.send_interval = 1000
+        if state == 0:
+            self.timer.stop()
+            self.ui.send_pBtn.setDisabled(False)
+            self.ui.conn_pBtn.setDisabled(False)
+
 
     def send_msg(self):
         if self.multicast is None:
-            self.ui.state_textBrowser.append("Multicast not initialized")
-            return
+            if not self.initMulticast():
+                self.ui.state_textBrowser.append("Multicast not initialized")
+                return
         byteArray = self.get_byte_msg_to_send()
         if byteArray is None:
             self.ui.state_textBrowser.append("Frame Data is None")
@@ -72,27 +95,44 @@ class MainController(QMainWindow):
             self.multicast.send_message(byteArray)
         except ValueError as e:
             self.ui.state_textBrowser.append(f"{e}")
+            return
         except RuntimeError as e:
             self.ui.state_textBrowser.append(f"{e}")
+            return
         except Exception as e:
             self.ui.state_textBrowser.append(f"{e}")
+            return
 
         byte_str = str(self.frame_count) + ':' +str(len(byteArray)) + ' ['+ ' '.join(format(byte, '02x') for byte in byteArray).upper() +']'
         self.ui.state_textBrowser.append(byte_str)
         self.frame_count += 1
         self.frame_count &= 0xFFFFFFFF
+        if self.ui.auto_send_checkBox.isChecked():
+            self.timer.start(self.send_interval)
+            self.ui.send_pBtn.setDisabled(True)
+            self.ui.conn_pBtn.setDisabled(True)
+        else:
+            self.timer.stop()
+            self.ui.send_pBtn.setDisabled(False)
+            self.ui.conn_pBtn.setDisabled(False)
 
     def initMulticast(self):
-        self.group_ip = self.ui.group_ip_lineEdit.text()
-        self.group_port = int(self.ui.group_port_lineEdit.text())
-        self.bind_port = int(self.ui.local_port_lineEdit.text())
+        try:
+            self.group_ip = self.ui.group_ip_lineEdit.text()
+            ipaddress.ip_address(self.group_ip)
+            self.group_port = int(self.ui.group_port_lineEdit.text())
+            self.bind_port = int(self.ui.local_port_lineEdit.text())
+        except ValueError as e:
+            self.ui.state_textBrowser.append("Invalid socket setting")
+            return False
         self.multicast = MulticastTool(self.group_ip, self.group_port, self.bind_port)
         if self.multicast is None:
             self.ui.state_textBrowser.append("Multicast initialize failed")
-            return
+            return False
         self.multicast.setup_send()
         ini_config_dict = {"ip": self.group_ip, "local_port": self.bind_port, "host_port": self.group_port}
         self.configUtil.write_ini_config(ini_config_dict)
+        return True
 
     def frame_config(self):
         frameConfig = FrameConfigController()
@@ -137,17 +177,24 @@ class MainController(QMainWindow):
         else:
             self.ui.state_textBrowser.append("文件不存在")
             return
-
-        ## 解析xml文件
         self.xml_parser = XMLParse(file_path)
+        t = threading.Thread(target=self.__parse_xml, args=(self.__parse_callback,), kwargs={})
+        t.start()
+    def __parse_xml(self, callback):
+        ## 解析xml文件
         self.xml_parser.parse_xml()
+        callback()
+
+    def __parse_callback(self):
         packages = self.xml_parser.get_all_package()
+        if len(packages) == 0:
+            return
         self.checked_package = packages[0]
         self.ui.package_comboBox.clear()
         for package in packages:
             if package.rw == "r":
                 self.ui.package_comboBox.addItem(package.id + "_" + package.note, package.id)
-
+        self.ui.package_comboBox.setCurrentIndex(0)
 
     def fill_package_ui(self, package_node):
         """填充package message 的下拉选项"""
