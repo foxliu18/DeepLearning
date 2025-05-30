@@ -15,8 +15,11 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count,
     ri = int(frame_config_dict["rec_info"], 0) & 0xFFFF
     count_type = int(frame_config_dict["count_type"])
     count_value = int(frame_config_dict["count_value"], 0) & 0xFFFFFFFF
-    # 光电帧结构
-    if int(package_id, 0) == int("0xC3", 0):
+    if package_id is None:
+        res_data_array = build_no_check_frame(res_data_array, data_list)
+        full_data_package = res_data_array
+    elif int(package_id, 0) == int("0xC3", 0):
+        # 光电帧结构
         # 获取光电数据段
         res_data_array = build_eo_frame(res_data_array, data_list)
         # 拼接光电数据段数据包ID和数据包长度
@@ -77,8 +80,6 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count,
             full_data_package = bytearray(frame_size + 3)
             full_data_package[2] = int(msg_id,0)
             full_data_package[3:] = res_data_array
-            full_data_package[1] = len(res_data_array) + 1
-
         full_data_package[0] = int(package_id, 0)
 
     full_frame_array = bytearray(len(full_data_package) + 13)

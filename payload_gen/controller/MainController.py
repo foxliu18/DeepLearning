@@ -3,10 +3,11 @@ import os
 import threading
 from warnings import catch_warnings
 
-from PyQt5.QtCore import QTimer
+from PyQt5.QtCore import QTimer, Qt
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
 from payload_gen.controller.FrameConfigController import FrameConfigController
+from payload_gen.entity.NodeEntity import DataNode, PackageNode
 from payload_gen.utils.ConfigUtil import ConfigUtil
 from payload_gen.utils.FrameStruct import data_frame_construct
 from payload_gen.widget.InputWidget import InputWidget
@@ -65,7 +66,25 @@ class MainController(QMainWindow):
         self.ui.package_comboBox.currentTextChanged.connect(self.change_package)
         self.timer.timeout.connect(self.send_msg)
         self.ui.auto_send_checkBox.stateChanged.connect(self.is_auto_send)
+        self.ui.state_textBrowser.setMouseTracking(True)
+        self.ui.add_pushButton.clicked.connect(self.add_blank_item)
 
+    def add_blank_item(self):
+        item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
+        data = DataNode()
+        data.type = "data"
+        if self.checked_package is None:
+            self.checked_package = PackageNode()
+        widget = InputWidget(data)  # 创建自定义的输入框组件
+        widget.input_error.connect(self.error_handler)
+        item.setSizeHint(widget.sizeHint())  # 设置行高
+        self.ui.listWidget.addItem(item)  # 添加项
+        self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
+        self.itemList.append(item)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.RightButton:
+            self.ui.state_textBrowser.clear()
     def is_auto_send(self, state):
         ini_frame_dict = self.configUtil.read_ini_frame_config()
         if ini_frame_dict['time_interval'] == '' or ini_frame_dict['time_interval'] == 0:
@@ -148,13 +167,16 @@ class MainController(QMainWindow):
         res_data_list = self.get_data_from_widget_list()
         if len(res_data_list) == 0:
             return None
-
-        byteArray  = data_frame_construct(res_data_list,
+        try:
+            byteArray  = data_frame_construct(res_data_list,
                                           self.ui.package_comboBox.currentData(),
                                           int(self.ui.msg_size_lineEdit.text()),
                                           self.ui.msg_id_comboBox.currentData(),
                                           self.frame_count,
                                           self.checked_package.unpack)
+        except Exception as e :
+            self.ui.state_textBrowser.append(f"{e}")
+            return None
         return byteArray
 
     def open_file_dialog(self):
@@ -167,17 +189,25 @@ class MainController(QMainWindow):
             self,
             "选择文件",
             root_file,  # 起始目录 (空字符串表示当前目录)
-            "所有文件 (*.*);;文本文件 (*.txt);;Python 文件 (*.py)"  # 文件类型过滤器
+            "proto文件 (*.proto);; 所有文件 (*.*);;文本文件 (*.txt);;Python 文件 (*.py)"  # 文件类型过滤器
         )
 
-        if file_path:
+        if file_path and file_path.endswith(".proto"):
             self.filePath = file_path
-            self.ui.state_textBrowser.append("打开文件: " + file_path)
+            self.ui.state_textBrowser.append("找到文件 -> " + file_path)
             self.setWindowTitle(file_path)
+        elif not file_path.endswith(".proto"):
+            self.ui.state_textBrowser.append("文件格式错误 -> " + file_path)
+            return
         else:
             self.ui.state_textBrowser.append("文件不存在")
             return
-        self.xml_parser = XMLParse(file_path)
+        try:
+            self.xml_parser = XMLParse(file_path)
+            self.ui.state_textBrowser.append(f"文件解析成功")
+        except Exception as e:
+            self.ui.state_textBrowser.append(f"文件解析错误 -> {e}")
+            return
         t = threading.Thread(target=self.__parse_xml, args=(self.__parse_callback,), kwargs={})
         t.start()
     def __parse_xml(self, callback):

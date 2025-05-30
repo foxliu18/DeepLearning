@@ -18,18 +18,17 @@ class XMLParse:
             with open(file_name, 'r', encoding=encoding) as f:
                 self.tree = ET.parse(f)
                 self.root = self.tree.getroot()
-            print("XML parsed successfully.")
 
         except FileNotFoundError:
-            print(f"File '{file_name}' not found.")
+            raise Exception(f"File '{file_name}' not found.")
         except ET.ParseError as e:
-            print(f"XML parsing error: {e}")
+            raise Exception(f"XML parsing error: {e}")
         except PermissionError:
-            print(f"You don't have permission to read the file '{file_name}'.")
+            raise Exception(f"You don't have permission to read the file '{file_name}'.")
         except OSError:
-            print(f"Failed to open or read the file '{file_name}'. Please check if it's a valid XML file.")
+            raise Exception(f"Failed to open or read the file '{file_name}'. Please check if it's a valid XML file.")
         except Exception as e:
-            print(f"An unexpected error occurred: {e}")
+            raise Exception(f"An unexpected error occurred: {e}")
 
 
         self.variable_data = []
