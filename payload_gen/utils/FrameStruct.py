@@ -10,11 +10,11 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count,
 
     configUtil = ConfigUtil()
     frame_config_dict = configUtil.read_ini_frame_config()
-    fh = int(frame_config_dict["frame_header"], 0)
-    si = int(frame_config_dict["sender_info"], 0)
-    ri = int(frame_config_dict["rec_info"], 0)
+    fh = int(frame_config_dict["frame_header"], 0) & 0xFFFF
+    si = int(frame_config_dict["sender_info"], 0) & 0xFFFF
+    ri = int(frame_config_dict["rec_info"], 0) & 0xFFFF
     count_type = int(frame_config_dict["count_type"])
-    count_value = int(frame_config_dict["count_value"], 0)
+    count_value = int(frame_config_dict["count_value"], 0) & 0xFFFFFFFF
     # 光电帧结构
     if int(package_id, 0) == int("0xC3", 0):
         # 获取光电数据段
