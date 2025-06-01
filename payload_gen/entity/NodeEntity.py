@@ -38,11 +38,11 @@ class DataNode:
         self.out_type = ''
         self.out_data = ''
         self.size = ""
-        self.len_bit = ""
-        self.begin_byte = ''
-        self.begin_bit = ''
-        self.k1 = ""
-        self.k2 = ""
+        self.len_bit = "0"
+        self.begin_byte = '0'
+        self.begin_bit = '0'
+        self.k1 = "1"
+        self.k2 = "1"
         self.size = "0"
         self.unpack = ''
         self.struct_data_node_list = []
@@ -57,6 +57,6 @@ class SubDataNode:
         self.size = ''
         self.in_data = ''
         self.out_data = ''
-        self.begin_byte = ''
-        self.begin_bit = ''
-        self.len_bit = ''
+        self.begin_byte = '0'
+        self.begin_bit = '0'
+        self.len_bit = '0'

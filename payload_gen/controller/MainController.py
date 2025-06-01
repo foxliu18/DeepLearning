@@ -68,11 +68,18 @@ class MainController(QMainWindow):
         self.ui.auto_send_checkBox.stateChanged.connect(self.is_auto_send)
         self.ui.state_textBrowser.setMouseTracking(True)
         self.ui.add_pushButton.clicked.connect(self.add_blank_item)
+        self.ui.minu_pushButton.clicked.connect(self.minus_item)
+
+    def minus_item(self):
+        for item in self.ui.listWidget.selectedItems():
+            self.ui.listWidget.takeItem(self.ui.listWidget.row(item))
 
     def add_blank_item(self):
         item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
         data = DataNode()
         data.type = "data"
+        data.begin_byte = "0"
+        data.len_bit = '0'
         if self.checked_package is None:
             self.checked_package = PackageNode()
         widget = InputWidget(data)  # 创建自定义的输入框组件
