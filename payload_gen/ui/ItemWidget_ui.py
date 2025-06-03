@@ -48,6 +48,11 @@ class Ui_Item_Form(object):
         self.data_note_label.setText("")
         self.data_note_label.setObjectName("data_note_label")
         self.horizontalLayout.addWidget(self.data_note_label)
+        self.delete_pushButton = QtWidgets.QPushButton(self.widget)
+        self.delete_pushButton.setMinimumSize(QtCore.QSize(28, 28))
+        self.delete_pushButton.setMaximumSize(QtCore.QSize(28, 28))
+        self.delete_pushButton.setObjectName("delete_pushButton")
+        self.horizontalLayout.addWidget(self.delete_pushButton)
         self.verticalLayout_2.addLayout(self.horizontalLayout)
         self.horizontalLayout_2 = QtWidgets.QHBoxLayout()
         self.horizontalLayout_2.setObjectName("horizontalLayout_2")
@@ -122,6 +127,7 @@ class Ui_Item_Form(object):
     def retranslateUi(self, Item_Form):
         _translate = QtCore.QCoreApplication.translate
         Item_Form.setWindowTitle(_translate("Item_Form", "Form"))
+        self.delete_pushButton.setText(_translate("Item_Form", "×"))
         self.data_type_label.setText(_translate("Item_Form", "数据类型"))
         self.in_type_label.setText(_translate("Item_Form", "输出类型"))
         self.out_type_label.setText(_translate("Item_Form", "输入类型"))

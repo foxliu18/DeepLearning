@@ -70,21 +70,32 @@ class MainController(QMainWindow):
         self.ui.add_pushButton.clicked.connect(self.add_blank_item)
         self.ui.minu_pushButton.clicked.connect(self.minus_item)
 
+    def delete_item(self, item):
+        row = self.ui.listWidget.row(item)
+        self.ui.listWidget.takeItem(row)
     def minus_item(self):
         for item in self.ui.listWidget.selectedItems():
             self.ui.listWidget.takeItem(self.ui.listWidget.row(item))
 
     def add_blank_item(self):
-        item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
+        item = QListWidgetItem()  # 创建列表项
         data = DataNode()
         data.type = "data"
         data.begin_byte = "0"
         data.len_bit = '0'
         if self.checked_package is None:
             self.checked_package = PackageNode()
-        widget = InputWidget(data)  # 创建自定义的输入框组件
+        widget = InputWidget(item, data)  # 创建自定义的输入框组件
         widget.input_error.connect(self.error_handler)
+        widget.delete_requested.connect(self.delete_item)
         item.setSizeHint(widget.sizeHint())  # 设置行高
+        for itemChecked in self.ui.listWidget.selectedItems():
+            index =  self.ui.listWidget.row(itemChecked)
+            self.ui.listWidget.insertItem(index, item)
+            self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
+            self.itemList.append(item)
+            return
+
         self.ui.listWidget.addItem(item)  # 添加项
         self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
         self.itemList.append(item)
@@ -252,8 +263,9 @@ class MainController(QMainWindow):
             return
         for data in message.data_list:
             item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
-            widget = InputWidget(data)  # 创建自定义的输入框组件
+            widget = InputWidget(item, data)  # 创建自定义的输入框组件
             widget.input_error.connect(self.error_handler)
+            widget.delete_requested.connect(self.delete_item)
             item.setSizeHint(widget.sizeHint())  # 设置行高
             self.ui.listWidget.addItem(item)  # 添加项
             self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件

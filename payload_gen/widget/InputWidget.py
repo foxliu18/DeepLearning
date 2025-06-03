@@ -9,10 +9,13 @@ from PyQt5 import QtWidgets
 
 class InputWidget(QtWidgets.QWidget):
     input_error = pyqtSignal(str)
-    def __init__(self, data_node, parent=None):
+    delete_requested = pyqtSignal(QListWidgetItem)
+    def __init__(self, item, data_node, parent=None):
         super().__init__(parent)
         self.ui = Ui_Item_Form()
         self.ui.setupUi(self)
+
+        self.item = item
 
         self.ui.data_name_label.setText(data_node.name)
         self.ui.data_note_label.setText(data_node.note)
@@ -22,6 +25,8 @@ class InputWidget(QtWidgets.QWidget):
         self.ui.outtype_lineEdit.setText(data_node.out_type)
         self.ui.k1_lineEdit.setText(data_node.k1)
         self.ui.k2_lineEdit.setText(data_node.k2)
+
+        self.ui.delete_pushButton.clicked.connect(lambda : self.delete_requested.emit(self.item))
 
         self.data_node = data_node
         self.__init_list_widget()
