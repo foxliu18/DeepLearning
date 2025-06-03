@@ -112,7 +112,7 @@ class InputWidget(QtWidgets.QWidget):
                 except ValueError as e:
                     raise
                 if res_data_tuple[4]: ## 判断是否是0x开头的16进制输入, 16进制输入不参与k1 k2计算
-                    ret_data_tuple = (round(res_data_tuple[0]), res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
+                    ret_data_tuple = (res_data_tuple[0], res_data_tuple[1], res_data_tuple[2], res_data_tuple[3])
                 else:
                     ret_data_value = res_data_tuple[0]
                     if self.ui.k1_lineEdit.text() != "" and self.ui.k2_lineEdit.text() != "":
