@@ -109,10 +109,14 @@ def build_no_check_frame(data_array, data_list):
         byte_num = int(data_config[1])
         if int(data_config[3]) <= 8:
             bit_mode = (1 << int(data_config[3])) - 1
+            if isinstance(data_config[0], str) and data_config[0].startswith("0x"):
+                input_data = int(data_config[0], 0)
+            else:
+                input_data = data_config[0]
             if data_config[2] != "":
-                shit_data = (data_config[0] & bit_mode) << int(data_config[2])
+                shit_data = (input_data & bit_mode) << int(data_config[2])
             data_array[byte_num] |= (shit_data & 0xFF)
-        if int(data_config[3]) > 8:
+        elif int(data_config[3]) > 8:
             # 生成bit_len个0b1
             shift_mode = (1 << int(data_config[3])) - 1
             byte_size = int(int(data_config[3]) / 8)
