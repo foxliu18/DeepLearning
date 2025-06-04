@@ -1,19 +1,18 @@
 import ipaddress
 import os
 import threading
-from warnings import catch_warnings
 
 from PyQt5.QtCore import QTimer, Qt
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
 from payload_gen.controller.FrameConfigController import FrameConfigController
 from payload_gen.entity.NodeEntity import DataNode, PackageNode
+from payload_gen.ui.MainWindow_ui import Ui_MainWindow
 from payload_gen.utils.ConfigUtil import ConfigUtil
 from payload_gen.utils.FrameStruct import data_frame_construct
-from payload_gen.widget.InputWidget import InputWidget
-from payload_gen.ui.MainWindow_ui import Ui_MainWindow
 from payload_gen.utils.MulticastTool import MulticastTool
 from payload_gen.utils.XMLParse import XMLParse
+from payload_gen.widget.InputWidget import InputWidget
 
 
 class MainController(QMainWindow):
