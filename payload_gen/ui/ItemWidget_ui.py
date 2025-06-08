@@ -14,7 +14,7 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_Item_Form(object):
     def setupUi(self, Item_Form):
         Item_Form.setObjectName("Item_Form")
-        Item_Form.resize(1427, 222)
+        Item_Form.resize(1464, 221)
         Item_Form.setMaximumSize(QtCore.QSize(16777215, 400))
         font = QtGui.QFont()
         font.setPointSize(12)
@@ -22,8 +22,8 @@ class Ui_Item_Form(object):
         self.verticalLayout = QtWidgets.QVBoxLayout(Item_Form)
         self.verticalLayout.setObjectName("verticalLayout")
         self.widget = QtWidgets.QWidget(Item_Form)
-        self.widget.setMinimumSize(QtCore.QSize(0, 130))
-        self.widget.setMaximumSize(QtCore.QSize(16777215, 135))
+        self.widget.setMinimumSize(QtCore.QSize(0, 120))
+        self.widget.setMaximumSize(QtCore.QSize(16777215, 125))
         font = QtGui.QFont()
         font.setPointSize(12)
         self.widget.setFont(font)
@@ -49,8 +49,8 @@ class Ui_Item_Form(object):
         self.data_note_label.setObjectName("data_note_label")
         self.horizontalLayout.addWidget(self.data_note_label)
         self.delete_pushButton = QtWidgets.QPushButton(self.widget)
-        self.delete_pushButton.setMinimumSize(QtCore.QSize(25, 25))
-        self.delete_pushButton.setMaximumSize(QtCore.QSize(25, 25))
+        self.delete_pushButton.setMinimumSize(QtCore.QSize(20, 20))
+        self.delete_pushButton.setMaximumSize(QtCore.QSize(20, 20))
         self.delete_pushButton.setObjectName("delete_pushButton")
         self.horizontalLayout.addWidget(self.delete_pushButton)
         self.verticalLayout_2.addLayout(self.horizontalLayout)
@@ -109,7 +109,7 @@ class Ui_Item_Form(object):
         self.horizontalLayout_2.addWidget(self.k2_lineEdit)
         self.verticalLayout_2.addLayout(self.horizontalLayout_2)
         self.listWidget = QtWidgets.QListWidget(self.widget)
-        self.listWidget.setMinimumSize(QtCore.QSize(0, 50))
+        self.listWidget.setMinimumSize(QtCore.QSize(0, 45))
         self.listWidget.setMaximumSize(QtCore.QSize(16777215, 300))
         self.listWidget.setStyleSheet("#listWidget{\n"
 "border:none\n"
