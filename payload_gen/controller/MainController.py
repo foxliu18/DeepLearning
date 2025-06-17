@@ -199,7 +199,7 @@ class MainController(QMainWindow):
     def open_file_dialog(self):
 
         root_file = "D:/gc_system/services"
-        if os.path.exists(root_file) is False:
+        if not os.path.exists(root_file):
             root_file = "../data/proto"
         # 打开文件选择对话框
         file_path, _ = QFileDialog.getOpenFileName(
