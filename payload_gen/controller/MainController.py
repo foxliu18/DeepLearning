@@ -2,7 +2,7 @@ import ipaddress
 import os
 import threading
 
-from PyQt5.QtCore import QTimer, Qt
+from PyQt5.QtCore import QTimer, Qt, QEvent
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
 from payload_gen.controller.FrameConfigController import FrameConfigController
@@ -68,6 +68,7 @@ class MainController(QMainWindow):
         self.ui.state_textBrowser.setMouseTracking(True)
         self.ui.add_pushButton.clicked.connect(self.add_blank_item)
         self.ui.minu_pushButton.clicked.connect(self.minus_item)
+        self.ui.state_textBrowser.installEventFilter(self)
 
     def delete_item(self, item):
         row = self.ui.listWidget.row(item)
@@ -99,9 +100,12 @@ class MainController(QMainWindow):
         self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
         self.itemList.append(item)
 
-    def mousePressEvent(self, event):
-        if event.button() == Qt.RightButton:
-            self.ui.state_textBrowser.clear()
+    def  eventFilter(self, obj, event):
+        if obj == self.ui.state_textBrowser and event.type() == QEvent.MouseButtonDblClick:
+            if event.button() == Qt.RightButton:
+                self.ui.state_textBrowser.clear()
+            return True  # 表示事件已处理
+        return super().eventFilter(obj, event)
     def is_auto_send(self, state):
         ini_frame_dict = self.configUtil.read_ini_frame_config()
         if ini_frame_dict['time_interval'] == '' or ini_frame_dict['time_interval'] == 0:
