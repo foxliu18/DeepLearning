@@ -100,12 +100,9 @@ class MainController(QMainWindow):
         self.ui.listWidget.setItemWidget(item, widget)  # 设置项的自定义组件
         self.itemList.append(item)
 
-    def  eventFilter(self, obj, event):
-        if obj == self.ui.state_textBrowser and event.type() == QEvent.MouseButtonDblClick:
-            if event.button() == Qt.RightButton:
-                self.ui.state_textBrowser.clear()
-            return True  # 表示事件已处理
-        return super().eventFilter(obj, event)
+    def  mouseDoubleClickEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self.ui.state_textBrowser.clear()
     def is_auto_send(self, state):
         ini_frame_dict = self.configUtil.read_ini_frame_config()
         if ini_frame_dict['time_interval'] == '' or ini_frame_dict['time_interval'] == 0:
