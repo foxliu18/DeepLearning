@@ -5,6 +5,7 @@ import threading
 from PyQt5.QtCore import QTimer, Qt, QEvent
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
+from payload_gen.controller.FrameAnalyseController import FrameAnalyseController
 from payload_gen.controller.FrameConfigController import FrameConfigController
 from payload_gen.entity.NodeEntity import DataNode, PackageNode
 from payload_gen.ui.MainWindow_ui import Ui_MainWindow
@@ -31,11 +32,9 @@ class MainController(QMainWindow):
         self.frame_count = 0
         self.timer = QTimer()
         self.send_interval = 0
-
         self.filePath = ''
-
         self.xml_parser = None
-
+        self.frame_analyser = None
         self.__init_widget__()
 
     def __init_widget__(self):
@@ -61,6 +60,7 @@ class MainController(QMainWindow):
         self.ui.conn_pBtn.clicked.connect(self.initMulticast)
         self.ui.action_add_file.triggered.connect(self.open_file_dialog)
         self.ui.f_action.triggered.connect(self.frame_config)
+        self.ui.actionzu.triggered.connect(self.open_frame_analyse)
         self.ui.msg_id_comboBox.currentTextChanged.connect(self.change_msg)
         self.ui.package_comboBox.currentTextChanged.connect(self.change_package)
         self.timer.timeout.connect(self.send_msg)
@@ -69,6 +69,14 @@ class MainController(QMainWindow):
         self.ui.add_pushButton.clicked.connect(self.add_blank_item)
         self.ui.minu_pushButton.clicked.connect(self.minus_item)
         self.ui.state_textBrowser.installEventFilter(self)
+
+    def open_frame_analyse(self):
+        if self.xml_parser is None:
+            self.ui.state_textBrowser.append("Please select a proto file first")
+            return
+        self.frame_analyser = FrameAnalyseController(self.xml_parser)
+        self.frame_analyser.show()
+
 
     def delete_item(self, item):
         row = self.ui.listWidget.row(item)

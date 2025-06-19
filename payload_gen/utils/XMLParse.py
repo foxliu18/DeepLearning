@@ -43,8 +43,8 @@ class XMLParse:
         for package in self.root.findall('package'):
             package_node = PackageNode()
             package_node.__dict__.update(package.attrib)
-            if package_node.rw != 'r':
-                continue
+            # if package_node.rw != 'r':
+            #     continue
             for message in package.findall('message'):
                 message_node = MessageNode()
                 message_node.__dict__.update(message.attrib)
@@ -92,6 +92,24 @@ class XMLParse:
 
     def find_package_by_id(self, package_id):
         return self.package_dict.get(package_id)
+
+    def get_msg_from_package(self, package_id, msg_id):
+        package = self.find_package_by_id(package_id)
+        for message in package.message_list:
+            if message.id == msg_id:
+                return message
+        return None
+
+    def find_all_message_id_by_package_id(self, package_id):
+        package = self.find_package_by_id(package_id)
+        if package is None:
+            return []
+        message_id_list = []
+        for message in package.message_list:
+            if message.id == "":
+                continue
+            message_id_list.append(message.id)
+        return message_id_list
 
     def variableInfo(self):
         var_info = []

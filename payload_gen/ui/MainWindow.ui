@@ -536,7 +536,7 @@
   </action>
   <action name="actionzu">
    <property name="text">
-    <string>组播设置</string>
+    <string>帧分解</string>
    </property>
   </action>
   <action name="f_action">
