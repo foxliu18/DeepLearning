@@ -6,7 +6,6 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count,
     if frame_size == 0:
         return None
     res_data_array = bytearray(frame_size)
-    full_data_package = bytearray()
 
     configUtil = ConfigUtil()
     frame_config_dict = configUtil.read_ini_frame_config()
@@ -105,6 +104,7 @@ def str_to_fixed_length_bytes(s: str, length: int, encoding='utf-8') -> bytearra
     return bytearray(padded)
 
 def build_no_check_frame(data_array, data_list):
+    shit_data = 0
     for data_config in data_list:
         byte_num = int(data_config[1])
         if int(data_config[3]) <= 8:

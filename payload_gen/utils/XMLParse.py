@@ -75,7 +75,7 @@ class XMLParse:
                     message_node.data_list.append(data_node)
                 package_node.message_list.append(message_node)
             self.package_list.append(package_node)
-            self.package_dict[package_node.id] = package_node
+            self.package_dict[int(package_node.id, 0)] = package_node
 
 
     def find_all_variable_from_message(self):
@@ -91,12 +91,14 @@ class XMLParse:
         return self.package_list
 
     def find_package_by_id(self, package_id):
+        if type(package_id) is not int:
+            package_id = int(package_id, 0)
         return self.package_dict.get(package_id)
 
     def get_msg_from_package(self, package_id, msg_id):
         package = self.find_package_by_id(package_id)
         for message in package.message_list:
-            if message.id == msg_id:
+            if message.id == msg_id or message.id == str(int(msg_id, 0)):
                 return message
         return None
 
@@ -108,7 +110,7 @@ class XMLParse:
         for message in package.message_list:
             if message.id == "":
                 continue
-            message_id_list.append(message.id)
+            message_id_list.append(int(message.id, 0))
         return message_id_list
 
     def variableInfo(self):
