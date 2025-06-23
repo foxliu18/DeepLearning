@@ -55,8 +55,13 @@ class MulticastTool:
         while self.running:
             try:
                 message, _ = self.receive_socket.recvfrom(1024)
-                message = message.decode('utf-8')
-                print(f"Received: {message}")
+                if isinstance(message, bytes):
+                    out_str = ' '.join(format(byte, '02x') for byte in message).upper()
+                    print(out_str)
+                    continue
+                else:
+                    message = message.decode('utf-8')
+                    print(f"Received: {message}")
             except Exception as e:
                 print(f"Error receiving message: {e}")
 

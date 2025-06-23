@@ -175,6 +175,11 @@ class MainController(QMainWindow):
             self.ui.state_textBrowser.append("Multicast initialize failed")
             return False
         self.multicast.setup_send()
+        if self.multicast.running :
+            pass
+        else:
+            self.multicast.setup_receive()
+            # self.multicast.start_receiving()
         ini_config_dict = {"ip": self.group_ip, "local_port": self.bind_port, "host_port": self.group_port}
         self.configUtil.write_ini_config(ini_config_dict)
         return True
