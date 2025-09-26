@@ -1,5 +1,4 @@
-from PyQt5.QtWidgets import QWidget, QDialog
-from matplotlib.pyplot import connect
+from PyQt5.QtWidgets import QDialog
 
 from payload_gen.ui.FrameConfig_ui import Ui_FrameConfigWidget
 from payload_gen.utils.ConfigUtil import ConfigUtil
