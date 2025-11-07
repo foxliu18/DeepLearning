@@ -1,7 +1,8 @@
 import xml.etree.ElementTree as ET
 import chardet
 
-from payload_gen.entity.NodeEntity import PackageNode, MessageNode, DataNode, SubDataNode
+from payload_gen.entity.NodeEntity import PackageNode, MessageNode, DataNode, SubDataNode, ReportNode
+
 
 class XMLParse:
     def __init__(self, file_name):
@@ -73,6 +74,34 @@ class XMLParse:
                         data_node.begin_bit = "0"
                         data_node.unpack = package_node.unpack
                     message_node.data_list.append(data_node)
+                for report in message.findall('report'):
+                    reportNode = ReportNode()
+                    reportNode.__dict__.update(report.attrib)
+                    for data in report.findall('data'):
+                        data_node = DataNode()
+                        data_node.__dict__.update(data.attrib)
+                        if data_node.type == 'enum':
+                            for sub_data in data.findall('data'):
+                                sub_data_node = SubDataNode()
+                                sub_data_node.__dict__.update(sub_data.attrib)
+                                data_node.sub_data_list.append(sub_data_node)
+                        elif data_node.type == 'struct':
+                            min_begin_byte = int(message_node.size)
+                            for struct_data in data.findall('data'):
+                                struct_data_node = DataNode()
+                                struct_data_node.__dict__.update(struct_data.attrib)
+                                if struct_data_node.begin_byte != "":
+                                    min_begin_byte = min(int(struct_data_node.begin_byte), min_begin_byte)
+                                for sub_data in struct_data.findall('data'):
+                                    sub_data_node = SubDataNode()
+                                    sub_data_node.__dict__.update(sub_data.attrib)
+                                    struct_data_node.sub_data_list.append(sub_data_node)
+
+                                data_node.struct_data_node_list.append(struct_data_node)
+                            data_node.begin_byte = str(min_begin_byte)
+                            data_node.begin_bit = "0"
+                            data_node.unpack = package_node.unpack
+                    message_node.report_list.append(data_node)
                 package_node.message_list.append(message_node)
             self.package_list.append(package_node)
             self.package_dict[int(package_node.id, 0)] = package_node

@@ -255,6 +255,12 @@ class MainController(QMainWindow):
         for package in packages:
             if package.rw == "r":
                 self.ui.package_comboBox.addItem(package.id + "_" + package.note, package.id)
+            elif package.rw == "w":
+                for message in package.message_list:
+                    if len(message.report_list) > 0:
+                        self.ui.package_comboBox.addItem(package.id + "_" + package.note, package.id)
+                        break
+
         self.ui.package_comboBox.setCurrentIndex(0)
 
     def fill_package_ui(self, package_node):

@@ -2,7 +2,6 @@ from PyQt5.QtCore import pyqtSignal
 from PyQt5.QtWidgets import QDialog, QWidget, QCheckBox, QLabel, QHBoxLayout, QListWidgetItem, QRadioButton
 
 from payload_gen.entity.NodeEntity import PackageNode
-from payload_gen.ui.packageSelt_ui import Ui_select_Dialog
 
 class PackageInfoWidget(QWidget):
     def __init__(self, package_item):

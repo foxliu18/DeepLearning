@@ -25,6 +25,15 @@ class MessageNode:
         self.type = ''
         self.report = ""
         self.data_list = []
+        self.report_list = []
+
+class ReportNode:
+    def __init__(self, **kwargs):
+        super().__init__()
+        self.__dict__.update(kwargs)
+        self.size = ""
+        self.type = ""
+        self.data_list = []
 
 
 class DataNode:
