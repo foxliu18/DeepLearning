@@ -86,7 +86,7 @@ class XMLParse:
                                 sub_data_node.__dict__.update(sub_data.attrib)
                                 data_node.sub_data_list.append(sub_data_node)
                         elif data_node.type == 'struct':
-                            min_begin_byte = int(message_node.size)
+                            min_begin_byte = int(reportNode.size)
                             for struct_data in data.findall('data'):
                                 struct_data_node = DataNode()
                                 struct_data_node.__dict__.update(struct_data.attrib)
@@ -101,7 +101,8 @@ class XMLParse:
                             data_node.begin_byte = str(min_begin_byte)
                             data_node.begin_bit = "0"
                             data_node.unpack = package_node.unpack
-                    message_node.report_list.append(data_node)
+                        reportNode.data_list.append(data_node)
+                    message_node.report_node = reportNode
                 package_node.message_list.append(message_node)
             self.package_list.append(package_node)
             self.package_dict[int(package_node.id, 0)] = package_node

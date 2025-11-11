@@ -199,12 +199,17 @@ class MainController(QMainWindow):
         if len(res_data_list) == 0:
             return None
         try:
+            ## 指令回报帧数据
+            if self.checked_message.report == "true":
+               param = "report"
+            else: ## 其他遥测数据
+               param = self.checked_package.unpack
             byteArray  = data_frame_construct(res_data_list,
                                           self.ui.package_comboBox.currentData(),
                                           int(self.ui.msg_size_lineEdit.text()),
                                           self.ui.msg_id_comboBox.currentData(),
                                           self.frame_count,
-                                          self.checked_package.unpack)
+                                          param)
         except Exception as e :
             self.ui.state_textBrowser.append(f"{e}")
             return None
@@ -257,7 +262,7 @@ class MainController(QMainWindow):
                 self.ui.package_comboBox.addItem(package.id + "_" + package.note, package.id)
             elif package.rw == "w":
                 for message in package.message_list:
-                    if len(message.report_list) > 0:
+                    if message.report_node!= "" and len(message.report_node.data_list) > 0:
                         self.ui.package_comboBox.addItem(package.id + "_" + package.note, package.id)
                         break
 
@@ -280,7 +285,12 @@ class MainController(QMainWindow):
     def create_input_widget(self, message):
         if message is None:
             return
-        for data in message.data_list:
+        if message.report == "true" and message.report_node != "": ## 指令回报消息数据
+            msg_data_list = message.report_node.data_list
+        else: ## 遥测数据
+            msg_data_list = message.data_list
+
+        for data in msg_data_list:
             item = QListWidgetItem(self.ui.listWidget)  # 创建列表项
             widget = InputWidget(item, data)  # 创建自定义的输入框组件
             widget.input_error.connect(self.error_handler)
@@ -316,6 +326,8 @@ class MainController(QMainWindow):
                 self.ui.msg_size_lineEdit.setText(message.size)
                 self.create_input_widget(message)
                 self.checked_message = message
+                if message.report == "true" and message.report_node != "":
+                    self.ui.msg_size_lineEdit.setText(message.report_node.size)
                 break
 
     def change_package(self, package_id_note):

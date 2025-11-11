@@ -2,7 +2,7 @@
 from payload_gen.utils.CRCUtils import *
 from payload_gen.utils.ConfigUtil import ConfigUtil
 
-def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count, unpack):
+def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count, param=None):
     if frame_size == 0:
         return None
     res_data_array = bytearray(frame_size)
@@ -42,7 +42,7 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count,
         full_data_package[0] = 0xC9
         full_data_package[1] = len(res_data_array)
         full_data_package[2:] = res_data_array
-    elif int(package_id, 0) == int("0xCB", 0) and unpack == '../device/package_mssl_telem_cy15.dll':
+    elif int(package_id, 0) == int("0xCB", 0) and param == '../device/package_mssl_telem_cy15.dll':
         missile_data_array = build_slot_B_frame(res_data_array, data_list, msg_id)
         package_data_array = bytearray(frame_size +6)
 
@@ -57,7 +57,7 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count,
         full_data_package[0] = 0xCB
         full_data_package[1] = len(package_data_array)
         full_data_package[2:] = package_data_array
-    elif unpack == '../device/package_complete_variable.dll': # 应答机器数据包
+    elif param == '../device/package_complete_variable.dll': # 应答机器数据包
         res_data_array = build_no_check_frame(res_data_array, data_list)
         full_data_package = bytearray(frame_size + 7)
         full_data_package[0] = int(package_id, 0)
@@ -68,6 +68,15 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count,
         full_data_package[5] = int(msg_id,0)
         full_data_package[6:-1] = res_data_array
         full_data_package[-1] = getChecksum(full_data_package[5:-1])
+    elif param == 'report': ## 应答包回复帧
+        res_data_array = build_no_check_frame(res_data_array, data_list)
+        full_data_package = bytearray(frame_size + 5)
+        full_data_package[0] = 0xAA
+        full_data_package[1] = len(res_data_array) + 3
+        full_data_package[2] = int(package_id, 0)
+        full_data_package[3] = int(msg_id, 0)
+        full_data_package[4] = 0x00
+        full_data_package[5:] = res_data_array
     else:
         # 数据包不带校验
         res_data_array = build_no_check_frame(res_data_array, data_list)

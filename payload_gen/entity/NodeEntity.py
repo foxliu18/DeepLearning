@@ -25,7 +25,7 @@ class MessageNode:
         self.type = ''
         self.report = ""
         self.data_list = []
-        self.report_list = []
+        self.report_node = ""
 
 class ReportNode:
     def __init__(self, **kwargs):
