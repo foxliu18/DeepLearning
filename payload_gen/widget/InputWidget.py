@@ -1,5 +1,4 @@
 from PyQt5.QtCore import QSize, pyqtSignal
-from PyQt5.QtGui import QIcon
 from PyQt5.QtWidgets import QListWidgetItem
 
 from payload_gen.ui.ItemWidget_ui import Ui_Item_Form
@@ -106,8 +105,6 @@ class InputWidget(QtWidgets.QWidget):
         item = self.ui.listWidget.item(0)
         widget = self.ui.listWidget.itemWidget(item)
 
-        ret_data_value = 0
-        ret_data_tuple = ()
         if self.data_node.type == "struct":
             for i in range(self.ui.listWidget.count()):
                 item = self.ui.listWidget.item(i)
