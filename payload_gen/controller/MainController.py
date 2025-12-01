@@ -2,6 +2,8 @@ import ipaddress
 import os
 import threading
 
+import pandas as pd
+
 from PyQt5.QtCore import QTimer, Qt, QEvent
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
@@ -60,6 +62,7 @@ class MainController(QMainWindow):
         self.ui.conn_pBtn.clicked.connect(self.initMulticast)
         self.ui.action_add_file.triggered.connect(self.open_file_dialog)
         self.ui.f_action.triggered.connect(self.frame_config)
+        self.ui.actionname_out.triggered.connect(self.parameters_out)
         self.ui.actionzu.triggered.connect(self.open_frame_analyse)
         self.ui.msg_id_comboBox.currentTextChanged.connect(self.change_msg)
         self.ui.package_comboBox.currentTextChanged.connect(self.change_package)
@@ -69,6 +72,22 @@ class MainController(QMainWindow):
         self.ui.add_pushButton.clicked.connect(self.add_blank_item)
         self.ui.minu_pushButton.clicked.connect(self.minus_item)
         self.ui.state_textBrowser.installEventFilter(self)
+
+
+    def parameters_out(self):
+        names_list = []
+        note_list = []
+        out_type_list = []
+
+        if self.checked_message is not None:
+            for data in self.checked_message.data_list:
+                names_list.append(data.name)
+                note_list.append(data.note)
+                out_type_list.append(data.out_type)
+            data_frame = pd.DataFrame({'note': note_list, 'names': names_list, 'out_type': out_type_list})
+            data_frame.to_excel(f"output_names.xlsx", index=False, engine='openpyxl')
+
+
 
     def open_frame_analyse(self):
         if self.xml_parser is None:

@@ -217,9 +217,12 @@ class Ui_MainWindow(object):
         self.actionzu.setObjectName("actionzu")
         self.f_action = QtWidgets.QAction(MainWindow)
         self.f_action.setObjectName("f_action")
+        self.actionname_out = QtWidgets.QAction(MainWindow)
+        self.actionname_out.setObjectName("actionname_out")
         self.file_menu.addAction(self.action_add_file)
         self.setting_menu.addAction(self.actionzu)
         self.setting_menu.addAction(self.f_action)
+        self.setting_menu.addAction(self.actionname_out)
         self.menuBar.addAction(self.file_menu.menuAction())
         self.menuBar.addAction(self.setting_menu.menuAction())
 
@@ -248,3 +251,4 @@ class Ui_MainWindow(object):
         self.action_add_file.setText(_translate("MainWindow", "添加"))
         self.actionzu.setText(_translate("MainWindow", "帧分解"))
         self.f_action.setText(_translate("MainWindow", "帧设置"))
+        self.actionname_out.setText(_translate("MainWindow", "变量名输出"))

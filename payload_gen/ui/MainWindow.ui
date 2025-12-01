@@ -519,6 +519,7 @@
     </property>
     <addaction name="actionzu"/>
     <addaction name="f_action"/>
+    <addaction name="actionname_out"/>
    </widget>
    <addaction name="file_menu"/>
    <addaction name="setting_menu"/>
@@ -542,6 +543,11 @@
   <action name="f_action">
    <property name="text">
     <string>帧设置</string>
+   </property>
+  </action>
+  <action name="actionname_out">
+   <property name="text">
+    <string>变量名输出</string>
    </property>
   </action>
  </widget>
