@@ -62,7 +62,7 @@ class MainController(QMainWindow):
         self.ui.conn_pBtn.clicked.connect(self.initMulticast)
         self.ui.action_add_file.triggered.connect(self.open_file_dialog)
         self.ui.f_action.triggered.connect(self.frame_config)
-        self.ui.actionname_out.triggered.connect(self.parameters_out)
+        self.ui.action_name_out.triggered.connect(self.parameters_out)
         self.ui.actionzu.triggered.connect(self.open_frame_analyse)
         self.ui.msg_id_comboBox.currentTextChanged.connect(self.change_msg)
         self.ui.package_comboBox.currentTextChanged.connect(self.change_package)
@@ -87,10 +87,9 @@ class MainController(QMainWindow):
             try:
                 data_frame = pd.DataFrame({'note': note_list, 'names': names_list, 'out_type': out_type_list})
                 data_frame.to_excel(f"output_names.xlsx", index=False, engine='openpyxl')
+                self.ui.state_textBrowser.append(f"变量名导出完成")
             except Exception as e:
-                print(e)
-
-
+                self.ui.state_textBrowser.append(f"{e}")
 
 
     def open_frame_analyse(self):
