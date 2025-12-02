@@ -84,8 +84,12 @@ class MainController(QMainWindow):
                 names_list.append(data.name)
                 note_list.append(data.note)
                 out_type_list.append(data.out_type)
-            data_frame = pd.DataFrame({'note': note_list, 'names': names_list, 'out_type': out_type_list})
-            data_frame.to_excel(f"output_names.xlsx", index=False, engine='openpyxl')
+            try:
+                data_frame = pd.DataFrame({'note': note_list, 'names': names_list, 'out_type': out_type_list})
+                data_frame.to_excel(f"output_names.xlsx", index=False, engine='openpyxl')
+            except Exception as e:
+                print(e)
+
 
 
 
