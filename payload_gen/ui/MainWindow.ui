@@ -506,7 +506,9 @@
      <string>文件</string>
     </property>
     <addaction name="action_add_file"/>
+    <addaction name="separator"/>
     <addaction name="action_name_out"/>
+    <addaction name="action_cmd_out"/>
    </widget>
    <widget class="QMenu" name="setting_menu">
     <property name="font">
@@ -548,6 +550,11 @@
   <action name="action_name_out">
    <property name="text">
     <string>变量名导出</string>
+   </property>
+  </action>
+  <action name="action_cmd_out">
+   <property name="text">
+    <string>指令名导出</string>
    </property>
   </action>
  </widget>

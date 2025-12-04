@@ -105,7 +105,12 @@ class XMLParse:
                     message_node.report_node = reportNode
                 package_node.message_list.append(message_node)
             self.package_list.append(package_node)
-            self.package_dict[int(package_node.id, 0)] = package_node
+            if package_node.rw != 'r':
+                # 指令存储id，
+                self.package_dict[package_node.id + "_" + package_node.note] = package_node
+            else:
+                self.package_dict[int(package_node.id, 0)] = package_node
+
 
 
     def find_all_variable_from_message(self):
@@ -121,8 +126,13 @@ class XMLParse:
         return self.package_list
 
     def find_package_by_id(self, package_id):
-        if type(package_id) is not int:
-            package_id = int(package_id, 0)
+        if package_id.find("_") != -1:
+            return self.package_dict.get(package_id)
+        elif type(package_id) is not int:
+            try:
+                package_id = int(package_id, 0)
+            except ValueError as e:
+                print(e)
         return self.package_dict.get(package_id)
 
     def get_msg_from_package(self, package_id, msg_id):

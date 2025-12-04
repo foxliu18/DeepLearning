@@ -63,6 +63,7 @@ class MainController(QMainWindow):
         self.ui.action_add_file.triggered.connect(self.open_file_dialog)
         self.ui.f_action.triggered.connect(self.frame_config)
         self.ui.action_name_out.triggered.connect(self.parameters_out)
+        self.ui.action_cmd_out.triggered.connect(self.cmd_out)
         self.ui.actionzu.triggered.connect(self.open_frame_analyse)
         self.ui.msg_id_comboBox.currentTextChanged.connect(self.change_msg)
         self.ui.package_comboBox.currentTextChanged.connect(self.change_package)
@@ -74,22 +75,65 @@ class MainController(QMainWindow):
         self.ui.state_textBrowser.installEventFilter(self)
 
 
+    def cmd_out(self):
+        names_list = []
+        note_list = []
+        out_type_list = []
+
+        if self.xml_parser is None:
+            return
+
+        packages = self.xml_parser.get_all_package()
+        for package in packages:
+            if package.rw == "w":
+                names_list.append(" ")
+                note_list.append(package.note)
+                out_type_list.append(" ")
+                for message in package.message_list:
+                    for data in message.data_list:
+                        names_list.append(data.name)
+                        note_list.append(data.note)
+                        out_type_list.append(data.out_type)
+        try:
+            data_frame = pd.DataFrame({'note': note_list, 'names': names_list, 'out_type': out_type_list})
+            data_frame.to_excel(f"output_names.xlsx", index=False, engine='openpyxl')
+            self.ui.state_textBrowser.append(f"指令名导出完成")
+        except Exception as e:
+            self.ui.state_textBrowser.append(f"{e}")
+
+
+
     def parameters_out(self):
         names_list = []
         note_list = []
         out_type_list = []
 
-        if self.checked_message is not None:
-            for data in self.checked_message.data_list:
-                names_list.append(data.name)
-                note_list.append(data.note)
-                out_type_list.append(data.out_type)
-            try:
-                data_frame = pd.DataFrame({'note': note_list, 'names': names_list, 'out_type': out_type_list})
-                data_frame.to_excel(f"output_names.xlsx", index=False, engine='openpyxl')
-                self.ui.state_textBrowser.append(f"变量名导出完成")
-            except Exception as e:
-                self.ui.state_textBrowser.append(f"{e}")
+        if self.xml_parser is None:
+            return
+
+        packages = self.xml_parser.get_all_package()
+        for package in packages:
+            if package.rw == "r":
+                names_list.append(" ")
+                note_list.append(package.note)
+                out_type_list.append(" ")
+                for message in package.message_list:
+                    for data in message.data_list:
+                        names_list.append(data.name)
+                        note_list.append(data.note)
+                        out_type_list.append(data.out_type)
+
+        # if self.checked_message is not None:
+        #     for data in self.checked_message.data_list:
+        #         names_list.append(data.name)
+        #         note_list.append(data.note)
+        #         out_type_list.append(data.out_type)
+        try:
+            data_frame = pd.DataFrame({'note': note_list, 'names': names_list, 'out_type': out_type_list})
+            data_frame.to_excel(f"output_names.xlsx", index=False, engine='openpyxl')
+            self.ui.state_textBrowser.append(f"变量名导出完成")
+        except Exception as e:
+            self.ui.state_textBrowser.append(f"{e}")
 
 
     def open_frame_analyse(self):
@@ -373,7 +417,9 @@ class MainController(QMainWindow):
         pkg_id_list = package_id_note.split("_")
 
         # 使用XML解析器根据包标识符查找包
-        self.checked_package = self.xml_parser.find_package_by_id(pkg_id_list[0])
+        self.checked_package = self.xml_parser.find_package_by_id(package_id_note)
+        if self.checked_package is None:
+            self.checked_package = self.xml_parser.find_package_by_id(pkg_id_list[0])
 
         # 清空消息标识符组合框以准备新的填充
         self.ui.msg_id_comboBox.clear()
