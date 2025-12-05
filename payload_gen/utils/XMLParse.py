@@ -85,6 +85,11 @@ class XMLParse:
                                 sub_data_node = SubDataNode()
                                 sub_data_node.__dict__.update(sub_data.attrib)
                                 data_node.sub_data_list.append(sub_data_node)
+                        elif data_node.type == 'code':
+                            for cmd_data in data.findall('data'):
+                                cmd_data_node = DataNode()
+                                cmd_data_node.__dict__.update(cmd_data.attrib)
+                                data_node.cmd_data_list.append(cmd_data_node)
                         elif data_node.type == 'struct':
                             min_begin_byte = int(reportNode.size)
                             for struct_data in data.findall('data'):

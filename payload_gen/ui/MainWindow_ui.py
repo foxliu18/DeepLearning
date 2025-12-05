@@ -252,7 +252,7 @@ class Ui_MainWindow(object):
         self.label.setText(_translate("MainWindow", "TextLabel"))
         self.file_menu.setTitle(_translate("MainWindow", "文件"))
         self.setting_menu.setTitle(_translate("MainWindow", "设置"))
-        self.action_add_file.setText(_translate("MainWindow", "添加"))
+        self.action_add_file.setText(_translate("MainWindow", "添加文件"))
         self.actionzu.setText(_translate("MainWindow", "帧分解"))
         self.f_action.setText(_translate("MainWindow", "帧设置"))
         self.action_name_out.setText(_translate("MainWindow", "变量名导出"))

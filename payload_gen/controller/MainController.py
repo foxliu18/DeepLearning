@@ -122,12 +122,6 @@ class MainController(QMainWindow):
                         names_list.append(data.name)
                         note_list.append(data.note)
                         out_type_list.append(data.out_type)
-
-        # if self.checked_message is not None:
-        #     for data in self.checked_message.data_list:
-        #         names_list.append(data.name)
-        #         note_list.append(data.note)
-        #         out_type_list.append(data.out_type)
         try:
             data_frame = pd.DataFrame({'note': note_list, 'names': names_list, 'out_type': out_type_list})
             data_frame.to_excel(f"output_names.xlsx", index=False, engine='openpyxl')
@@ -375,7 +369,10 @@ class MainController(QMainWindow):
         for i in range(self.ui.listWidget.count()):
             item = self.ui.listWidget.item(i)
             widget = self.ui.listWidget.itemWidget(item)
-            data_list = widget.get_data_value()
+            try:
+                data_list = widget.get_data_value()
+            except Exception as e :
+                self.ui.state_textBrowser.append(f"{e}")
             for data in data_list:
                 res_data_list.append(data)
                 # print(data)
@@ -388,7 +385,7 @@ class MainController(QMainWindow):
         self.checked_message = None
         self.ui.listWidget.clear()
         for message in self.checked_package.message_list:
-            if current_text == (message.id + "_" + message.note) or current_text == message.note:
+            if current_text == (message.id + "_" + message.note) or current_text == (message.id + "_" + message.command +"_"+message.note) or current_text == message.note:
                 self.ui.msg_size_lineEdit.setText(message.size)
                 self.create_input_widget(message)
                 self.checked_message = message
@@ -439,6 +436,9 @@ class MainController(QMainWindow):
                 self.ui.msg_id_comboBox.setCurrentText(self.checked_package.message_list[0].note)
             else:
                 # 如果消息标识符非空，则组合消息标识符和笔记后添加到组合框
-                self.ui.msg_id_comboBox.addItem(msg.id + "_" + msg.note, msg.id)
+                if msg.command == "":
+                    self.ui.msg_id_comboBox.addItem(msg.id + "_" + msg.note, msg.id)
+                else:
+                    self.ui.msg_id_comboBox.addItem(msg.id + "_" + msg.command + "_"+ msg.note, msg.id)
                 self.ui.msg_id_comboBox.setCurrentText(
                     self.checked_package.message_list[0].id + "_" + self.checked_package.message_list[0].note)

@@ -36,6 +36,14 @@ class ReportNode:
         self.data_list = []
 
 
+class CmdDataNode:
+    def __init__(self, **kwargs):
+        super().__init__()
+        self.__dict__.update(kwargs)
+        self.note = ''  # 变量名
+        self.in_data = ''
+        self.out_data = ''
+
 class DataNode:
     def __init__(self, **kwargs):
         super().__init__()
@@ -54,6 +62,7 @@ class DataNode:
         self.k2 = "1"
         self.size = "0"
         self.unpack = ''
+        self.cmd_data_list = []
         self.struct_data_node_list = []
         self.sub_data_list = []
 

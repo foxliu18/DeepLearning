@@ -528,7 +528,7 @@
   </widget>
   <action name="action_add_file">
    <property name="text">
-    <string>添加</string>
+    <string>添加文件</string>
    </property>
    <property name="font">
     <font>
