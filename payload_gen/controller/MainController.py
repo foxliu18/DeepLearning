@@ -260,13 +260,16 @@ class MainController(QMainWindow):
             return None
         try:
             ## 指令回报帧数据
-            if self.checked_message.report == "true":
+            if self.checked_message.report == "true" and self.checked_message.data_list[0].type != "code":
                param = "report"
+            elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "code":
+                param = "code"
             else: ## 其他遥测数据
                param = self.checked_package.unpack
             byteArray  = data_frame_construct(res_data_list,
-                                          self.ui.package_comboBox.currentData(),
+                                          self.ui.package_comboBox.currentText(),
                                           int(self.ui.msg_size_lineEdit.text()),
+                                          self.ui.msg_id_comboBox.currentText(),
                                           self.ui.msg_id_comboBox.currentData(),
                                           self.frame_count,
                                           param)
@@ -382,10 +385,17 @@ class MainController(QMainWindow):
         """ message 选择框变动"""
         if current_text is None or len(current_text) == 0:
             return
+        self.ui.msg_size_lineEdit.setText("0")
         self.checked_message = None
         self.ui.listWidget.clear()
         for message in self.checked_package.message_list:
-            if current_text == (message.id + "_" + message.note) or current_text == (message.id + "_" + message.command +"_"+message.note) or current_text == message.note:
+            if (current_text == (message.id + "_" + message.note) ## 多message遥测
+                    or current_text == message.note  ## 单message遥测
+                    or current_text == (message.id + "_" + message.command +"_"+message.note)  ## report 中带有command字段
+                    or(
+                            len(message.data_list[0].cmd_data_list ) != 0
+                            and current_text == (message.id + "_" + message.data_list[0].cmd_data_list[0].note +"_"+ message.data_list[0].cmd_data_list[0].out_data )
+                    )):
                 self.ui.msg_size_lineEdit.setText(message.size)
                 self.create_input_widget(message)
                 self.checked_message = message
@@ -436,8 +446,10 @@ class MainController(QMainWindow):
                 self.ui.msg_id_comboBox.setCurrentText(self.checked_package.message_list[0].note)
             else:
                 # 如果消息标识符非空，则组合消息标识符和笔记后添加到组合框
-                if msg.command == "":
+                if msg.command == "" and msg.data_list[0].type != "code":
                     self.ui.msg_id_comboBox.addItem(msg.id + "_" + msg.note, msg.id)
+                elif msg.data_list[0].type == "code":
+                    self.ui.msg_id_comboBox.addItem(msg.id + "_" + msg.data_list[0].cmd_data_list[0].note + "_" + msg.data_list[0].cmd_data_list[0].out_data, msg.id)
                 else:
                     self.ui.msg_id_comboBox.addItem(msg.id + "_" + msg.command + "_"+ msg.note, msg.id)
                 self.ui.msg_id_comboBox.setCurrentText(

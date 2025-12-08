@@ -27,7 +27,12 @@ class SubDataItemWidget(QtWidgets.QWidget):
             else:
                 self.ui.begin_bit_lineEdit.setText(self.data_node.sub_data_list[0].begin_bit)
             self.ui.len_bit_lineEdit.setText(self.data_node.sub_data_list[0].len_bit)
-
+        elif self.data_node.type == 'code':
+            self.ui.value_comboBox.hide()
+            self.ui.value_lineEdit.setText(self.data_node.cmd_data_list[0].out_data)
+            self.ui.begin_byte_lineEdit.setText("0")
+            self.ui.begin_bit_lineEdit.setText("0")
+            self.ui.len_bit_lineEdit.setText("8")
         else:
             if self.type == "struct":
                 self.ui.value_label.setText(self.data_node.note)

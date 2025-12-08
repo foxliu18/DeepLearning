@@ -57,6 +57,11 @@ class XMLParse:
                             sub_data_node = SubDataNode()
                             sub_data_node.__dict__.update(sub_data.attrib)
                             data_node.sub_data_list.append(sub_data_node)
+                    elif data_node.type == 'code':
+                        for cmd_data in data.findall('data'):
+                            cmd_data_node = DataNode()
+                            cmd_data_node.__dict__.update(cmd_data.attrib)
+                            data_node.cmd_data_list.append(cmd_data_node)
                     elif data_node.type == 'struct':
                         min_begin_byte = int(message_node.size)
                         for struct_data in data.findall('data'):
@@ -73,6 +78,7 @@ class XMLParse:
                         data_node.begin_byte = str(min_begin_byte)
                         data_node.begin_bit = "0"
                         data_node.unpack = package_node.unpack
+
                     message_node.data_list.append(data_node)
                 for report in message.findall('report'):
                     reportNode = ReportNode()
@@ -85,11 +91,6 @@ class XMLParse:
                                 sub_data_node = SubDataNode()
                                 sub_data_node.__dict__.update(sub_data.attrib)
                                 data_node.sub_data_list.append(sub_data_node)
-                        elif data_node.type == 'code':
-                            for cmd_data in data.findall('data'):
-                                cmd_data_node = DataNode()
-                                cmd_data_node.__dict__.update(cmd_data.attrib)
-                                data_node.cmd_data_list.append(cmd_data_node)
                         elif data_node.type == 'struct':
                             min_begin_byte = int(reportNode.size)
                             for struct_data in data.findall('data'):

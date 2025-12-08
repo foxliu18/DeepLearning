@@ -2,10 +2,12 @@
 from payload_gen.utils.CRCUtils import *
 from payload_gen.utils.ConfigUtil import ConfigUtil
 
-def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count, param=None):
+def data_frame_construct(data_list, package_text, frame_size, msg_text, msg_id, frame_count, param=None):
     if frame_size == 0:
         return None
     res_data_array = bytearray(frame_size)
+
+    package_id = package_text.split('_')[0]
 
     configUtil = ConfigUtil()
     frame_config_dict = configUtil.read_ini_frame_config()
@@ -69,6 +71,25 @@ def data_frame_construct(data_list, package_id, frame_size, msg_id, frame_count,
         full_data_package[6:-1] = res_data_array
         full_data_package[-1] = getChecksum(full_data_package[5:-1])
     elif param == 'report': ## 应答包回复帧
+        res_data_array = build_no_check_frame(res_data_array, data_list)
+        if len(msg_text.split('_')) > 2:
+            full_data_package = bytearray(frame_size + 6)
+            full_data_package[0] = 0xAA
+            full_data_package[1] = len(res_data_array) + 4
+            full_data_package[2] = int(package_id, 0)
+            full_data_package[3] = int(msg_id, 0)
+            full_data_package[4] = int(msg_text.split('_')[1], 0)
+            full_data_package[5] = 0x00
+            full_data_package[6:] = res_data_array
+        else:
+            full_data_package = bytearray(frame_size + 5)
+            full_data_package[0] = 0xAA
+            full_data_package[1] = len(res_data_array) + 3
+            full_data_package[2] = int(package_id, 0)
+            full_data_package[3] = int(msg_id, 0)
+            full_data_package[4] = 0x00
+            full_data_package[5:] = res_data_array
+    elif param == 'code':
         res_data_array = build_no_check_frame(res_data_array, data_list)
         full_data_package = bytearray(frame_size + 5)
         full_data_package[0] = 0xAA

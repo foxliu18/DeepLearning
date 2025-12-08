@@ -32,7 +32,8 @@ class InputWidget(QtWidgets.QWidget):
 
 
     def __init_list_widget(self):
-        if self.data_node.type == "data" or self.data_node.type == "enum" or self.data_node.type == "string":
+        if (self.data_node.type == "data" or self.data_node.type == "enum" or self.data_node.type == "string"
+                or self.data_node.type == "code"):
             self.init_data_view()
         elif self.data_node.type == "struct":
             self.init_struct_view()
@@ -52,6 +53,10 @@ class InputWidget(QtWidgets.QWidget):
                 self.init_struct_view()
         elif self.data_node.type == "data":
             self.ui.data_type_comboBox.setCurrentText("data")
+            return
+        elif self.data_node.type == "code":
+            self.ui.data_type_comboBox.setCurrentText("code")
+            self.init_data_view()
             return
         elif  self.data_node.type == "enum":
             if data_type == "data":
