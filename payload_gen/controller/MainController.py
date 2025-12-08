@@ -262,6 +262,8 @@ class MainController(QMainWindow):
             ## 指令回报帧数据
             if self.checked_message.report == "true" and self.checked_message.data_list[0].type != "code":
                param = "report"
+            elif self.checked_message.report == "true" and self.checked_message.type == "command":
+                param = "command"
             elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "code":
                 param = "code"
             else: ## 其他遥测数据
@@ -321,13 +323,14 @@ class MainController(QMainWindow):
         self.checked_package = packages[0]
         self.ui.package_comboBox.clear()
         for package in packages:
-            if package.rw == "r":
+            if package.rw == "r" :
                 self.ui.package_comboBox.addItem(package.id + "_" + package.note, package.id)
-            elif package.rw == "w":
-                for message in package.message_list:
-                    if message.report_node!= "" and len(message.report_node.data_list) > 0:
-                        self.ui.package_comboBox.addItem(package.id + "_" + package.note, package.id)
-                        break
+            elif package.rw == "w" and package.loop == "3":
+                self.ui.package_comboBox.addItem(package.id + "_" + package.note, package.id)
+                # for message in package.message_list:
+                #     if message.report_node!= "" and len(message.report_node.data_list) > 0:
+                #         self.ui.package_comboBox.addItem(package.id + "_" + package.note, package.id)
+                #         break
 
         self.ui.package_comboBox.setCurrentIndex(0)
 
@@ -395,7 +398,9 @@ class MainController(QMainWindow):
                     or(
                             len(message.data_list[0].cmd_data_list ) != 0
                             and current_text == (message.id + "_" + message.data_list[0].cmd_data_list[0].note +"_"+ message.data_list[0].cmd_data_list[0].out_data )
-                    )):
+                    )
+                    or (message.type == 'command' and current_text == ( message.data_list[0].cmd_data_list[0].note +"_"+ message.data_list[0].cmd_data_list[0].out_data))
+            ):
                 self.ui.msg_size_lineEdit.setText(message.size)
                 self.create_input_widget(message)
                 self.checked_message = message
@@ -442,8 +447,11 @@ class MainController(QMainWindow):
         for msg in self.checked_package.message_list:
             # 如果消息标识符为空，则仅使用消息笔记添加到组合框
             if msg.id == "":
-                self.ui.msg_id_comboBox.addItem(msg.note, 0)
-                self.ui.msg_id_comboBox.setCurrentText(self.checked_package.message_list[0].note)
+                if msg.type == "command": ## 开关指令
+                    self.ui.msg_id_comboBox.addItem(msg.data_list[0].cmd_data_list[0].note + "_" + msg.data_list[0].cmd_data_list[0].out_data, 0)
+                else:
+                    self.ui.msg_id_comboBox.addItem(msg.note, 0)
+                    self.ui.msg_id_comboBox.setCurrentText(self.checked_package.message_list[0].note)
             else:
                 # 如果消息标识符非空，则组合消息标识符和笔记后添加到组合框
                 if msg.command == "" and msg.data_list[0].type != "code":

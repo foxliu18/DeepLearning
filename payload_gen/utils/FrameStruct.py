@@ -98,6 +98,14 @@ def data_frame_construct(data_list, package_text, frame_size, msg_text, msg_id, 
         full_data_package[3] = int(msg_id, 0)
         full_data_package[4] = 0x00
         full_data_package[5:] = res_data_array
+    elif param == 'command':
+        res_data_array = build_no_check_frame(res_data_array, data_list)
+        full_data_package = bytearray(frame_size + 4)
+        full_data_package[0] = 0xAA
+        full_data_package[1] = len(res_data_array) + 2
+        full_data_package[2] = int(package_id, 0)
+        full_data_package[3] = 0x00
+        full_data_package[4:] = res_data_array
     else:
         # 数据包不带校验
         res_data_array = build_no_check_frame(res_data_array, data_list)

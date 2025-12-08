@@ -11,6 +11,8 @@ class PackageNode:
         self.rw = ""
         self.type = ""
         self.unpack = ''
+        self.loop = ""
+        self.nop = ""
         self.message_list = []
 
 
