@@ -1,3 +1,4 @@
+import functools
 import ipaddress
 import os
 import threading
@@ -17,6 +18,18 @@ from payload_gen.utils.MulticastTool import MulticastTool
 from payload_gen.utils.XMLParse import XMLParse
 from payload_gen.widget.InputWidget import InputWidget
 
+
+def catch_errors(func):
+    @functools.wraps(func)
+    def wrapper(self, *args, **kwargs):
+        try:
+            return func(self, *args, **kwargs)
+        except Exception as e:
+            self.ui.state_textBrowser.append(f"⚠️ 警告：函数执行出错 -> {e}")
+            # 这里可以写日志到文件
+            return None  # 或者返回默认值
+
+    return wrapper
 
 class MainController(QMainWindow):
     def __init__(self):
@@ -171,6 +184,8 @@ class MainController(QMainWindow):
     def  mouseDoubleClickEvent(self, event):
         if event.button() == Qt.LeftButton:
             self.ui.state_textBrowser.clear()
+
+
     def is_auto_send(self, state):
         ini_frame_dict = self.configUtil.read_ini_frame_config()
         if ini_frame_dict['time_interval'] == '' or ini_frame_dict['time_interval'] == 0:
@@ -185,8 +200,8 @@ class MainController(QMainWindow):
             self.ui.send_pBtn.setDisabled(False)
             self.ui.conn_pBtn.setDisabled(False)
 
-
-    def send_msg(self):
+    @catch_errors
+    def send_msg(self,*args):
         if self.multicast is None:
             if not self.initMulticast():
                 self.ui.state_textBrowser.append("Multicast not initialized")
@@ -311,11 +326,14 @@ class MainController(QMainWindow):
             return
         t = threading.Thread(target=self.__parse_xml, args=(self.__parse_callback,), kwargs={})
         t.start()
+
+    @catch_errors
     def __parse_xml(self, callback):
         ## 解析xml文件
         self.xml_parser.parse_xml()
         callback()
 
+    @catch_errors
     def __parse_callback(self):
         packages = self.xml_parser.get_all_package()
         if len(packages) == 0:
