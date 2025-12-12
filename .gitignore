@@ -175,3 +175,4 @@ cython_debug/
 /payload_gen/output_names.xlsx
 /payload_gen/requirements.txt
 /requirements.txt
+/ClinicalTrack/*.db
