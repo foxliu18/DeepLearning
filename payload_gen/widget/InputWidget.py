@@ -1,9 +1,9 @@
-from PyQt5.QtCore import QSize, pyqtSignal
+from PyQt5 import QtWidgets
+from PyQt5.QtCore import pyqtSignal
 from PyQt5.QtWidgets import QListWidgetItem
 
 from payload_gen.ui.ItemWidget_ui import Ui_Item_Form
 from payload_gen.widget.SubDataItemWidget import SubDataItemWidget
-from PyQt5 import QtWidgets
 
 
 class InputWidget(QtWidgets.QWidget):
