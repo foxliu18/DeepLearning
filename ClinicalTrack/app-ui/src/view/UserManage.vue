@@ -12,7 +12,7 @@ const total = ref(0)
 const queryParams = reactive({
   pageNum: 1,
   pageSize: 10,
-  username: '' // 搜索关键词
+  username: '', // 搜索关键词
 })
 
 // 获取数据方法
@@ -26,7 +26,7 @@ const loadData = async () => {
     tableData.value = res.items || []
     total.value = res.total || 0
   } catch (error) {
-    console.error("获取数据失败", error)
+    console.error('获取数据失败', error)
   } finally {
     loading.value = false
   }
@@ -54,7 +54,7 @@ const formData = reactive({
   username: '',
   email: '',
   role: 'user', // 默认角色
-  status: 1     // 1启用 0禁用
+  status: 1, // 1启用 0禁用
 })
 
 // 表单验证规则
@@ -62,8 +62,8 @@ const rules = {
   username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
   email: [
     { required: true, message: '请输入邮箱', trigger: 'blur' },
-    { type: 'email', message: '邮箱格式不正确', trigger: 'blur' }
-  ]
+    { type: 'email', message: '邮箱格式不正确', trigger: 'blur' },
+  ],
 }
 
 // 打开弹窗（新增或编辑）
@@ -109,11 +109,11 @@ const handleSubmit = () => {
 
 // --- 3. 删除逻辑 ---
 const handleDelete = (row) => {
-  ElMessageBox.confirm(
-    `确定要删除用户 "${row.username}" 吗?`,
-    '警告',
-    { confirmButtonText: '确定', cancelButtonText: '取消', type: 'warning' }
-  ).then(async () => {
+  ElMessageBox.confirm(`确定要删除用户 "${row.username}" 吗?`, '警告', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning',
+  }).then(async () => {
     await deleteUser(row.id)
     ElMessage.success('删除成功')
     loadData() // 刷新列表
@@ -170,8 +170,12 @@ const handleCurrentChange = (val) => {
         </el-table-column>
         <el-table-column label="操作" width="180" fixed="right">
           <template #default="scope">
-            <el-button type="primary" link :icon="Edit" @click="openDialog(scope.row)">编辑</el-button>
-            <el-button type="danger" link :icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button type="primary" link :icon="Edit" @click="openDialog(scope.row)"
+              >编辑</el-button
+            >
+            <el-button type="danger" link :icon="Delete" @click="handleDelete(scope.row)"
+              >删除</el-button
+            >
           </template>
         </el-table-column>
       </el-table>
@@ -206,10 +210,10 @@ const handleCurrentChange = (val) => {
           </el-select>
         </el-form-item>
         <el-form-item label="状态" prop="status">
-           <el-radio-group v-model="formData.status">
-              <el-radio :label="1">启用</el-radio>
-              <el-radio :label="0">禁用</el-radio>
-            </el-radio-group>
+          <el-radio-group v-model="formData.status">
+            <el-radio :label="1">启用</el-radio>
+            <el-radio :label="0">禁用</el-radio>
+          </el-radio-group>
         </el-form-item>
       </el-form>
       <template #footer>

@@ -1,6 +1,6 @@
 <script setup>
 import { useRoute } from 'vue-router'
-import { Menu as IconMenu, User } from '@element-plus/icons-vue'
+import { Menu as IconMenu, User, UserFilled, Tools } from '@element-plus/icons-vue'
 
 const route = useRoute()
 </script>
@@ -26,13 +26,18 @@ const route = useRoute()
       <!-- 跳转到 /dashboard -->
       <el-menu-item index="/dashboard">
         <el-icon><IconMenu /></el-icon>
-        <span>控制台</span>
+        <span>随访管理</span>
+      </el-menu-item>
+
+      <el-menu-item index="/patient">
+          <el-icon><UserFilled /></el-icon>
+          <span>患者档案</span>
       </el-menu-item>
 
       <el-sub-menu index="2">
         <template #title>
-          <el-icon><User /></el-icon>
-          <span>用户管理</span>
+          <el-icon><Tools /></el-icon>
+          <span> 系统管理</span>
         </template>
         <!-- 跳转到 /user -->
         <el-menu-item index="/user">用户列表</el-menu-item>

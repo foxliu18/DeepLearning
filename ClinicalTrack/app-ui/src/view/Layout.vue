@@ -11,7 +11,7 @@ import TopHeader from '@/components/TopHeader.vue'
     </el-aside>
 
     <el-container>
-      <el-header style="padding: 0;">
+      <el-header style="padding: 0">
         <TopHeader />
       </el-header>
 
@@ -21,7 +21,6 @@ import TopHeader from '@/components/TopHeader.vue'
 
         <!-- ✅ 换成这个！子路由页面（Dashboard, UserManage）会在这里显示 -->
         <router-view />
-
       </el-main>
     </el-container>
   </el-container>

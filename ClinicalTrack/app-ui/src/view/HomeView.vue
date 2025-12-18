@@ -1,6 +1,5 @@
 <script setup>
 import Layout from './Layout.vue' // 引入布局组件
-
 </script>
 
 <template>

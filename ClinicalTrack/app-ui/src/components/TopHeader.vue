@@ -17,7 +17,10 @@ import { Bell, ArrowDown, Fold } from '@element-plus/icons-vue'
 
       <el-dropdown>
         <span class="avatar-link">
-          <el-avatar :size="32" src="https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png" />
+          <el-avatar
+            :size="32"
+            src="https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png"
+          />
           <span class="username">管理员</span>
           <el-icon><ArrowDown /></el-icon>
         </span>

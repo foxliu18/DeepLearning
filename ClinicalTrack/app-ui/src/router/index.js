@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Layout from "@/view/Layout.vue";
+import Layout from '@/view/Layout.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -14,15 +14,20 @@ const router = createRouter({
         {
           path: 'dashboard',
           name: 'Dashboard',
-          component: () => import('../view/Dashboard.vue')
+          component: () => import('../view/Dashboard.vue'),
         },
         {
           path: 'user',
           name: 'User',
-          component: () => import('../view/UserManage.vue')
-        }
-      ]
-    }
+          component: () => import('../view/UserManage.vue'),
+        },
+        {
+          path: 'patient',
+          name: 'Patient',
+          component: () => import('../view/PatientManagement.vue'),
+        },
+      ],
+    },
   ],
 })
 
