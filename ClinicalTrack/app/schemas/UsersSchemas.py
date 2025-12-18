@@ -1,4 +1,3 @@
-from datetime import datetime
 
 from pydantic import BaseModel
 # =======================
@@ -6,13 +5,12 @@ from pydantic import BaseModel
 # =======================
 # 用于 API 接口的输入输出校验
 class UserBase(BaseModel):
-    code : str
-    password : str
-    name : str
+    id : str | None = None
+    username : str
     email: str | None = None
     roll : str | None = None
-    property : str | None = None
-    last_login : datetime | None = None
+    status: int | None = None
+
 
 
 # 基础模型

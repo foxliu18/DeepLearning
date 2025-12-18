@@ -14,17 +14,18 @@ class DBItem(Base):
     price = Column(Float)
 
 
-class User(Base):
+class DBUser(Base):
     __tablename__ = "users"
 
     id = Column(Integer, primary_key=True, index=True)
     code = Column(String, unique=True, index=True)
     email = Column(String, unique=True)
     password = Column(String)
-    name = Column(String, index=True)
-    roll = Column(String, index=True)
-    property = Column(String, index=True)
-    last_login = Column(DateTime, index=True)
+    username = Column(String)
+    roll = Column(String)
+    status = Column(Integer)
+    property = Column(String)
+    last_login = Column(DateTime)
 
 # 自动创建表结构（如果表不存在）
 Base.metadata.create_all(bind=engine)
