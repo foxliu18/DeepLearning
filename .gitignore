@@ -176,3 +176,4 @@ cython_debug/
 /payload_gen/requirements.txt
 /requirements.txt
 /ClinicalTrack/*.db
+/ClinicalTrack/app-ui/.vscode
