@@ -177,3 +177,4 @@ cython_debug/
 /requirements.txt
 /ClinicalTrack/*.db
 /ClinicalTrack/app-ui/.vscode
+/ClinicalTrack/vue-pure-admin
