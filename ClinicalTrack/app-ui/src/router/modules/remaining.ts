@@ -1,3 +1,4 @@
+import { $t } from "@/plugins/i18n";
 const Layout = () => import("@/layout/index.vue");
 
 export default [
@@ -6,7 +7,7 @@ export default [
     name: "Login",
     component: () => import("@/views/login/index.vue"),
     meta: {
-      title: "登录",
+      title: $t("menus.pureLogin"),
       showLink: false
     }
   },
@@ -16,7 +17,7 @@ export default [
     name: "AccessDenied",
     component: () => import("@/views/error/403.vue"),
     meta: {
-      title: "403",
+      title: $t("menus.pureAccessDenied"),
       showLink: false
     }
   },
@@ -26,7 +27,7 @@ export default [
     name: "ServerError",
     component: () => import("@/views/error/500.vue"),
     meta: {
-      title: "500",
+      title: $t("menus.pureServerError"),
       showLink: false
     }
   },
@@ -34,7 +35,7 @@ export default [
     path: "/redirect",
     component: Layout,
     meta: {
-      title: "加载中...",
+      title: $t("status.pureLoad"),
       showLink: false
     },
     children: [

@@ -7,7 +7,7 @@ function isImgElement(element) {
     : element.tagName.toLowerCase() === "img";
 }
 
-// 在 src/main.ts 引入并调用即可 import { addPreventDefault } from "@/api/preventDefault"; addPreventDefault();
+// 在 src/main.ts 引入并调用即可 import { addPreventDefault } from "@/utils/preventDefault"; addPreventDefault();
 export const addPreventDefault = () => {
   // 阻止通过键盘F12快捷键打开浏览器开发者工具面板
   useEventListener(

@@ -33,7 +33,7 @@
     "vite",
     "esm"
   ],
-  "homepage": "https://github.com/pure-admin/pure-admin-thin",
+  "homepage": "https://github.com/pure-admin/pure-admin-thin/tree/i18n",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/pure-admin/pure-admin-thin.git"
@@ -69,6 +69,7 @@
     "responsive-storage": "^2.2.0",
     "sortablejs": "^1.15.6",
     "vue": "^3.5.22",
+    "vue-i18n": "^11.1.12",
     "vue-router": "^4.6.3",
     "vue-tippy": "^6.7.1",
     "vue-types": "^6.0.0"
@@ -81,6 +82,7 @@
     "@faker-js/faker": "^10.1.0",
     "@iconify/json": "^2.2.400",
     "@iconify/vue": "4.2.0",
+    "@intlify/unplugin-vue-i18n": "^11.0.1",
     "@tailwindcss/vite": "^4.1.16",
     "@types/js-cookie": "^3.0.6",
     "@types/node": "^20.19.23",
