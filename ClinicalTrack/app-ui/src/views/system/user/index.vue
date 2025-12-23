@@ -71,6 +71,7 @@ const columns: TableColumnList = [
     :data="tableData"
     :columns="columns"
     :row-class-name="tableRowClassName"
+    border
   />
 </template>
 
