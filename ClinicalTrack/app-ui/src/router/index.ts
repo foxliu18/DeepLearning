@@ -1,4 +1,4 @@
-// import "@/utils/sso";
+// import "@/api/sso";
 import Cookies from "js-cookie";
 import { getConfig } from "@/config";
 import NProgress from "@/utils/progress";

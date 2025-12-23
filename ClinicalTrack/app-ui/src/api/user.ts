@@ -1,4 +1,5 @@
 import { http } from "@/utils/http";
+import {baseUrlApi} from "@/api/utils";
 
 export type UserResult = {
   success: boolean;
@@ -22,6 +23,25 @@ export type UserResult = {
   };
 };
 
+export type UserList = {
+  success: boolean;
+  data: {
+    /** 头像 */
+    id: number;
+    code: string;
+    /** 用户名 */
+    username: string;
+    email: string;
+    status: number;
+    /** 昵称 */
+    roll: string;
+    /** 按钮级别权限 */
+    property: string;
+    /** `token` */
+    last_login: string;
+  };
+};
+
 export type RefreshTokenResult = {
   success: boolean;
   data: {
@@ -32,6 +52,10 @@ export type RefreshTokenResult = {
     /** `accessToken`的过期时间（格式'xxxx/xx/xx xx:xx:xx'） */
     expires: Date;
   };
+};
+
+export const getUserList= (data?: object) => {
+  return http.request<UserList[]>("get", baseUrlApi("users?username=&pageNum=1&pageSize=10"));
 };
 
 /** 登录 */
