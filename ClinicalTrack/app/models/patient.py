@@ -1,6 +1,7 @@
 from sqlalchemy import Column, Integer, String, DateTime
+
 from app.database import Base, engine
-from app.schemas.PatientSchemas import PatientBase
+
 
 class DBPatient(Base):
     __tablename__ = "patient"
