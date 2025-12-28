@@ -1,3 +1,5 @@
+patient:
+  patName: PatientEdit
 buttons:
   pureLoginOut: LoginOut
   pureLogin: Login

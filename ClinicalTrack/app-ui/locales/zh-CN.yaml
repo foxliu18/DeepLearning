@@ -1,3 +1,5 @@
+patient:
+  patName: 患者管理
 buttons:
   pureLoginOut: 退出系统
   pureLogin: 登录

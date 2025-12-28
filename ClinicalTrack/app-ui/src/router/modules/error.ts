@@ -5,7 +5,7 @@ export default {
   redirect: "/error/403",
   meta: {
     icon: "ri/information-line",
-    // showLink: false,
+    showLink: false,
     title: $t("menus.pureAbnormal"),
     rank: 9
   },
@@ -15,7 +15,8 @@ export default {
       name: "403",
       component: () => import("@/views/error/403.vue"),
       meta: {
-        title: $t("menus.pureAccessDenied")
+        title: $t("menus.pureAccessDenied"),
+        showLink: false
       }
     },
     {
@@ -23,7 +24,8 @@ export default {
       name: "404",
       component: () => import("@/views/error/404.vue"),
       meta: {
-        title: $t("menus.purePageNotFound")
+        title: $t("menus.purePageNotFound"),
+        showLink: false
       }
     },
     {
@@ -31,7 +33,8 @@ export default {
       name: "500",
       component: () => import("@/views/error/500.vue"),
       meta: {
-        title: $t("menus.pureServerError")
+        title: $t("menus.pureServerError"),
+        showLink: false
       }
     }
   ]

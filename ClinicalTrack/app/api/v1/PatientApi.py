@@ -35,26 +35,27 @@ async def getPatients(db: Session = Depends(get_db)):
     try:
         patients = db.query(DBPatient).all()
         # 方式一：使用列表推导式（最清晰，推荐）
-        # .model_validate() 会把 DBPatient 实例转为 PatientRead 实例
+        # .model_validate() 会把 DBPatient 实例转为 PatientBase 实例
         result_list = [PatientBase.model_validate(p) for p in patients]
         return Result.ok(data=result_list)
     except Exception as err:
         print(err)
-        return Result.fail(message=f"获取患者列表错误{err}")
+        return Result.fail()
 
 
 @patientRouter.post('/editPatient')
-async def editPatient(id: str, db: Session = Depends(get_db)):
+async def editPatient(patient: PatientBase, db: Session = Depends(get_db)):
     """
     依据ID编辑患者
     """
     try:
-        patient_res = db.query(DBPatient).filter(id=id).first()
+        patient_res = db.query(DBPatient).filter(DBPatient.pb_id==patient.pb_id).first()
         patient = PatientBase.model_validate(patient_res)
-        if patient is None:
+
+        if patient is not None:
             return Result.ok(data=patient)
         else:
-            return Result.fail(message=" ")
+            return Result.fail()
     except Exception as err:
         print(err)
-        return Result.fail(message=err)
+        return Result.fail()

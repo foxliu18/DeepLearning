@@ -30,7 +30,7 @@ async def create_user(user:UserBase , db: Session = Depends(get_db) ):
         return False
 
 @userRouter.get("/users")
-def get_user_by_id(username: str, pageNum: int, pageSize: int,db: Session = Depends(get_db)):
+def get_user_by_id(username: str | None, pageNum: int, pageSize: int,db: Session = Depends(get_db)):
     if username == "":
         user_list = db.query(DBUser)
         total = user_list.count()
