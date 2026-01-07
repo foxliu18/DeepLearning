@@ -12,7 +12,7 @@ const { lastBuildTime } = __APP_INFO__;
 const tableDataExpand = ref(false)
 const settingLR: ContextProps = reactive({
   minPercent: 20,
-  defaultPercent: 40,
+  defaultPercent: 60,
   split: "vertical"
 });
 const activities = [
@@ -68,8 +68,8 @@ const columns: TableColumnList = [
   },
   {
     label: "编号",
-    prop: "pb_code",
-    width: "150"
+    prop: "pb_code"
+
   },
   {
     label: "电话",
@@ -78,8 +78,7 @@ const columns: TableColumnList = [
   },
   {
     label: "来源",
-    prop: "pb_source",
-    width: "100"
+    prop: "pb_source"
   }
 ];
 
@@ -122,7 +121,6 @@ onMounted(() => {
     <splitpane :splitSet="settingLR">
       <template #paneL>
         <el-scrollbar>
-
           <pure-table
             :data="tableDataExpand"
             :columns="columns"
