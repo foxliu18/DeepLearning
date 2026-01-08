@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { markRaw, onMounted, reactive, ref } from "vue";
+import {markRaw, onMounted, reactive, ref} from "vue";
 import PureTable from "@pureadmin/table";
-import { getPatientList } from "@/api/patient";
-import { useRenderFlicker } from "@/components/ReFlicker";
-import { randomGradient } from "@pureadmin/utils";
-import { useRenderIcon } from "@/components/ReIcon/src/hooks";
+import {getPatientList} from "@/api/patient";
+import {useRenderFlicker} from "@/components/ReFlicker";
+import {randomGradient} from "@pureadmin/utils";
+import {useRenderIcon} from "@/components/ReIcon/src/hooks";
 import Iphone from "~icons/ep/iphone";
-import splittable, { ContextProps } from "@/components/ReSplitPane";
+import splitpane, { ContextProps } from "@/components/ReSplitPane";
 
 const { lastBuildTime } = __APP_INFO__;
-const tableDataExpand = ref(false);
+const tableDataExpand = ref(false)
 const settingLR: ContextProps = reactive({
   minPercent: 20,
   defaultPercent: 40,
@@ -108,43 +108,48 @@ const childColumns: TableColumnList = [
 
 onMounted(() => {
   getPatientList().then(res => {
-    tableDataExpand.value = res.data;
-  });
-});
+    tableDataExpand.value = res.data
+  })
+
+})
 </script>
 
 <template>
   <el-card shadow="never">
-    <div class="split-pane">
-      <!--    switch parent border: <el-switch v-model="parentBorder" />-->
-      <!--    switch child border: <el-switch v-model="childBorder" />-->
-      <splittable :splitSet="settingLR">
-        <template #paneL>
-          <el-scrollbar>
-            <pure-table :data="tableDataExpand" :columns="columns" />
-          </el-scrollbar>
-        </template>
+  <div class="split-pane">
+    <!--    switch parent border: <el-switch v-model="parentBorder" />-->
+    <!--    switch child border: <el-switch v-model="childBorder" />-->
+    <splitpane :splitSet="settingLR">
+      <template #paneL>
+        <el-scrollbar>
 
-        <template #paneR>
-          <el-scrollbar>
-            <el-timeline class="pl-40!">
-              <el-timeline-item
-                v-for="(activity, index) in activities"
-                :key="index"
-                :icon="activity.icon"
-                :color="activity.color"
-                :timestamp="activity.timestamp"
-                placement="bottom"
-              >
-                <div class="message">
-                  vue-pure-admin 第{{ activities.length - index }}个版本发布啦
-                </div>
-              </el-timeline-item>
-            </el-timeline>
-          </el-scrollbar>
-        </template>
-      </splittable>
-    </div>
+          <pure-table
+            :data="tableDataExpand"
+            :columns="columns"
+            />
+        </el-scrollbar>
+      </template>
+
+      <template #paneR>
+        <el-scrollbar>
+          <el-timeline class="pl-40!">
+            <el-timeline-item
+              v-for="(activity, index) in activities"
+              :key="index"
+              :icon="activity.icon"
+              :color="activity.color"
+              :timestamp="activity.timestamp"
+              placement="bottom"
+            >
+              <div class="message">
+                vue-pure-admin 第{{ activities.length - index }}个版本发布啦
+              </div>
+            </el-timeline-item>
+          </el-timeline>
+        </el-scrollbar>
+      </template>
+    </splitpane>
+  </div>
   </el-card>
 </template>
 
