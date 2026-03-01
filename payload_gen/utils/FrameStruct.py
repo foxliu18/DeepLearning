@@ -16,7 +16,7 @@ def data_frame_construct(data_list, package_text, frame_size, msg_text, msg_id, 
     ri = int(frame_config_dict["rec_info"], 0) & 0xFFFF
     count_type = int(frame_config_dict["count_type"])
     count_value = int(frame_config_dict["count_value"], 0) & 0xFFFFFFFF
-    if package_id is None:
+    if package_id is None or package_id == '':
         res_data_array = build_no_check_frame(res_data_array, data_list)
         full_data_package = res_data_array
     elif int(package_id, 0) == int("0xC3", 0):

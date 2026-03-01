@@ -275,12 +275,15 @@ class MainController(QMainWindow):
             return None
         try:
             ## 指令回报帧数据
-            if self.checked_message.report == "true" and self.checked_message.data_list[0].type != "code":
-               param = "report"
-            elif self.checked_message.report == "true" and self.checked_message.type == "command":
-                param = "command"
-            elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "code":
-                param = "code"
+            if self.checked_message is not None:
+                if self.checked_message.report == "true" and self.checked_message.data_list[0].type != "code":
+                   param = "report"
+                elif self.checked_message.report == "true" and self.checked_message.type == "command":
+                    param = "command"
+                elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "code":
+                    param = "code"
+                else:
+                    param = "None"
             else: ## 其他遥测数据
                param = self.checked_package.unpack
             byteArray  = data_frame_construct(res_data_list,

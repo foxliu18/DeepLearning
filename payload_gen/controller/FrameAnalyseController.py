@@ -38,7 +38,7 @@ class FrameAnalyseController(QWidget):
         header_ptr = header_ptr + 11  ## 数据读取指针
         while header_ptr < frame_size - 2: ## 读取数据包直到读取所有数据
             package_id = '0x' + data[header_ptr]
-            package_i = self.xml.find_package_by_id(int(package_id, 0)) ## 获取数据包
+            package_i = self.xml.find_package_by_id(package_id) ## 获取数据包
             if package_i is not None:
                 package_len = int(data[header_ptr + 1], 16) ## 数据包长度
                 package_data = data[header_ptr+2:header_ptr+package_len+2] ## 截取数据包数据
