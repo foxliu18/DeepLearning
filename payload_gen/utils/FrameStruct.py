@@ -161,7 +161,7 @@ def build_no_check_frame(data_array, data_list):
             data_byte_arr = bytearray(byte_size)
             if isinstance(data_config[0], str):
                 if data_config[0].startswith("0x"):
-                    input_data = int(data_config[0], 0)
+                    input_data = int(data_config[0].replace(' ', ''), 0)
                     data_byte_arr = (input_data & shift_mode).to_bytes(byte_size, byteorder='big')
                 else:
                     data_byte_arr = str_to_fixed_length_bytes(data_config[0], byte_size)
