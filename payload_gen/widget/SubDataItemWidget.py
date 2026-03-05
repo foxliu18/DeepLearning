@@ -8,9 +8,9 @@ class SubDataItemWidget(QtWidgets.QWidget):
         super().__init__(parent)
         self.type = widget_type
         # self.ui = Ui_SubDataWidget()
+        # self.ui.setupUi(self)
         self.ui = uic.loadUi('./ui/SubDataItem.ui', baseinstance=self)
         self.data_node = data_node
-        # self.ui.setupUi(self)
         self.__init_widget__()
 
     def __init_widget__(self):

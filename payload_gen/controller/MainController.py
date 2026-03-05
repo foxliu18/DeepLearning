@@ -37,9 +37,8 @@ class MainController(QMainWindow):
         self.checked_package = None
         self.checked_message = None
         # self.ui = Ui_MainWindow()
-        self.ui = uic.loadUi('./ui/MainWindow.ui', baseinstance=self)
-        # self.show()
         # self.ui.setupUi(self)
+        self.ui = uic.loadUi('./ui/MainWindow.ui', baseinstance=self)
         self.multicast = None
         self.group_ip = ''
         self.group_port = 0
