@@ -1,13 +1,15 @@
 from PyQt5 import uic
 from PyQt5.QtWidgets import QWidget
 
+from payload_gen.ui.FrameAnalyse_ui import Ui_FrameAnalyse
+
 
 class FrameAnalyseController(QWidget):
     def __init__(self, xml_parse):
         super().__init__()
-        # self.ui = Ui_FrameAnalyse()
-        # self.ui.setupUi(self)
-        self.ui = uic.loadUi('./ui/FrameAnalyse.ui', baseinstance=self)
+        self.ui = Ui_FrameAnalyse()
+        self.ui.setupUi(self)
+        # self.ui = uic.loadUi('./ui/FrameAnalyse.ui', baseinstance=self)
         self.setWindowTitle("帧分解")
         self.ui.pushButton.clicked.connect(self.analyse_data)
 

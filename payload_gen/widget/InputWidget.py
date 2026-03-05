@@ -3,6 +3,7 @@ from PyQt5 import uic
 from PyQt5.QtCore import pyqtSignal
 from PyQt5.QtWidgets import QListWidgetItem
 
+from payload_gen.ui.ItemWidget_ui import Ui_Item_Form
 from payload_gen.widget.SubDataItemWidget import SubDataItemWidget
 
 
@@ -11,9 +12,9 @@ class InputWidget(QtWidgets.QWidget):
     delete_requested = pyqtSignal(QListWidgetItem)
     def __init__(self, item, data_node, parent=None):
         super().__init__(parent)
-        # self.ui = Ui_Item_Form()
-        # self.ui.setupUi(self)
-        self.ui = uic.loadUi("./ui/ItemWidget.ui", self)
+        self.ui = Ui_Item_Form()
+        self.ui.setupUi(self)
+        # self.ui = uic.loadUi("./ui/ItemWidget.ui", self)
         # self.show()
 
         self.item = item
