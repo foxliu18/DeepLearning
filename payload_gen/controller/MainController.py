@@ -4,14 +4,13 @@ import os
 import threading
 
 import pandas as pd
-
-from PyQt5.QtCore import QTimer, Qt, QEvent
+from PyQt5 import uic
+from PyQt5.QtCore import QTimer, Qt
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
 from payload_gen.controller.FrameAnalyseController import FrameAnalyseController
 from payload_gen.controller.FrameConfigController import FrameConfigController
 from payload_gen.entity.NodeEntity import DataNode, PackageNode
-from payload_gen.ui.MainWindow_ui import Ui_MainWindow
 from payload_gen.utils.ConfigUtil import ConfigUtil
 from payload_gen.utils.FrameStruct import data_frame_construct
 from payload_gen.utils.MulticastTool import MulticastTool
@@ -37,8 +36,10 @@ class MainController(QMainWindow):
         self.configUtil = ConfigUtil()
         self.checked_package = None
         self.checked_message = None
-        self.ui = Ui_MainWindow()
-        self.ui.setupUi(self)
+        # self.ui = Ui_MainWindow()
+        self.ui = uic.loadUi('./ui/MainWindow.ui', baseinstance=self)
+        # self.show()
+        # self.ui.setupUi(self)
         self.multicast = None
         self.group_ip = ''
         self.group_port = 0
