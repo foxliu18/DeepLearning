@@ -15,7 +15,6 @@ class InputWidget(QtWidgets.QWidget):
         self.ui = Ui_Item_Form()
         self.ui.setupUi(self)
         # self.ui = uic.loadUi("./ui/ItemWidget.ui", self)
-        # self.show()
 
         self.item = item
 
