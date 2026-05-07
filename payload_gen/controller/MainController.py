@@ -284,7 +284,7 @@ class MainController(QMainWindow):
                 elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "code":
                     param = "code"
                 else:
-                    param = "None"
+                    param = self.checked_package.unpack
             else: ## 其他遥测数据
                param = self.checked_package.unpack
             byteArray  = data_frame_construct(res_data_list,
