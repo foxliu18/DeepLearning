@@ -565,6 +565,114 @@ class NavigationDisplay(QWidget):
         painter.drawText(10, h - 10, "N-UP  ARC  模拟航路")
 
 
+class VerticalSituationDisplay(QWidget):
+    """纵向高度剖面（VSD）：距离轴 + 高度轴、地形、计划/预测剖面、飞机位置。"""
+
+    def __init__(self, parent: Optional[QWidget] = None):
+        super().__init__(parent)
+        self._alt_ft = 3500.0
+        self._hdg = 45.0
+        self._scroll = 0.0
+        self.setMinimumHeight(72)
+
+    def set_profile(self, alt_ft: float, heading: float) -> None:
+        self._alt_ft = max(0.0, alt_ft)
+        self._hdg = heading % 360.0
+        self._scroll = (self._scroll + 0.4) % 1000.0
+        self.update()
+
+    def paintEvent(self, event) -> None:
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        w, h = self.width(), self.height()
+        painter.fillRect(self.rect(), QColor(0, 0, 0))
+
+        lm, bm, rm = 34, 22, 8
+        plot = QRectF(lm, 6, float(w - lm - rm), float(h - bm - 8))
+        painter.setPen(QPen(QColor(70, 75, 82), 1))
+        painter.drawRect(plot)
+
+        alt_max = 10000.0
+        dist_max = 40.0
+
+        def y_alt(ft: float) -> float:
+            t = max(0.0, min(1.0, ft / alt_max))
+            return plot.bottom() - t * plot.height()
+
+        def x_dist(nm: float) -> float:
+            t = max(0.0, min(1.0, nm / dist_max))
+            return plot.left() + t * plot.width()
+
+        painter.setPen(QColor(140, 145, 155))
+        painter.setFont(QFont("Segoe UI", 8))
+        for lab, ft in ((0, 0.0), (4000, 4000.0), (8000, 8000.0)):
+            yy = y_alt(ft)
+            painter.drawLine(QPointF(plot.left() - 4, yy), QPointF(plot.left(), yy))
+            painter.drawText(QRectF(2, yy - 8, lm - 8, 16), Qt.AlignmentFlag.AlignRight, str(lab))
+
+        painter.setPen(QColor(120, 125, 135))
+        for lab, nm in ((0, 0.0), (10, 10.0), (20, 20.0)):
+            xx = x_dist(nm)
+            painter.drawLine(QPointF(xx, plot.bottom()), QPointF(xx, plot.bottom() + 4))
+            painter.drawText(QRectF(xx - 12, plot.bottom() + 6, 28, 14), Qt.AlignmentFlag.AlignHCenter, str(lab))
+
+        # 地形（绿色折线）
+        terrain: list[QPointF] = []
+        step = max(4, int(plot.width() / 40))
+        for i in range(0, int(plot.width()) + 1, step):
+            xx = plot.left() + i
+            u = (i + self._scroll) * 0.08
+            terr_ft = 400.0 + 2200.0 * (0.5 + 0.5 * math.sin(u)) + 400.0 * math.sin(u * 2.3)
+            yy = y_alt(terr_ft)
+            yy = min(plot.bottom() - 2, max(plot.top() + plot.height() * 0.55, yy))
+            terrain.append(QPointF(xx, yy))
+        painter.setPen(QPen(QColor(0x40, 0xc8, 0x58), 2))
+        for i in range(len(terrain) - 1):
+            painter.drawLine(terrain[i], terrain[i + 1])
+
+        # 洋红计划剖面（虚线）
+        pen_m = QPen(QColor(0xe8, 0x40, 0xc8), 2, Qt.PenStyle.DashLine)
+        painter.setPen(pen_m)
+        p0 = QPointF(x_dist(2), y_alt(1800))
+        p1 = QPointF(x_dist(32), y_alt(8200))
+        painter.drawLine(p0, p1)
+
+        # 青色预测/趋势段
+        pen_c = QPen(QColor(0x40, 0xd8, 0xe8), 1.5, Qt.PenStyle.DashLine)
+        painter.setPen(pen_c)
+        q0 = QPointF(x_dist(18), y_alt(6500))
+        q1 = QPointF(x_dist(36), y_alt(4200))
+        painter.drawLine(q0, q1)
+
+        # 航路点符号（简化为 V 形）
+        painter.setPen(QPen(QColor(255, 255, 255), 2))
+        for px, py in ((q0.x(), q0.y()), (q1.x(), q1.y())):
+            painter.drawLine(QPointF(px - 4, py + 3), QPointF(px, py - 4))
+            painter.drawLine(QPointF(px, py - 4), QPointF(px + 4, py + 3))
+        painter.setPen(QPen(QColor(0xf0, 0xd8, 0x40), 2))
+        mx = (q0.x() + q1.x()) * 0.5
+        my = (q0.y() + q1.y()) * 0.5
+        painter.drawLine(QPointF(mx - 4, my + 3), QPointF(mx, my - 4))
+        painter.drawLine(QPointF(mx, my - 4), QPointF(mx + 4, my + 3))
+
+        # 参考高度线 + 飞机（绿点）
+        ac_nm = 12.0 + 6.0 * math.sin(self._hdg * 0.05)
+        ac_x = x_dist(ac_nm)
+        ref_y = y_alt(self._alt_ft)
+        painter.setPen(QPen(QColor(255, 255, 255), 1.5))
+        painter.drawLine(QPointF(plot.left(), ref_y), QPointF(plot.right(), ref_y))
+        painter.setBrush(QColor(0x40, 0xe8, 0x60))
+        painter.setPen(QPen(QColor(0x90, 0xff, 0xa0), 1))
+        painter.drawEllipse(QPointF(ac_x, ref_y), 5, 5)
+
+        painter.setPen(QColor(120, 170, 140))
+        painter.setFont(QFont("Segoe UI", 8, QFont.Weight.DemiBold))
+        painter.drawText(plot.left(), 16, "VSD / 纵向剖面")
+
+        painter.setPen(QPen(QColor(55, 120, 90), 1))
+        painter.drawRoundedRect(1, 1, w - 2, h - 2, 2, 2)
+
+
 class SlipSkidBall(QWidget):
     """简易侧滑球（装饰 + 轻微绑定横滚变化）。"""
 

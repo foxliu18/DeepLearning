@@ -101,6 +101,7 @@ class GroundStationWindow(QMainWindow):
         self.heading.set_selected_heading(u.selected_heading)
         self.slip.set_slip(self._sim._sp)
         self.nd.set_heading(s.heading)
+        self.vsd.set_profile(s.altitude, s.heading)
 
         self.phase_panel.set_phase(self._sim.uas.flight_phase)
         self.telemetry_panel.set_body(self._telemetry_text())
