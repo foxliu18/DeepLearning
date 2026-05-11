@@ -1,0 +1,32 @@
+# -*- coding: utf-8 -*-
+"""左列：飞行阶段、遥测、发动机综合。"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from PyQt6.QtWidgets import QVBoxLayout, QWidget
+
+from app.widgets.mission_panels import EngineLeftStack, FlightPhasePanel, TelemetryPanel
+
+
+def build_left_column(win: Any) -> QWidget:
+    w = QWidget()
+    vl = QVBoxLayout(w)
+    vl.setContentsMargins(2, 2, 6, 2)
+    vl.setSpacing(6)
+
+    win.phase_panel = FlightPhasePanel()
+    win.phase_panel.setMaximumHeight(100)
+    win.phase_panel.setMinimumHeight(84)
+    vl.addWidget(win.phase_panel, 0)
+
+    win.telemetry_panel = TelemetryPanel()
+    vl.addWidget(win.telemetry_panel, stretch=2)
+
+    win.engine_stack = EngineLeftStack()
+    win.engine_stack.setMinimumHeight(420)
+    vl.addWidget(win.engine_stack, stretch=3)
+
+    w.setFixedWidth(356)
+    return w

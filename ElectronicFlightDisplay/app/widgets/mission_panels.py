@@ -13,7 +13,6 @@ from PyQt6.QtGui import QColor, QFont, QPainter, QPen
 from PyQt6.QtWidgets import (
     QFrame,
     QGridLayout,
-    QHBoxLayout,
     QLabel,
     QListWidget,
     QListWidgetItem,
@@ -24,7 +23,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from mil_theme import CAS_ADVISORY, CAS_CAUTION, CAS_STATUS, CAS_WARNING, TEXT_SECOND, TEXT_TITLE
+from app.mil_theme import CAS_ADVISORY, CAS_CAUTION, CAS_STATUS, CAS_WARNING, TEXT_SECOND, TEXT_TITLE
 
 
 class CasLevel(Enum):
@@ -162,68 +161,6 @@ class CommandSendPanel(QWidget):
         self._log.appendPlainText(line)
         sb = self._log.verticalScrollBar()
         sb.setValue(sb.maximum())
-
-
-class QuickCommandStrip(QWidget):
-    """中间列底部 1/4 高度控制区：快捷指令（无独立日志，回报走右侧主面板）。"""
-
-    command_sent = pyqtSignal(str)
-
-    def __init__(self, parent: Optional[QWidget] = None):
-        super().__init__(parent)
-        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-
-        outer = QFrame()
-        outer.setObjectName("MilPanel")
-        ol = QVBoxLayout(outer)
-        ol.setContentsMargins(6, 4, 6, 6)
-        ol.setSpacing(6)
-
-        cap = QLabel("CONTROL / 控制（快捷）")
-        cap.setStyleSheet(f"color: {TEXT_TITLE}; font-weight: 700; font-size: 10pt;")
-        ol.addWidget(cap)
-
-        row1 = QHBoxLayout()
-        row1.setSpacing(6)
-        quick1 = [
-            ("ARM", "CMD ARM"),
-            ("DISARM", "CMD DISARM"),
-            ("TKOF", "CMD TAKEOFF"),
-            ("LAND", "CMD LAND"),
-        ]
-        for label, payload in quick1:
-            b = QPushButton(label)
-            b.setStyleSheet("min-height: 28px; padding: 4px 8px; font-size: 9pt;")
-            b.clicked.connect(lambda _, p=payload: self.command_sent.emit(p))
-            row1.addWidget(b, stretch=1)
-
-        row2 = QHBoxLayout()
-        row2.setSpacing(6)
-        quick2 = [
-            ("RTL", "CMD RTL"),
-            ("HOLD", "CMD HOLD"),
-            ("MISSION", "CMD MISSION START"),
-            ("GOTO", "CMD GOTO NEXT"),
-        ]
-        for label, payload in quick2:
-            b = QPushButton(label)
-            b.setStyleSheet("min-height: 28px; padding: 4px 8px; font-size: 9pt;")
-            b.clicked.connect(lambda _, p=payload: self.command_sent.emit(p))
-            row2.addWidget(b, stretch=1)
-
-        kill = QPushButton("KILL / 急停")
-        kill.setObjectName("MilDanger")
-        kill.setStyleSheet("min-height: 28px; padding: 4px 8px; font-size: 9pt;")
-        kill.clicked.connect(lambda: self.command_sent.emit("CMD KILL EMERGENCY"))
-
-        ol.addLayout(row1)
-        ol.addLayout(row2)
-        ol.addWidget(kill)
-        ol.addStretch(1)
-
-        ml = QVBoxLayout(self)
-        ml.setContentsMargins(0, 0, 0, 0)
-        ml.addWidget(outer)
 
 
 class EicasPanel(QWidget):

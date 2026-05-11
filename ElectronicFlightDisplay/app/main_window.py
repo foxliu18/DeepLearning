@@ -1,0 +1,119 @@
+# -*- coding: utf-8 -*-
+"""主窗口：组装左 / 中 / 右列与仿真定时器。"""
+
+from __future__ import annotations
+
+import os
+import sys
+
+from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtGui import QFont
+from PyQt6.QtWidgets import (
+    QApplication,
+    QHBoxLayout,
+    QLabel,
+    QMainWindow,
+    QVBoxLayout,
+    QWidget,
+)
+
+from app.mil_theme import apply_mil_palette
+from app.simulation import FlightSimulator
+from app.widgets.center_column import build_center_column
+from app.widgets.left_column import build_left_column
+from app.widgets.right_column import build_right_column
+
+
+class GroundStationWindow(QMainWindow):
+    def __init__(self) -> None:
+        super().__init__()
+        self.setWindowTitle("UAS GCS — PFD / ND / TELEM / EICAS (MIL-style)")
+        self.resize(1920, 1080)
+
+        self._sim = FlightSimulator()
+
+        central = QWidget()
+        self.setCentralWidget(central)
+        root = QVBoxLayout(central)
+        root.setContentsMargins(4, 4, 4, 4)
+        root.setSpacing(4)
+
+        banner = QLabel(
+            "UAS 综合显控 — 中间：上 3/4 PFD|ND · 下 1/4 QML 快捷控制 | 右：EICAS + 完整指令/回报 | 模块化 + QML"
+        )
+        banner.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
+        banner.setFixedHeight(20)
+        banner.setFont(QFont("Segoe UI", 9, QFont.Weight.DemiBold))
+        banner.setStyleSheet(
+            "color: #8aaa8a; background: #0a120e; border: 1px solid #2a4034; padding-left:8px;"
+        )
+        root.addWidget(banner)
+
+        main_row = QHBoxLayout()
+        main_row.setSpacing(6)
+        main_row.addWidget(build_left_column(self), 0)
+        main_row.addWidget(build_center_column(self), 1)
+        main_row.addWidget(build_right_column(self), 0)
+        root.addLayout(main_row, stretch=1)
+
+        self.command_panel.command_sent.connect(self._on_uplink_cmd)
+        self.center_command_bridge.command_sent.connect(self._on_quick_command)
+
+        self._timer = QTimer(self)
+        self._timer.timeout.connect(self._on_tick)
+        self._timer.start(33)
+
+    def _on_uplink_cmd(self, cmd: str) -> None:
+        self.command_panel.append_log(f"<< ACK (SIM): {cmd}")
+        self._sim.flash_uplink(cmd)
+
+    def _on_quick_command(self, cmd: str) -> None:
+        self.command_panel.append_log(f">> {cmd}")
+        self._on_uplink_cmd(cmd)
+
+    def _telemetry_text(self) -> str:
+        u = self._sim.uas
+        s = self._sim.state
+        lines = [
+            f"MODE:   {u.mode:<12}  ARM: {'YES' if u.armed else 'NO '}",
+            f"IAS:    {s.ias:6.1f} kt      HDG:  {s.heading:6.1f} deg",
+            f"ALT:    {s.altitude:8.1f} ft   PITCH:{s.pitch:+6.1f} deg  ROLL:{s.roll:+6.1f} deg",
+            f"BAT:    {u.battery_v:4.2f} V   {u.battery_pct:5.1f} %",
+            f"LINK:   {u.link_dbm:5.1f} dBm",
+            f"GPS:    {u.gps_sats:2d} SV    FIX: {u.gps_fix}",
+            f"AGL:    {u.agl_m:7.1f} m",
+            f"GS/VS:  {u.gspeed_ms:5.1f} / {u.vs_ms:+5.2f} m/s",
+            f"LAT:    {u.lat:11.6f}  LON: {u.lon:11.6f}",
+        ]
+        return "\n".join(lines)
+
+    def _on_tick(self) -> None:
+        self._sim.tick()
+        s = self._sim.state
+        u = self._sim.uas
+        self.attitude.set_attitude(s.pitch, s.roll)
+        self.attitude.set_flight_director(s.pitch * 0.14, s.roll * 0.11)
+        self.tape_ias.set_value(s.ias)
+        self.tape_alt.set_value(s.altitude)
+        self.tape_alt.set_target_altitude(round(s.altitude / 100.0) * 100.0)
+        self.tape_alt.set_vsi_fpm(u.vs_ms * 196.85)
+        self.heading.set_heading(s.heading)
+        self.heading.set_selected_heading(u.selected_heading)
+        self.slip.set_slip(self._sim._sp)
+        self.nd.set_heading(s.heading)
+
+        self.phase_panel.set_phase(self._sim.uas.flight_phase)
+        self.telemetry_panel.set_body(self._telemetry_text())
+        self.eicas_panel.set_messages(self._sim.uas.eicas[:9])
+        self.engine_stack.update_full(self._sim.uas)
+
+
+def main() -> None:
+    os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
+    app = QApplication(sys.argv)
+    app.setStyle("Fusion")
+    apply_mil_palette(app)
+
+    win = GroundStationWindow()
+    win.show()
+    sys.exit(app.exec())
