@@ -12,6 +12,7 @@ from app.widgets.mission_panels import CommandSendPanel, EicasPanel
 
 
 def build_right_column(win: Any) -> QWidget:
+    """右列：紧凑 EICAS（限高）+ 指令/日志面板（占剩余高度）；列宽限制在侧栏范围。"""
     w = QWidget()
     vl = QVBoxLayout(w)
     vl.setContentsMargins(4, 1, 2, 1)

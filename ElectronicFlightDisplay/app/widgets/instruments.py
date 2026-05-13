@@ -14,6 +14,8 @@ from PyQt6.QtWidgets import QWidget
 
 @dataclass
 class FlightState:
+    """与仿真器共享的瞬时飞行状态（度 / 节 / 英尺）。"""
+
     pitch: float = 0.0
     roll: float = 0.0
     ias: float = 120.0
@@ -34,16 +36,19 @@ class AttitudeIndicator(QWidget):
         self.setMinimumSize(180, 160)
 
     def set_attitude(self, pitch: float, roll: float) -> None:
+        """俯仰/横滚（度）；触发重绘。"""
         self._pitch = pitch
         self._roll = roll
         self.update()
 
     def set_flight_director(self, fd_pitch: float, fd_roll: float) -> None:
+        """飞行指引杆偏置（度，机体坐标简化）。"""
         self._fd_pitch = fd_pitch
         self._fd_roll = fd_roll
         self.update()
 
     def set_cmd_annunciator(self, on: bool) -> None:
+        """是否绘制顶缘 CMD 字样。"""
         self._cmd_on = on
         self.update()
 
@@ -53,11 +58,12 @@ class AttitudeIndicator(QWidget):
 
         w, h = self.width(), self.height()
         cx, cy = w / 2, h / 2
-        rx = w / 2 - 6
+        rx = w / 2 - 6  # ADI 椭圆半轴（留边距）
         ry = h / 2 - 6
-        rad = max(10.0, min(rx, ry) * 0.08)
-        ppd = max(2.6, min(ry, rx) / 55.0)
+        rad = max(10.0, min(rx, ry) * 0.08)  # 圆角半径
+        ppd = max(2.6, min(ry, rx) / 55.0)  # 俯仰刻度：度 → 像素
 
+        # 外框：深灰底 + 粗边（仪表外圈）
         painter.setPen(QPen(QColor(20, 22, 24), 2))
         painter.setBrush(QColor(8, 8, 10))
         painter.drawRoundedRect(QRectF(2, 2, w - 4, h - 4), rad + 2, rad + 2)
@@ -66,12 +72,13 @@ class AttitudeIndicator(QWidget):
         clip.addRoundedRect(QRectF(cx - rx, cy - ry, 2 * rx, 2 * ry), rad, rad)
         painter.setClipPath(clip)
 
+        # 姿态球：先横滚再俯仰平移，再画天地分界线
         painter.translate(cx, cy)
         painter.rotate(-self._roll)
         painter.translate(0, self._pitch * ppd)
 
-        sky = QColor(0x1a, 0x6f, 0xd8)
-        ground = QColor(0x6b, 0x44, 0x22)
+        sky = QColor(0x1a, 0x6f, 0xd8)  # 天蓝
+        ground = QColor(0x6b, 0x44, 0x22)  # 地褐
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(sky)
         painter.drawRect(QRectF(-rx * 2, -ry * 3, rx * 4, ry * 3))
@@ -90,7 +97,7 @@ class AttitudeIndicator(QWidget):
                 continue
             y = -deg * ppd
             major = abs(deg) % 10 == 0
-            lw = 36 if major else 22
+            lw = 36 if major else 22  # 主刻度线更长
             painter.drawLine(QPointF(-lw, y), QPointF(lw, y))
             if major:
                 painter.drawText(QRectF(lw + 2, y - 9, 28, 18), Qt.AlignmentFlag.AlignLeft, f"{abs(deg)}")
@@ -113,6 +120,7 @@ class AttitudeIndicator(QWidget):
         painter.setClipping(False)
 
         if self._cmd_on:
+            # 顶缘绿色 CMD 字样
             painter.setPen(QColor(0x50, 0xd0, 0x60))
             painter.setFont(QFont("Segoe UI", 10, QFont.Weight.Bold))
             painter.drawText(QRectF(0, cy - ry + 4, w, 18), Qt.AlignmentFlag.AlignHCenter, "CMD")
@@ -128,7 +136,7 @@ class AttitudeIndicator(QWidget):
         painter.drawEllipse(QPointF(0, 0), 4, 4)
         painter.resetTransform()
 
-        # 本机符号（黑白 W 形）
+        # 本机符号（黑白 W 形）：不随天地旋转，固定在几何中心
         painter.setPen(QPen(QColor(0, 0, 0), 3))
         painter.setBrush(QColor(250, 250, 250))
         wing = min(rx, ry) * 0.52
@@ -143,6 +151,7 @@ class AttitudeIndicator(QWidget):
         body.closeSubpath()
         painter.drawPath(body)
 
+        # ADI 内缘细线描边（与天地分界区分层）
         painter.setPen(QPen(QColor(58, 62, 70), 1))
         painter.setBrush(Qt.BrushStyle.NoBrush)
         painter.drawRoundedRect(QRectF(cx - rx, cy - ry, 2 * rx, 2 * ry), rad, rad)
@@ -163,6 +172,7 @@ class VerticalTape(QWidget):
         self._target_alt = 31000.0
         self._vsi_fpm = 0.0
         self._vmax_kt = 340.0
+        # 固定带宽：波音高度带略宽（含右侧 VSI 细条）
         if profile == "boeing_alt":
             self.setFixedWidth(94)
         elif profile == "boeing_ias":
@@ -172,25 +182,30 @@ class VerticalTape(QWidget):
         self.setMinimumHeight(130)
 
     def configure(self, major: float, min_v: float, max_v: float) -> None:
+        """主刻度步长、允许的最小/最大显示值（用于刻度范围与夹持）。"""
         self._major = major
         self._min_v = min_v
         self._max_v = max_v
 
     def set_target_altitude(self, ft: float) -> None:
+        """预选高度（英尺），仅 boeing_alt 顶窗洋红字使用。"""
         self._target_alt = ft
         self.update()
 
     def set_vsi_fpm(self, fpm: float) -> None:
+        """垂直速度 ft/min，仅 boeing_alt 右侧 VSI 游标。"""
         self._vsi_fpm = fpm
         self.update()
 
     def set_value(self, v: float) -> None:
+        """当前主读数；夹紧在 [min_v, max_v] 避免刻度越界。"""
         v = max(self._min_v, min(self._max_v, v))
         if abs(v - self._value) > 1e-3:
             self._value = v
             self.update()
 
     def _mach_demo(self) -> float:
+        """IAS→马赫演示换算（非气动模型，仅装饰顶窗）。"""
         return max(0.0, min(0.92, (self._value - 40.0) / 520.0))
 
     def paintEvent(self, event) -> None:
@@ -202,6 +217,7 @@ class VerticalTape(QWidget):
             self._paint_boeing(painter, w, h)
             return
 
+        # ---------- generic：水平渐变灰带 + 琥珀色当前值三角 ----------
         grad = QLinearGradient(0, 0, w, 0)
         grad.setColorAt(0, QColor(18, 20, 26))
         grad.setColorAt(1, QColor(35, 38, 48))
@@ -236,10 +252,10 @@ class VerticalTape(QWidget):
         path.lineTo(w - 4, center_y - 8)
         path.lineTo(w - 4, center_y + 8)
         path.closeSubpath()
-        painter.setBrush(QColor(255, 215, 0, 60))
+        painter.setBrush(QColor(255, 215, 0, 60))  # 半透明琥珀填充
         painter.drawPath(path)
 
-        painter.setPen(QColor(240, 245, 255))
+        # 顶/中/底：标签、当前值大字、单位
         painter.setFont(QFont("Segoe UI", 9, QFont.Weight.DemiBold))
         painter.drawText(QRectF(0, 4, w, 16), Qt.AlignmentFlag.AlignHCenter, self._label)
         painter.setFont(QFont("Segoe UI", 11, QFont.Weight.Bold))
@@ -252,19 +268,21 @@ class VerticalTape(QWidget):
         painter.drawText(QRectF(0, h - 18, w, 14), Qt.AlignmentFlag.AlignHCenter, self._unit)
 
     def _paint_boeing(self, painter: QPainter, w: int, h: int) -> None:
+        """波音式：深灰主带 + 黑底白字窗；高度带右侧留 VSI 窄列。"""
         vsi_w = 18 if self._profile == "boeing_alt" else 0
         tw = w - vsi_w
         painter.fillRect(0, 0, tw, h, QColor(34, 36, 40))
         if vsi_w:
-            painter.fillRect(tw, 0, vsi_w, h, QColor(20, 22, 24))
+            painter.fillRect(tw, 0, vsi_w, h, QColor(20, 22, 24))  # VSI 列略更深
             painter.setPen(QPen(QColor(55, 58, 64), 1))
             painter.drawLine(tw, 0, tw, h)
 
         cx = tw / 2
-        px_per_unit = 3.35 if self._profile == "boeing_alt" else 3.45
+        px_per_unit = 3.35 if self._profile == "boeing_alt" else 3.45  # 刻度密度（像素/单位）
         center_y = h / 2
 
         if self._profile == "boeing_ias" and self._value > self._vmax_kt - 35:
+            # 接近最大使用空速：右侧红斜纹警告区
             x0 = tw - 10
             painter.setPen(QPen(QColor(200, 40, 40), 2))
             for yy in range(28, h - 18, 8):
@@ -272,11 +290,11 @@ class VerticalTape(QWidget):
 
         painter.setFont(QFont("Segoe UI", 8, QFont.Weight.DemiBold))
         if self._profile == "boeing_ias":
-            painter.setPen(QColor(0xe8, 0x50, 0xd0))
+            painter.setPen(QColor(0xe8, 0x50, 0xd0))  # 洋红：马赫窗
             mach = self._mach_demo()
             painter.drawText(QRectF(2, 3, tw - 4, 14), Qt.AlignmentFlag.AlignHCenter, f"{mach:.2f}")
         elif self._profile == "boeing_alt":
-            painter.setPen(QColor(0xe8, 0x50, 0xd0))
+            painter.setPen(QColor(0xe8, 0x50, 0xd0))  # 洋红：预选高度百英尺
             painter.drawText(
                 QRectF(2, 3, tw - 4, 14),
                 Qt.AlignmentFlag.AlignHCenter,
@@ -298,6 +316,7 @@ class VerticalTape(QWidget):
                 painter.drawText(QRectF(2, dy - 9, tw - 8, 18), Qt.AlignmentFlag.AlignRight, txt)
             y += step
 
+        # 中央黑色圆角窗 + 大白字当前值
         bw, bh = 58, 30
         painter.setPen(QPen(QColor(255, 255, 255), 1))
         painter.setBrush(QColor(0, 0, 0))
@@ -314,12 +333,13 @@ class VerticalTape(QWidget):
         painter.drawText(QRectF(0, h - 16, tw, 12), Qt.AlignmentFlag.AlignHCenter, self._label)
 
         if self._profile == "boeing_alt":
-            painter.setPen(QColor(0x50, 0xd0, 0x68))
+            painter.setPen(QColor(0x50, 0xd0, 0x68))  # 绿色 STD 字样
             painter.setFont(QFont("Segoe UI", 9, QFont.Weight.Bold))
             painter.drawText(QRectF(0, h - 30, tw, 14), Qt.AlignmentFlag.AlignHCenter, "STD")
             self._paint_vsi(painter, tw, w, h, center_y)
 
     def _paint_vsi(self, painter: QPainter, tw: int, w: int, h: int, center_y: float) -> None:
+        """高度带右侧：水平刻度 + 按 ±2200 fpm 归一化的白色 VSI 游标。"""
         x0 = tw + 3
         x1 = w - 3
         mid = center_y
@@ -342,7 +362,7 @@ class HeadingTape(QWidget):
         self._heading = 0.0
         self._selected_heading = 0.0
         self._boeing = False
-        self.setMinimumHeight(48)
+        self.setMinimumHeight(48)  # 与 pfd_panel 固定高度配合，保证弧带可读
         self.setMaximumHeight(200)
         self.setMinimumWidth(200)
 
@@ -362,6 +382,7 @@ class HeadingTape(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         w, h = self.width(), self.height()
+        # 波音：更深黑底；非波音：略浅灰蓝底
         bg = QColor(8, 9, 11) if self._boeing else QColor(22, 24, 30)
         painter.fillRect(self.rect(), bg)
 
@@ -370,6 +391,7 @@ class HeadingTape(QWidget):
 
         cx = w / 2
         scale = max(1.0, h / 40.0)
+        # 航向刻度水平密度：随高度略放大，有上限避免过密
         px_per_deg = (3.05 if self._boeing else 3.2) * min(1.35, scale * 0.55 + 0.72)
         hdg = self._heading
         deg_span = w / px_per_deg + 20
@@ -377,18 +399,19 @@ class HeadingTape(QWidget):
         d1 = int(deg_span // 5) * 5 + 5
 
         if self._boeing:
-            y_top = max(5.0, h * 0.08)
-            R = max(float(w) * 0.44, float(h) * 1.02, 125.0)
+            # ----- 圆弧几何：圆心在屏下方，露出上方一段弧；刻度沿径向 -----
+            y_top = max(5.0, h * 0.08)  # 弧顶距控件顶边
+            R = max(float(w) * 0.44, float(h) * 1.02, 125.0)  # 半径越大弧越平，越小越鼓
             cx_arc = w / 2.0
             cy_arc = y_top + R
-            th_max = math.asin(min(0.999, max(0.18, (w / 2.0 - 14.0) / R)))
+            th_max = math.asin(min(0.999, max(0.18, (w / 2.0 - 14.0) / R)))  # 可见半角（弧度）
 
             arc_pen = QPen(QColor(92, 96, 108), max(1.2, h / 34.0))
             painter.setPen(arc_pen)
             arc_path = QPainterPath()
             nseg = max(28, int(w / 10))
             for i in range(nseg + 1):
-                u = -th_max + (2 * th_max * i / nseg)
+                u = -th_max + (2 * th_max * i / nseg)  # 从弧左到弧右均匀采样角
                 ax = cx_arc + R * math.sin(u)
                 ay = cy_arc - R * math.cos(u)
                 if i == 0:
@@ -397,6 +420,7 @@ class HeadingTape(QWidget):
                     arc_path.lineTo(ax, ay)
             painter.drawPath(arc_path)
 
+            # 每 5° 一刻度：沿弧外缘 → 向内径向拉线；十位航向加数字标签
             fs = max(8, min(13, int(h * 0.20)))
             painter.setFont(QFont("Segoe UI", fs))
             for delta in range(d0, d1 + 1, 5):
@@ -432,6 +456,7 @@ class HeadingTape(QWidget):
                     iy = cy_arc - r_in_min * math.cos(th)
                     painter.drawLine(QPointF(ox, oy), QPointF(ix, iy))
 
+            # 预选航向：洋红三角贴在弧上，顶点朝弧心方向
             dh = ((self._selected_heading - hdg + 540.0) % 360.0) - 180.0
             ds = dh * px_per_deg
             if abs(ds) < R * 0.998:
@@ -459,6 +484,7 @@ class HeadingTape(QWidget):
             painter.setFont(QFont("Segoe UI", 8, QFont.Weight.Bold))
             painter.drawText(8, h - 6, "MAG")
 
+            # 弧顶白色参考三角：对应当前航迹在弧上的「机头」位置
             painter.setPen(QPen(QColor(255, 255, 255), 2))
             painter.setBrush(QColor(255, 255, 255))
             apex_y = y_top + 1
@@ -469,6 +495,7 @@ class HeadingTape(QWidget):
             tri_ref.closeSubpath()
             painter.drawPath(tri_ref)
 
+            # 底部大号：当前磁航向（与弧上刻度一致）
             painter.setPen(QColor(255, 255, 255))
             bf = max(11, min(17, int(h * 0.26)))
             painter.setFont(QFont("Segoe UI", bf, QFont.Weight.Bold))
@@ -479,6 +506,7 @@ class HeadingTape(QWidget):
             )
             return
 
+        # ---------- 非波音：直线刻度带（底边为基准线）----------
         center_y = h * (0.50 if h >= 56 else 0.55)
         fs = max(8, min(13, int(h * 0.20)))
         painter.setFont(QFont("Segoe UI", fs))
@@ -569,13 +597,15 @@ class NavigationDisplay(QWidget):
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         w, h = self.width(), self.height()
         cx, cy = w / 2, h / 2
-        r = min(w, h) / 2 - 28
+        r = min(w, h) / 2 - 28  # 最外距离环半径（留出罗盘字与边距）
 
+        # 径向渐变：略亮绿 → 深绿（类 MFD 海图底）
         bg = QLinearGradient(0, 0, w, h)
         bg.setColorAt(0, QColor(8, 22, 18))
         bg.setColorAt(1, QColor(4, 12, 10))
         painter.fillRect(self.rect(), bg)
 
+        # 距离环：1/3、2/3、全距 三圈墨绿细线
         painter.setPen(QPen(QColor(45, 95, 75), 1))
         painter.setBrush(Qt.BrushStyle.NoBrush)
         for frac in (1 / 3, 2 / 3, 1.0):
@@ -617,7 +647,7 @@ class NavigationDisplay(QWidget):
         for i in range(len(pts) - 1):
             painter.drawLine(pts[i], pts[i + 1])
         painter.setPen(QPen(QColor(255, 120, 230), 1))
-        painter.setBrush(QColor(220, 80, 200, 90))
+        painter.setBrush(QColor(220, 80, 200, 90))  # 航路点菱形半透明填充
         for p, (_, __, name) in zip(pts, self._waypoints):
             d = 7
             dia = QPainterPath()
@@ -646,7 +676,7 @@ class NavigationDisplay(QWidget):
         painter.drawPath(ac)
         painter.restore()
 
-        # 边框与状态栏区域
+        # 外框与四角文字：RNG / HDG / 模式说明
         painter.setPen(QPen(QColor(55, 120, 90), 1))
         painter.setBrush(Qt.BrushStyle.NoBrush)
         painter.drawRoundedRect(2, 2, w - 4, h - 4, 4, 4)
@@ -663,6 +693,7 @@ class NavigationDisplay(QWidget):
 class VerticalSituationDisplay(QWidget):
     """垂直状态显示（VSD）：沿航迹距离—高度剖面、地形与计划航迹（置于 ND 玫瑰图下方）。"""
 
+    # 与 ND 航路点径向比例对应的沿航迹距离比例，及相对本机高度的偏移（演示用）
     _WAYPOINT_FRACS: tuple[tuple[float, float], ...] = (
         (0.42, 0.0),
         (0.55, 220.0),
@@ -689,6 +720,7 @@ class VerticalSituationDisplay(QWidget):
         self.update()
 
     def _terrain_msl_ft(self, d_nm: float) -> float:
+        """沿前方距离 d_nm 的合成地形 MSL（英尺），正弦叠加模拟起伏。"""
         return (
             1050.0
             + 420.0 * math.sin(d_nm * 0.22)
@@ -708,14 +740,17 @@ class VerticalSituationDisplay(QWidget):
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         w, h = self.width(), self.height()
 
+        # 背景：比 ND 略深的竖向渐变
         bg = QLinearGradient(0, 0, w, h)
         bg.setColorAt(0, QColor(6, 18, 14))
         bg.setColorAt(1, QColor(3, 10, 8))
         painter.fillRect(self.rect(), bg)
 
+        # plot：绘图区；右侧 margin_r 留给高度刻度数字
         margin_l, margin_r, margin_t, margin_b = 6, 52, 18, 12
         plot = QRectF(margin_l, margin_t, w - margin_l - margin_r, h - margin_t - margin_b)
 
+        # 垂直轴窗口：以本机高度为中心，上下 span 不对称略偏多上方（爬升空间）
         cy = self._altitude_ft
         span = 14000.0
         alt_lo = cy - span * 0.38
@@ -730,6 +765,7 @@ class VerticalSituationDisplay(QWidget):
             y = self._y_for_alt(ta, plot, alt_lo, alt_hi)
             terrain_pts.append(QPointF(x, y))
 
+        # 地形填充：多边形 + 绿系纵向渐变
         floor_y = plot.bottom() + 4
         terrain_poly = QPainterPath()
         terrain_poly.moveTo(terrain_pts[0].x(), floor_y)
@@ -746,11 +782,13 @@ class VerticalSituationDisplay(QWidget):
         painter.setBrush(g)
         painter.drawPath(terrain_poly)
 
+        # 地形顶线轮廓
         painter.setPen(QPen(QColor(55, 130, 72), 1))
         painter.setBrush(Qt.BrushStyle.NoBrush)
         for i in range(len(terrain_pts) - 1):
             painter.drawLine(terrain_pts[i], terrain_pts[i + 1])
 
+        # 洋红虚线：简化垂直剖面航迹（末段略受 VSI 影响）
         path_pts: list[tuple[float, float]] = [(0.0, self._altitude_ft)]
         for frac, dalt in self._WAYPOINT_FRACS:
             d_nm = frac * self._range_nm
@@ -765,6 +803,7 @@ class VerticalSituationDisplay(QWidget):
             p1 = QPointF(self._x_for_nm(d1, plot), self._y_for_alt(a1, plot, alt_lo, alt_hi))
             painter.drawLine(p0, p1)
 
+        # 本机：黄色菱形标在当前高度、距离 0 处
         ac = QPointF(self._x_for_nm(0.0, plot), self._y_for_alt(self._altitude_ft, plot, alt_lo, alt_hi))
         painter.setPen(QPen(QColor(255, 215, 0), 2))
         painter.setBrush(QColor(255, 215, 0, 160))
@@ -777,6 +816,7 @@ class VerticalSituationDisplay(QWidget):
         dia.closeSubpath()
         painter.drawPath(dia)
 
+        # 底边距离刻度：0 / 半距 / 全距
         painter.setPen(QColor(100, 140, 120))
         painter.setFont(QFont("Segoe UI", 7))
         for lab, frac in (("0", 0.0), ("½", 0.5), ("RNG", 1.0)):
@@ -785,6 +825,7 @@ class VerticalSituationDisplay(QWidget):
             tw = 36 if lab == "RNG" else 18
             painter.drawText(QRectF(x - tw / 2, plot.bottom() + 4, tw, 11), Qt.AlignmentFlag.AlignCenter, lab)
 
+        # 右侧：每 2000ft 一条刻度 + 标签（K 简写或整数）
         step = 2000
         a0 = int(alt_lo // step) * step
         a = a0
@@ -828,9 +869,10 @@ class SlipSkidBall(QWidget):
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent)
         self._offset = 0.0
-        self.setFixedSize(96, 30)
+        self.setFixedSize(96, 30)  # 固定细长条，置于航向带下方居中
 
     def set_slip(self, offset: float) -> None:
+        """侧滑量 [-1,1]，映射为小球水平偏移。"""
         self._offset = max(-1.0, min(1.0, offset))
         self.update()
 
@@ -838,10 +880,12 @@ class SlipSkidBall(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         w, h = self.width(), self.height()
+        # 槽：深灰底 + 圆角边框
         painter.setBrush(QColor(30, 32, 40))
         painter.setPen(QPen(QColor(70, 75, 90), 1))
         painter.drawRoundedRect(2, 2, w - 4, h - 4, 6, 6)
 
+        # 小球随 _offset 水平移动；中线琥珀色为基准
         cx = w / 2 + self._offset * (w / 2 - 18)
         cy = h / 2
         painter.setBrush(QColor(220, 225, 235))

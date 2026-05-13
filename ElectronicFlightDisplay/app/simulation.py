@@ -62,8 +62,10 @@ class FlightSimulator:
         self._decay_cas()
 
     def tick(self) -> None:
+        """单仿真步：随机游走目标 + 一阶平滑到 FlightState，并派生 UAS 遥测字段。"""
         s = self.state
         u = self.uas
+        # 周期性随机化目标：俯仰/横滚、IAS/高度、航向（演示用，非物理模型）
         if random.random() < 0.04:
             self._tp = random.uniform(-18, 18)
             self._tr = random.uniform(-25, 25)
@@ -76,17 +78,20 @@ class FlightSimulator:
         def lerp(a: float, b: float, t: float) -> float:
             return a + (b - a) * t
 
-        t = 0.08
+        t = 0.08  # 平滑系数（越大跟随越快）
         s.pitch = lerp(s.pitch, self._tp, t)
         s.roll = lerp(s.roll, self._tr, t)
         s.ias = lerp(s.ias, self._ti, t * 0.7)
         s.altitude = lerp(s.altitude, self._ta, t * 0.5)
+        # 航向按最短角差转向目标 _th
         dh = ((self._th - s.heading + 540) % 360) - 180
         s.heading = (s.heading + dh * t * 0.6) % 360.0
+        # 侧滑：随机游走 + 横滚耦合，供 PFD 小球显示
         self._sp = max(-1.0, min(1.0, self._sp + random.uniform(-0.06, 0.06)))
         self._sp *= 0.92
         self._sp += s.roll * 0.0015
 
+        # 由飞行状态推导遥测（部分带噪声）
         u.gspeed_ms = max(0.0, s.ias * 0.5144 + random.uniform(-0.3, 0.3))
         u.vs_ms = s.pitch * 0.12 + random.uniform(-0.15, 0.15)
         u.agl_m = max(0.0, s.altitude * 0.3048 * 0.35 + random.uniform(-2, 2))
