@@ -342,7 +342,7 @@ class HeadingTape(QWidget):
         self._heading = 0.0
         self._selected_heading = 0.0
         self._boeing = False
-        self.setMinimumHeight(40)
+        self.setMinimumHeight(48)
         self.setMaximumHeight(200)
         self.setMinimumWidth(200)
 
@@ -371,19 +371,115 @@ class HeadingTape(QWidget):
         cx = w / 2
         scale = max(1.0, h / 40.0)
         px_per_deg = (3.05 if self._boeing else 3.2) * min(1.35, scale * 0.55 + 0.72)
-        center_y = h * (0.50 if h >= 56 else 0.55)
         hdg = self._heading
         deg_span = w / px_per_deg + 20
         d0 = int(-deg_span // 5) * 5
         d1 = int(deg_span // 5) * 5 + 5
 
         if self._boeing:
-            arc_top = max(4.0, h * 0.12)
-            arc_h = max(h * 0.55, h - arc_top - 8)
-            arc_rect = QRectF(18.0, arc_top, float(w - 36), float(arc_h))
-            painter.setPen(QPen(QColor(230, 232, 238), max(1.5, h / 28.0)))
-            painter.drawArc(arc_rect, 35 * 16, 110 * 16)
+            y_top = max(5.0, h * 0.08)
+            R = max(float(w) * 0.44, float(h) * 1.02, 125.0)
+            cx_arc = w / 2.0
+            cy_arc = y_top + R
+            th_max = math.asin(min(0.999, max(0.18, (w / 2.0 - 14.0) / R)))
 
+            arc_pen = QPen(QColor(92, 96, 108), max(1.2, h / 34.0))
+            painter.setPen(arc_pen)
+            arc_path = QPainterPath()
+            nseg = max(28, int(w / 10))
+            for i in range(nseg + 1):
+                u = -th_max + (2 * th_max * i / nseg)
+                ax = cx_arc + R * math.sin(u)
+                ay = cy_arc - R * math.cos(u)
+                if i == 0:
+                    arc_path.moveTo(ax, ay)
+                else:
+                    arc_path.lineTo(ax, ay)
+            painter.drawPath(arc_path)
+
+            fs = max(8, min(13, int(h * 0.20)))
+            painter.setFont(QFont("Segoe UI", fs))
+            for delta in range(d0, d1 + 1, 5):
+                s = delta * px_per_deg
+                if abs(s) >= R * 0.998:
+                    continue
+                th = math.asin(max(-0.998, min(0.998, s / R)))
+                if abs(th) > th_max + 0.015:
+                    continue
+                ox = cx_arc + R * math.sin(th)
+                oy = cy_arc - R * math.cos(th)
+                h_at = hdg + delta
+                major = int(round(h_at)) % 360
+                if major < 0:
+                    major += 360
+                tick_maj = max(12.0, h * 0.26)
+                tick_min = max(6.5, h * 0.14)
+                r_in_maj = R - tick_maj
+                r_in_min = R - tick_min
+                if major % 10 == 0:
+                    painter.setPen(QColor(220, 224, 235))
+                    ix = cx_arc + r_in_maj * math.sin(th)
+                    iy = cy_arc - r_in_maj * math.cos(th)
+                    painter.drawLine(QPointF(ox, oy), QPointF(ix, iy))
+                    painter.drawText(
+                        QRectF(ix - 24, max(1.0, iy - tick_maj - fs - 4), 48, max(15.0, h * 0.30)),
+                        Qt.AlignmentFlag.AlignHCenter,
+                        f"{major:03d}",
+                    )
+                else:
+                    painter.setPen(QColor(120, 125, 138))
+                    ix = cx_arc + r_in_min * math.sin(th)
+                    iy = cy_arc - r_in_min * math.cos(th)
+                    painter.drawLine(QPointF(ox, oy), QPointF(ix, iy))
+
+            dh = ((self._selected_heading - hdg + 540.0) % 360.0) - 180.0
+            ds = dh * px_per_deg
+            if abs(ds) < R * 0.998:
+                th_sel = math.asin(max(-0.998, min(0.998, ds / R)))
+                ox = cx_arc + R * math.sin(th_sel)
+                oy = cy_arc - R * math.cos(th_sel)
+                tri_h = max(13.0, h * 0.27)
+                rx, ry = math.sin(th_sel), -math.cos(th_sel)
+                tip_x = ox - rx * tri_h * 0.38
+                tip_y = oy - ry * tri_h * 0.38
+                bx = ox - rx * 5
+                by = oy - ry * 5
+                pxp = -ry * 7.5
+                pyp = rx * 7.5
+                painter.setPen(QPen(QColor(0xE8, 0x50, 0xD0), 2))
+                painter.setBrush(QColor(0xE8, 0x50, 0xD0))
+                tri = QPainterPath()
+                tri.moveTo(tip_x, tip_y)
+                tri.lineTo(bx - pxp, by - pyp)
+                tri.lineTo(bx + pxp, by + pyp)
+                tri.closeSubpath()
+                painter.drawPath(tri)
+
+            painter.setPen(QColor(0x50, 0xD0, 0x68))
+            painter.setFont(QFont("Segoe UI", 8, QFont.Weight.Bold))
+            painter.drawText(8, h - 6, "MAG")
+
+            painter.setPen(QPen(QColor(255, 255, 255), 2))
+            painter.setBrush(QColor(255, 255, 255))
+            apex_y = y_top + 1
+            tri_ref = QPainterPath()
+            tri_ref.moveTo(cx, apex_y)
+            tri_ref.lineTo(cx - 9, apex_y + 15)
+            tri_ref.lineTo(cx + 9, apex_y + 15)
+            tri_ref.closeSubpath()
+            painter.drawPath(tri_ref)
+
+            painter.setPen(QColor(255, 255, 255))
+            bf = max(11, min(17, int(h * 0.26)))
+            painter.setFont(QFont("Segoe UI", bf, QFont.Weight.Bold))
+            painter.drawText(
+                QRectF(cx - 52, h - max(20.0, h * 0.40), 104, max(17.0, h * 0.34)),
+                Qt.AlignmentFlag.AlignHCenter,
+                f"{int(hdg):03d}",
+            )
+            return
+
+        center_y = h * (0.50 if h >= 56 else 0.55)
         fs = max(8, min(13, int(h * 0.20)))
         painter.setFont(QFont("Segoe UI", fs))
         painter.setPen(QColor(180, 185, 200))
@@ -410,22 +506,18 @@ class HeadingTape(QWidget):
                 painter.setPen(QColor(120, 125, 138))
                 painter.drawLine(QPointF(x, center_y - tick_min), QPointF(x, center_y))
 
-        if self._boeing:
-            dh = ((self._selected_heading - hdg + 540.0) % 360.0) - 180.0
-            sx = cx + dh * px_per_deg
-            if 8 < sx < w - 8:
-                painter.setPen(QPen(QColor(0xe8, 0x50, 0xd0), 2))
-                painter.setBrush(QColor(0xe8, 0x50, 0xd0))
-                tri = QPainterPath()
-                tri_h = max(12.0, h * 0.28)
-                tri.moveTo(sx, center_y - tri_h)
-                tri.lineTo(sx - 7, center_y - 4)
-                tri.lineTo(sx + 7, center_y - 4)
-                tri.closeSubpath()
-                painter.drawPath(tri)
-            painter.setPen(QColor(0x50, 0xd0, 0x68))
-            painter.setFont(QFont("Segoe UI", 8, QFont.Weight.Bold))
-            painter.drawText(8, h - 6, "MAG")
+        dh = ((self._selected_heading - hdg + 540.0) % 360.0) - 180.0
+        sx = cx + dh * px_per_deg
+        if 8 < sx < w - 8:
+            painter.setPen(QPen(QColor(0xE8, 0x50, 0xD0), 2))
+            painter.setBrush(QColor(0xE8, 0x50, 0xD0))
+            tri = QPainterPath()
+            tri_h = max(12.0, h * 0.28)
+            tri.moveTo(sx, center_y - tri_h)
+            tri.lineTo(sx - 7, center_y - 4)
+            tri.lineTo(sx + 7, center_y - 4)
+            tri.closeSubpath()
+            painter.drawPath(tri)
 
         painter.setPen(QPen(QColor(255, 255, 255), 2))
         painter.setBrush(QColor(255, 255, 255))
