@@ -459,7 +459,10 @@ class NavigationDisplay(QWidget):
             (52.0, 0.68, "WPT2"),
             (118.0, 0.55, "WPT3"),
         )
-        self.setMinimumSize(240, 220)
+        self.setMinimumSize(120, 80)
+
+    def range_nm(self) -> float:
+        return self._range_nm
 
     def set_heading(self, deg: float) -> None:
         self._heading = deg % 360.0
@@ -563,6 +566,168 @@ class NavigationDisplay(QWidget):
         painter.setFont(QFont("Segoe UI", 8))
         painter.setPen(QColor(100, 140, 120))
         painter.drawText(10, h - 10, "N-UP  ARC  模拟航路")
+
+
+class VerticalSituationDisplay(QWidget):
+    """垂直状态显示（VSD）：沿航迹距离—高度剖面、地形与计划航迹（置于 ND 玫瑰图下方）。"""
+
+    _WAYPOINT_FRACS: tuple[tuple[float, float], ...] = (
+        (0.42, 0.0),
+        (0.55, 220.0),
+        (0.68, 480.0),
+    )
+
+    def __init__(self, parent: Optional[QWidget] = None):
+        super().__init__(parent)
+        self._range_nm = 80.0
+        self._altitude_ft = 3500.0
+        self._vsi_fpm = 0.0
+        self.setMinimumSize(120, 64)
+
+    def set_range_nm(self, nm: float) -> None:
+        self._range_nm = max(5.0, nm)
+        self.update()
+
+    def set_altitude_ft(self, ft: float) -> None:
+        self._altitude_ft = ft
+        self.update()
+
+    def set_vertical_speed_fpm(self, fpm: float) -> None:
+        self._vsi_fpm = fpm
+        self.update()
+
+    def _terrain_msl_ft(self, d_nm: float) -> float:
+        return (
+            1050.0
+            + 420.0 * math.sin(d_nm * 0.22)
+            + 260.0 * math.sin(d_nm * 0.55 + 0.9)
+            + 140.0 * math.sin(d_nm * 1.05 + 2.1)
+        )
+
+    def _x_for_nm(self, d_nm: float, plot: QRectF) -> float:
+        return plot.left() + (d_nm / self._range_nm) * plot.width()
+
+    def _y_for_alt(self, alt_ft: float, plot: QRectF, lo: float, hi: float) -> float:
+        t = (alt_ft - lo) / (hi - lo) if hi > lo else 0.5
+        return plot.bottom() - t * plot.height()
+
+    def paintEvent(self, event) -> None:
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        w, h = self.width(), self.height()
+
+        bg = QLinearGradient(0, 0, w, h)
+        bg.setColorAt(0, QColor(6, 18, 14))
+        bg.setColorAt(1, QColor(3, 10, 8))
+        painter.fillRect(self.rect(), bg)
+
+        margin_l, margin_r, margin_t, margin_b = 6, 52, 18, 12
+        plot = QRectF(margin_l, margin_t, w - margin_l - margin_r, h - margin_t - margin_b)
+
+        cy = self._altitude_ft
+        span = 14000.0
+        alt_lo = cy - span * 0.38
+        alt_hi = cy + span * 0.62
+
+        n = max(16, int(plot.width() / 6))
+        terrain_pts: list[QPointF] = []
+        for i in range(n + 1):
+            d = self._range_nm * (i / n)
+            x = self._x_for_nm(d, plot)
+            ta = self._terrain_msl_ft(d)
+            y = self._y_for_alt(ta, plot, alt_lo, alt_hi)
+            terrain_pts.append(QPointF(x, y))
+
+        floor_y = plot.bottom() + 4
+        terrain_poly = QPainterPath()
+        terrain_poly.moveTo(terrain_pts[0].x(), floor_y)
+        for p in terrain_pts:
+            terrain_poly.lineTo(p.x(), p.y())
+        terrain_poly.lineTo(terrain_pts[-1].x(), floor_y)
+        terrain_poly.closeSubpath()
+
+        g = QLinearGradient(0, plot.top(), 0, plot.bottom())
+        g.setColorAt(0.0, QColor(35, 95, 42))
+        g.setColorAt(0.55, QColor(22, 62, 32))
+        g.setColorAt(1.0, QColor(12, 38, 22))
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(g)
+        painter.drawPath(terrain_poly)
+
+        painter.setPen(QPen(QColor(55, 130, 72), 1))
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        for i in range(len(terrain_pts) - 1):
+            painter.drawLine(terrain_pts[i], terrain_pts[i + 1])
+
+        path_pts: list[tuple[float, float]] = [(0.0, self._altitude_ft)]
+        for frac, dalt in self._WAYPOINT_FRACS:
+            d_nm = frac * self._range_nm
+            path_pts.append((d_nm, self._altitude_ft + dalt))
+        path_pts.append((self._range_nm, self._altitude_ft + 320.0 + self._vsi_fpm * 0.02))
+
+        painter.setPen(QPen(QColor(220, 80, 200), 2, Qt.PenStyle.DashLine))
+        for i in range(len(path_pts) - 1):
+            d0, a0 = path_pts[i]
+            d1, a1 = path_pts[i + 1]
+            p0 = QPointF(self._x_for_nm(d0, plot), self._y_for_alt(a0, plot, alt_lo, alt_hi))
+            p1 = QPointF(self._x_for_nm(d1, plot), self._y_for_alt(a1, plot, alt_lo, alt_hi))
+            painter.drawLine(p0, p1)
+
+        ac = QPointF(self._x_for_nm(0.0, plot), self._y_for_alt(self._altitude_ft, plot, alt_lo, alt_hi))
+        painter.setPen(QPen(QColor(255, 215, 0), 2))
+        painter.setBrush(QColor(255, 215, 0, 160))
+        sz = max(3.5, min(5.5, h * 0.06))
+        dia = QPainterPath()
+        dia.moveTo(ac.x(), ac.y() - sz)
+        dia.lineTo(ac.x() + sz, ac.y())
+        dia.lineTo(ac.x(), ac.y() + sz)
+        dia.lineTo(ac.x() - sz, ac.y())
+        dia.closeSubpath()
+        painter.drawPath(dia)
+
+        painter.setPen(QColor(100, 140, 120))
+        painter.setFont(QFont("Segoe UI", 7))
+        for lab, frac in (("0", 0.0), ("½", 0.5), ("RNG", 1.0)):
+            x = plot.left() + frac * plot.width()
+            painter.drawLine(QPointF(x, plot.bottom()), QPointF(x, plot.bottom() + 3))
+            tw = 36 if lab == "RNG" else 18
+            painter.drawText(QRectF(x - tw / 2, plot.bottom() + 4, tw, 11), Qt.AlignmentFlag.AlignCenter, lab)
+
+        step = 2000
+        a0 = int(alt_lo // step) * step
+        a = a0
+        while a <= alt_hi + 1:
+            if a >= alt_lo - 1:
+                y = self._y_for_alt(float(a), plot, alt_lo, alt_hi)
+                if plot.top() - 2 <= y <= plot.bottom() + 2:
+                    painter.setPen(QColor(75, 110, 92))
+                    painter.drawLine(QPointF(plot.right(), y), QPointF(plot.right() + 4, y))
+                    painter.setPen(QColor(160, 195, 175))
+                    if a == 0:
+                        lab = "0"
+                    elif a % 1000 == 0:
+                        lab = f"{a // 1000}K"
+                    else:
+                        lab = str(int(a))
+                    painter.drawText(
+                        QRectF(plot.right() + 6, y - 6, margin_r - 8, 12),
+                        Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
+                        lab,
+                    )
+            a += step
+
+        painter.setPen(QColor(140, 175, 155))
+        painter.setFont(QFont("Segoe UI", 8, QFont.Weight.DemiBold))
+        painter.drawText(margin_l, 14, "VSD")
+        painter.setFont(QFont("Segoe UI", 7))
+        painter.drawText(int(max(plot.left(), plot.right() - 70)), 14, f"{int(self._altitude_ft)} FT")
+
+        painter.setPen(QPen(QColor(55, 120, 90), 1))
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(2, 2, w - 4, h - 4, 4, 4)
+        painter.setPen(QColor(85, 120, 100))
+        painter.setFont(QFont("Segoe UI", 6))
+        painter.drawText(margin_l, h - 5, f"RNG {self._range_nm:.0f} NM  ·  地形模拟")
 
 
 class SlipSkidBall(QWidget):
