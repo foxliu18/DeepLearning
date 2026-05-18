@@ -44,12 +44,12 @@ def _fallback_control_strip(parent: Optional[QWidget], bridge: CommandBridge) ->
     w = QWidget(parent)
     gl = QGridLayout(w)
     gl.addWidget(QLabel("QML 未加载，使用回退按钮。请安装 PyQt6-QtQuickWidgets"), 0, 0, 1, 4)
-    cmds = [
+    cmd = [
         ("ARM", "CMD ARM"),
         ("RTL", "CMD RTL"),
         ("LAND", "CMD LAND"),
     ]
-    for i, (lab, cmd) in enumerate(cmds):
+    for i, (lab, cmd) in enumerate(cmd):
         b = QPushButton(lab)
         b.clicked.connect(lambda checked, c=cmd: bridge.send(c))
         gl.addWidget(b, 1, i)

@@ -27,6 +27,7 @@ from app.widgets.right_column import build_right_column
 class GroundStationWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
+        self.tape_alt = None
         self.tape_ias = None
         self.center_command_bridge = None
         self.command_panel = None
