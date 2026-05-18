@@ -11,6 +11,7 @@ from app.widgets.mission_panels import EngineLeftStack, FlightPhasePanel, Teleme
 
 
 def build_left_column(win: Any) -> QWidget:
+    """左列：阶段条（限高）+ 遥测（可拉伸）+ 发动机栈（大 stretch）。"""
     w = QWidget()
     vl = QVBoxLayout(w)
     vl.setContentsMargins(2, 2, 6, 2)
@@ -28,5 +29,5 @@ def build_left_column(win: Any) -> QWidget:
     win.engine_stack.setMinimumHeight(420)
     vl.addWidget(win.engine_stack, stretch=3)
 
-    w.setFixedWidth(356)
+    w.setFixedWidth(356)  # 左列总宽固定，避免挤占中间 PFD|ND
     return w

@@ -27,7 +27,7 @@ def create_control_strip_qml(parent: Optional[QWidget]) -> tuple[QWidget, Comman
         return qw, bridge
 
     qw = QQuickWidget(parent)
-    qw.setResizeMode(QQuickWidget.ResizeMode.SizeRootObjectToView)
+    qw.setResizeMode(QQuickWidget.ResizeMode.SizeRootObjectToView)  # QML 根随控件拉伸
     qw.engine().rootContext().setContextProperty("commandBridge", bridge)
     qml_path = _PROJECT_ROOT / "qml" / "ControlStrip.qml"
     qw.setSource(QUrl.fromLocalFile(str(qml_path.resolve())))
@@ -44,12 +44,12 @@ def _fallback_control_strip(parent: Optional[QWidget], bridge: CommandBridge) ->
     w = QWidget(parent)
     gl = QGridLayout(w)
     gl.addWidget(QLabel("QML 未加载，使用回退按钮。请安装 PyQt6-QtQuickWidgets"), 0, 0, 1, 4)
-    cmds = [
+    cmd = [
         ("ARM", "CMD ARM"),
         ("RTL", "CMD RTL"),
         ("LAND", "CMD LAND"),
     ]
-    for i, (lab, cmd) in enumerate(cmds):
+    for i, (lab, cmd) in enumerate(cmd):
         b = QPushButton(lab)
         b.clicked.connect(lambda checked, c=cmd: bridge.send(c))
         gl.addWidget(b, 1, i)
@@ -57,6 +57,7 @@ def _fallback_control_strip(parent: Optional[QWidget], bridge: CommandBridge) ->
 
 
 def build_center_column(win: Any) -> QWidget:
+    """中间列：横向 PFD|ND（同高、等比伸缩），下为 QML 控制条（高度由 CenterRatioColumn 锁 1/4）。"""
     top = QWidget()
     h = QHBoxLayout(top)
     h.setContentsMargins(0, 0, 0, 0)
@@ -67,7 +68,7 @@ def build_center_column(win: Any) -> QWidget:
     pf.setSizePolicy(pol)
     nd.setSizePolicy(pol)
     h.addWidget(pf, stretch=1)
-    h.addWidget(nd, stretch=1)
+    h.addWidget(nd, stretch=1)  # 与 PFD 同 stretch，列宽约 1:1
 
     control_w, bridge = create_control_strip_qml(win)
     win.center_command_bridge = bridge

@@ -9,22 +9,25 @@ from __future__ import annotations
 
 from PyQt6.QtGui import QColor, QPalette
 
-# 背景与结构
+# 窗口 / 面板背景（深绿黑系，夜视友好取向）
 BG_WINDOW = "#060806"
 BG_PANEL = "#0a100c"
 BG_INSET = "#040604"
+# 边框：常态暗、高亮略亮绿
 BORDER_DIM = "#2a4034"
 BORDER_HI = "#4a7058"
+# 正文与标题字色
 TEXT_PRIMARY = "#dce6dc"
 TEXT_SECOND = "#8a9a88"
 TEXT_TITLE = "#a8c0a8"
 
-# CAS / EICAS 分级（告警红、注意琥珀、提示青）
+# CAS / EICAS 分级色（告警 > 注意 > 提示 > 状态）
 CAS_WARNING = "#ff3030"
 CAS_CAUTION = "#f0a820"
 CAS_ADVISORY = "#40c8e8"
 CAS_STATUS = "#58c070"
 
+# 全局 QSS：与 QPalette 互补，统一 QWidget/按钮/列表/分割条等
 MIL_QSS = f"""
 QMainWindow, QWidget {{
   background-color: {BG_WINDOW};
@@ -86,10 +89,12 @@ QSplitter::handle {{
 
 
 def apply_mil_palette(app) -> None:
+    """设置 QPalette（底层角色）并叠加 MIL_QSS（细粒度控件样式）。"""
     pal = QPalette()
-    pal.setColor(QPalette.ColorRole.Window, QColor(6, 8, 6))
+    # 下列角色供未单独写 QSS 的控件回退使用（与 MIL_QSS 同色阶）
+    pal.setColor(QPalette.ColorRole.Window, QColor(6, 8, 6))  # 窗口底
     pal.setColor(QPalette.ColorRole.WindowText, QColor(220, 230, 220))
-    pal.setColor(QPalette.ColorRole.Base, QColor(4, 6, 4))
+    pal.setColor(QPalette.ColorRole.Base, QColor(4, 6, 4))  # 输入区底
     pal.setColor(QPalette.ColorRole.Text, QColor(200, 220, 200))
     pal.setColor(QPalette.ColorRole.Button, QColor(18, 26, 20))
     pal.setColor(QPalette.ColorRole.ButtonText, QColor(220, 230, 220))

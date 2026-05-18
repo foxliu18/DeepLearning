@@ -112,33 +112,49 @@ class CommandSendPanel(QWidget):
         self._log.setReadOnly(True)
         self._log.setMaximumBlockCount(200)
         self._log.setPlaceholderText("CMD LOG / 指令回执与记录…")
-        self._log.setMaximumHeight(68)
-        self._log.setMinimumHeight(44)
+        self._log.setMaximumHeight(98)
+        self._log.setMinimumHeight(64)
 
         grid = QWidget()
         gl = QGridLayout(grid)
         gl.setSpacing(4)
         gl.setContentsMargins(0, 0, 0, 0)
         cmds = [
-            ("ARM / 预位", "CMD ARM"),
-            ("DISARM / 锁定", "CMD DISARM"),
-            ("TAKEOFF / 起飞", "CMD TAKEOFF"),
-            ("LAND / 降落", "CMD LAND"),
-            ("RTL / 返航", "CMD RTL"),
-            ("HOLD / 位置保持", "CMD HOLD"),
-            ("MISSION / 航线", "CMD MISSION START"),
-            ("GOTO / 航点", "CMD GOTO NEXT"),
-            ("SET_HOME", "CMD SET_HOME HERE"),
+            ("自主控制", "CMD 自主控制"),
+            ("姿态遥控", "CMD DISARM"),
+
+            ("舵面遥控", "CMD TAKEOFF"),
+            ("人工修正", "CMD LAND"),
+
+            ("地面等待", "CMD HOLD"),
             ("REBOOT FC", "CMD REBOOT FC"),
+
+            ("起飞", "CMD TAKEOFF"),
+            ("终止起飞", "CMD MISSION START"),
+
+            ("定高", "CMD GOTO NEXT"),
+            ("取消定高", "CMD REBOOT FC"),
+
+            ("定速", "CMD SET_HOME HERE"),
+            ("取消定速", "CMD REBOOT FC"),
+
+            ("刹车", "CMD REBOOT FC"),
+            ("松刹车", "CMD REBOOT FC"),
+
+            ("返航", "CMD REBOOT FC"),
+            ("恢复航线", "CMD REBOOT FC"),
+
+            ("允许着陆", "CMD REBOOT FC"),
+            ("禁止着陆", "CMD REBOOT FC"),
         ]
         for i, (label, payload) in enumerate(cmds):
             btn = QPushButton(label)
             btn.clicked.connect(lambda _, p=payload: self._emit_cmd(p))
             gl.addWidget(btn, i // 2, i % 2)
 
-        danger = QPushButton("KILL / 急停")
+        danger = QPushButton("复飞")
         danger.setObjectName("MilDanger")
-        danger.clicked.connect(lambda: self._emit_cmd("CMD KILL EMERGENCY"))
+        danger.clicked.connect(lambda: self._emit_cmd("CMD 复飞 EMERGENCY"))
         gl.addWidget(danger, (len(cmds) + 1) // 2, 0, 1, 2)
 
         inner = QWidget()
