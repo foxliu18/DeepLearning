@@ -18,8 +18,8 @@ class FlightState:
 
     pitch: float = 0.0
     roll: float = 0.0
-    ias: float = 120.0
-    altitude: float = 3500.0
+    ias: float = 0.0
+    altitude: float = 300.0
     heading: float = 45.0
 
 
@@ -91,7 +91,7 @@ class AttitudeIndicator(QWidget):
         painter.drawLine(QPointF(-rx * 2, 0), QPointF(rx * 2, 0))
 
         painter.setPen(QPen(QColor(255, 255, 255), 2))
-        painter.setFont(QFont("Segoe UI", 9, QFont.Weight.Bold))
+        painter.setFont(QFont("B612", 9, QFont.Weight.Bold))
         for deg in range(-40, 41, 10):
             if deg == 0:
                 continue
@@ -122,7 +122,7 @@ class AttitudeIndicator(QWidget):
         if self._cmd_on:
             # 顶缘绿色 CMD 字样
             painter.setPen(QColor(0x50, 0xd0, 0x60))
-            painter.setFont(QFont("Segoe UI", 10, QFont.Weight.Bold))
+            painter.setFont(QFont("B612", 10, QFont.Weight.Bold))
             painter.drawText(QRectF(0, cy - ry + 4, w, 18), Qt.AlignmentFlag.AlignHCenter, "CMD")
 
         # 飞行指引（洋红十字，机体坐标系下简化偏置）
@@ -230,7 +230,7 @@ class VerticalTape(QWidget):
         px_per_unit = 4.0
         center_y = h / 2
 
-        painter.setFont(QFont("Segoe UI", 8))
+        painter.setFont(QFont("B612", 8))
         painter.setPen(QColor(200, 205, 220))
 
         lo = self._value - (center_y / px_per_unit)
@@ -256,15 +256,15 @@ class VerticalTape(QWidget):
         painter.drawPath(path)
 
         # 顶/中/底：标签、当前值大字、单位
-        painter.setFont(QFont("Segoe UI", 9, QFont.Weight.DemiBold))
+        painter.setFont(QFont("B612", 9, QFont.Weight.DemiBold))
         painter.drawText(QRectF(0, 4, w, 16), Qt.AlignmentFlag.AlignHCenter, self._label)
-        painter.setFont(QFont("Segoe UI", 11, QFont.Weight.Bold))
+        painter.setFont(QFont("B612", 11, QFont.Weight.Bold))
         painter.drawText(
             QRectF(0, center_y - 14, w, 28),
             Qt.AlignmentFlag.AlignHCenter,
             f"{self._value:.0f}",
         )
-        painter.setFont(QFont("Segoe UI", 7))
+        painter.setFont(QFont("B612", 7))
         painter.drawText(QRectF(0, h - 18, w, 14), Qt.AlignmentFlag.AlignHCenter, self._unit)
 
     def _paint_boeing(self, painter: QPainter, w: int, h: int) -> None:
@@ -288,7 +288,7 @@ class VerticalTape(QWidget):
             for yy in range(28, h - 18, 8):
                 painter.drawLine(QPointF(x0, yy), QPointF(tw - 2, yy + 4))
 
-        painter.setFont(QFont("Segoe UI", 8, QFont.Weight.DemiBold))
+        painter.setFont(QFont("B612", 8, QFont.Weight.DemiBold))
         if self._profile == "boeing_ias":
             painter.setPen(QColor(0xe8, 0x50, 0xd0))  # 洋红：马赫窗
             mach = self._mach_demo()
@@ -302,7 +302,7 @@ class VerticalTape(QWidget):
             )
 
         painter.setPen(QColor(230, 232, 238))
-        painter.setFont(QFont("Segoe UI", 8))
+        painter.setFont(QFont("B612", 8))
         lo = self._value - (center_y / px_per_unit)
         hi = self._value + ((h - center_y) / px_per_unit)
         step = self._major
@@ -322,19 +322,19 @@ class VerticalTape(QWidget):
         painter.setBrush(QColor(0, 0, 0))
         painter.drawRoundedRect(QRectF(cx - bw / 2, center_y - bh / 2, bw, bh), 3, 3)
         painter.setPen(QColor(255, 255, 255))
-        painter.setFont(QFont("Segoe UI", 13, QFont.Weight.Bold))
+        painter.setFont(QFont("B612", 13, QFont.Weight.Bold))
         if self._profile == "boeing_alt":
             painter.drawText(QRectF(cx - bw / 2, center_y - bh / 2, bw, bh), Qt.AlignmentFlag.AlignCenter, f"{int(self._value):,}".replace(",", ""))
         else:
             painter.drawText(QRectF(cx - bw / 2, center_y - bh / 2, bw, bh), Qt.AlignmentFlag.AlignCenter, f"{int(self._value)}")
 
         painter.setPen(QColor(160, 165, 175))
-        painter.setFont(QFont("Segoe UI", 7))
+        painter.setFont(QFont("B612", 7))
         painter.drawText(QRectF(0, h - 16, tw, 12), Qt.AlignmentFlag.AlignHCenter, self._label)
 
         if self._profile == "boeing_alt":
             painter.setPen(QColor(0x50, 0xd0, 0x68))  # 绿色 STD 字样
-            painter.setFont(QFont("Segoe UI", 9, QFont.Weight.Bold))
+            painter.setFont(QFont("B612", 9, QFont.Weight.Bold))
             painter.drawText(QRectF(0, h - 30, tw, 14), Qt.AlignmentFlag.AlignHCenter, "STD")
             self._paint_vsi(painter, tw, w, h, center_y)
 
@@ -422,7 +422,7 @@ class HeadingTape(QWidget):
 
             # 每 5° 一刻度：沿弧外缘 → 向内径向拉线；十位航向加数字标签
             fs = max(8, min(13, int(h * 0.20)))
-            painter.setFont(QFont("Segoe UI", fs))
+            painter.setFont(QFont("B612", fs))
             for delta in range(d0, d1 + 1, 5):
                 s = delta * px_per_deg
                 if abs(s) >= R * 0.998:
@@ -481,7 +481,7 @@ class HeadingTape(QWidget):
                 painter.drawPath(tri)
 
             painter.setPen(QColor(0x50, 0xD0, 0x68))
-            painter.setFont(QFont("Segoe UI", 8, QFont.Weight.Bold))
+            painter.setFont(QFont("B612", 8, QFont.Weight.Bold))
             painter.drawText(8, h - 6, "MAG")
 
             # 弧顶白色参考三角：对应当前航迹在弧上的「机头」位置
@@ -498,7 +498,7 @@ class HeadingTape(QWidget):
             # 底部大号：当前磁航向（与弧上刻度一致）
             painter.setPen(QColor(255, 255, 255))
             bf = max(11, min(17, int(h * 0.26)))
-            painter.setFont(QFont("Segoe UI", bf, QFont.Weight.Bold))
+            painter.setFont(QFont("B612", bf, QFont.Weight.Bold))
             painter.drawText(
                 QRectF(cx - 52, h - max(20.0, h * 0.40), 104, max(17.0, h * 0.34)),
                 Qt.AlignmentFlag.AlignHCenter,
@@ -509,7 +509,7 @@ class HeadingTape(QWidget):
         # ---------- 非波音：直线刻度带（底边为基准线）----------
         center_y = h * (0.50 if h >= 56 else 0.55)
         fs = max(8, min(13, int(h * 0.20)))
-        painter.setFont(QFont("Segoe UI", fs))
+        painter.setFont(QFont("B612", fs))
         painter.setPen(QColor(180, 185, 200))
 
         for delta in range(d0, d1 + 1, 5):
@@ -558,7 +558,7 @@ class HeadingTape(QWidget):
 
         painter.setPen(QColor(255, 255, 255))
         bf = max(10, min(16, int(h * 0.28)))
-        painter.setFont(QFont("Segoe UI", bf, QFont.Weight.Bold))
+        painter.setFont(QFont("B612", bf, QFont.Weight.Bold))
         painter.drawText(
             QRectF(cx - 50, h - max(18.0, h * 0.38), 100, max(16.0, h * 0.32)),
             Qt.AlignmentFlag.AlignHCenter,
@@ -622,7 +622,7 @@ class NavigationDisplay(QWidget):
 
         # 外圈罗盘刻度与标签
         painter.setPen(QColor(160, 200, 175))
-        painter.setFont(QFont("Segoe UI", 8))
+        painter.setFont(QFont("B612", 8))
         labels = {0: "N", 30: "3", 60: "6", 90: "E", 120: "12", 150: "15", 180: "S", 210: "21", 240: "24", 270: "W", 300: "30", 330: "33"}
         for deg in range(0, 360, 30):
             rad = math.radians(deg)
@@ -682,10 +682,10 @@ class NavigationDisplay(QWidget):
         painter.drawRoundedRect(2, 2, w - 4, h - 4, 4, 4)
 
         painter.setPen(QColor(140, 175, 155))
-        painter.setFont(QFont("Segoe UI", 9, QFont.Weight.DemiBold))
+        painter.setFont(QFont("B612", 9, QFont.Weight.DemiBold))
         painter.drawText(10, 18, f"RNG {self._range_nm:.0f} NM")
         painter.drawText(w - 120, 18, f"HDG {int(self._heading):03d}°")
-        painter.setFont(QFont("Segoe UI", 8))
+        painter.setFont(QFont("B612", 8))
         painter.setPen(QColor(100, 140, 120))
         painter.drawText(10, h - 10, "N-UP  ARC  模拟航路")
 
@@ -818,7 +818,7 @@ class VerticalSituationDisplay(QWidget):
 
         # 底边距离刻度：0 / 半距 / 全距
         painter.setPen(QColor(100, 140, 120))
-        painter.setFont(QFont("Segoe UI", 7))
+        painter.setFont(QFont("B612", 7))
         for lab, frac in (("0", 0.0), ("½", 0.5), ("RNG", 1.0)):
             x = plot.left() + frac * plot.width()
             painter.drawLine(QPointF(x, plot.bottom()), QPointF(x, plot.bottom() + 3))
@@ -850,16 +850,16 @@ class VerticalSituationDisplay(QWidget):
             a += step
 
         painter.setPen(QColor(140, 175, 155))
-        painter.setFont(QFont("Segoe UI", 8, QFont.Weight.DemiBold))
+        painter.setFont(QFont("B612", 8, QFont.Weight.DemiBold))
         painter.drawText(margin_l, 14, "VSD")
-        painter.setFont(QFont("Segoe UI", 7))
+        painter.setFont(QFont("B612", 7))
         painter.drawText(int(max(plot.left(), plot.right() - 70)), 14, f"{int(self._altitude_ft)} FT")
 
         painter.setPen(QPen(QColor(55, 120, 90), 1))
         painter.setBrush(Qt.BrushStyle.NoBrush)
         painter.drawRoundedRect(2, 2, w - 4, h - 4, 4, 4)
         painter.setPen(QColor(85, 120, 100))
-        painter.setFont(QFont("Segoe UI", 6))
+        painter.setFont(QFont("B612", 6))
         painter.drawText(margin_l, h - 5, f"RNG {self._range_nm:.0f} NM  ·  地形模拟")
 
 
@@ -869,7 +869,7 @@ class SlipSkidBall(QWidget):
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent)
         self._offset = 0.0
-        self.setFixedSize(96, 30)  # 固定细长条，置于航向带下方居中
+        self.setFixedSize(196, 30)  # 固定细长条，置于航向带下方居中
 
     def set_slip(self, offset: float) -> None:
         """侧滑量 [-1,1]，映射为小球水平偏移。"""

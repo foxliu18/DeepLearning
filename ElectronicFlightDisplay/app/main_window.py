@@ -27,6 +27,10 @@ from app.widgets.right_column import build_right_column
 class GroundStationWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
+        self.tape_ias = None
+        self.center_command_bridge = None
+        self.command_panel = None
+        self.attitude = None
         self.setWindowTitle("UAS GCS — PFD / ND / TELEM / EICAS (MIL-style)")
         self.resize(1920, 1080)  # 默认全高清布局基准
 
@@ -44,7 +48,7 @@ class GroundStationWindow(QMainWindow):
         )
         banner.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
         banner.setFixedHeight(20)
-        banner.setFont(QFont("Segoe UI", 9, QFont.Weight.DemiBold))
+        banner.setFont(QFont("B612", 9, QFont.Weight.DemiBold))
         banner.setStyleSheet(
             "color: #8aaa8a; background: #0a120e; border: 1px solid #2a4034; padding-left:8px;"
         )

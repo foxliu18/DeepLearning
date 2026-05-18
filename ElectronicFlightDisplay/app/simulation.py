@@ -149,8 +149,12 @@ class FlightSimulator:
         s = self.state
         u = self.uas
         alt_ft = s.altitude
-        if alt_ft < 1800:
-            u.flight_phase = "TAKEOFF / 起飞"
+        if alt_ft < 800:
+            u.flight_phase = "TAKEOFF / 起飞离地"
+        elif alt_ft < 1800:
+            u.flight_phase = "TAKEOFF / 爬升1"
+        elif alt_ft < 2000:
+            u.flight_phase = "TAKEOFF / 爬升2"
         elif alt_ft < 3200:
             u.flight_phase = "CLIMB / 上升"
         elif alt_ft < 4000:

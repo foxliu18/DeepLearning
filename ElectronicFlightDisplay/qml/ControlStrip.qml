@@ -80,8 +80,63 @@ Rectangle {
                 onClicked: commandBridge.send("CMD GOTO NEXT")
             }
         }
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 6
 
-        Button {
+            Button {
+                text: "RTL"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD RTL")
+            }
+            Button {
+                text: "HOLD"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD HOLD")
+            }
+            Button {
+                text: "MISSION"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD MISSION START")
+            }
+            Button {
+                text: "GOTO"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD GOTO NEXT")
+            }
+        }
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 6
+
+            Button {
+                text: "RTL"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD RTL")
+            }
+            Button {
+                text: "HOLD"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD HOLD")
+            }
+            Button {
+                text: "MISSION"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD MISSION START")
+            }
+            Button {
+                text: "GOTO"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD GOTO NEXT")
+            }
+             Button {
+                text: "GOTO"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD GOTO NEXT")
+            }
+        }
+
+        /*Button {
             id: killBtn
             text: "KILL / 急停"
             Layout.fillWidth: true
@@ -95,7 +150,7 @@ Rectangle {
                 radius: 2
             }
             onClicked: commandBridge.send("CMD KILL EMERGENCY")
-        }
+        }*/
 
         Item {
             Layout.fillHeight: true
