@@ -4,8 +4,8 @@ import os
 import threading
 
 import pandas as pd
-
-from PyQt5.QtCore import QTimer, Qt, QEvent
+from PyQt5 import uic
+from PyQt5.QtCore import QTimer, Qt
 from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
 from payload_gen.controller.FrameAnalyseController import FrameAnalyseController
@@ -39,6 +39,7 @@ class MainController(QMainWindow):
         self.checked_message = None
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
+        # self.ui = uic.loadUi('./ui/MainWindow.ui', baseinstance=self)
         self.multicast = None
         self.group_ip = ''
         self.group_port = 0
@@ -275,12 +276,15 @@ class MainController(QMainWindow):
             return None
         try:
             ## 指令回报帧数据
-            if self.checked_message.report == "true" and self.checked_message.data_list[0].type != "code":
-               param = "report"
-            elif self.checked_message.report == "true" and self.checked_message.type == "command":
-                param = "command"
-            elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "code":
-                param = "code"
+            if self.checked_message is not None:
+                if self.checked_message.report == "true" and self.checked_message.data_list[0].type != "code":
+                   param = "report"
+                elif self.checked_message.report == "true" and self.checked_message.type == "command":
+                    param = "command"
+                elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "code":
+                    param = "code"
+                else:
+                    param = self.checked_package.unpack
             else: ## 其他遥测数据
                param = self.checked_package.unpack
             byteArray  = data_frame_construct(res_data_list,

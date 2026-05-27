@@ -15,7 +15,7 @@ class Ui_SubDataWidget(object):
     def setupUi(self, SubDataWidget):
         SubDataWidget.setObjectName("SubDataWidget")
         SubDataWidget.resize(1084, 46)
-        SubDataWidget.setStyleSheet("#QWidget{\n"
+        SubDataWidget.setStyleSheet("#SubDataWidget{\n"
 "border: 1px solid grey;\n"
 "}")
         self.horizontalLayout = QtWidgets.QHBoxLayout(SubDataWidget)

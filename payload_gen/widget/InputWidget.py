@@ -1,4 +1,5 @@
 from PyQt5 import QtWidgets
+from PyQt5 import uic
 from PyQt5.QtCore import pyqtSignal
 from PyQt5.QtWidgets import QListWidgetItem
 
@@ -13,6 +14,7 @@ class InputWidget(QtWidgets.QWidget):
         super().__init__(parent)
         self.ui = Ui_Item_Form()
         self.ui.setupUi(self)
+        # self.ui = uic.loadUi("./ui/ItemWidget.ui", self)
 
         self.item = item
 

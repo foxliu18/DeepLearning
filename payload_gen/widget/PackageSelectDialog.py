@@ -1,3 +1,4 @@
+from PyQt5 import uic
 from PyQt5.QtCore import pyqtSignal
 from PyQt5.QtWidgets import QDialog, QWidget, QCheckBox, QLabel, QHBoxLayout, QListWidgetItem, QRadioButton
 
@@ -27,8 +28,8 @@ class PackageSelectDialog(QDialog):
     packageSelected = pyqtSignal(PackageNode)
     def __init__(self, package_list):
         super().__init__()
-        self.ui = Ui_select_Dialog()
-        self.ui.setupUi(self)
+        # self.ui = Ui_select_Dialog()
+        # self.ui.setupUi(self)
         self.package_list = package_list
         self.ui.buttonBox.rejected.connect(self.reject)  # 点击关闭按钮时关闭对话框
         self.ui.buttonBox.accepted.connect(self.check_package_btn_click)

@@ -1,7 +1,8 @@
-from PyQt5 import QtWidgets
+from PyQt5 import QtWidgets, uic
 from PyQt5.QtCore import pyqtSignal
 
 from payload_gen.ui.SubDataItem_ui import Ui_SubDataWidget
+
 
 class SubDataItemWidget(QtWidgets.QWidget):
     error_signal = pyqtSignal(str)
@@ -9,8 +10,9 @@ class SubDataItemWidget(QtWidgets.QWidget):
         super().__init__(parent)
         self.type = widget_type
         self.ui = Ui_SubDataWidget()
-        self.data_node = data_node
         self.ui.setupUi(self)
+        # self.ui = uic.loadUi('./ui/SubDataItem.ui', baseinstance=self)
+        self.data_node = data_node
         self.__init_widget__()
 
     def __init_widget__(self):
