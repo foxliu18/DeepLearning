@@ -183,7 +183,7 @@ class MainController(QMainWindow):
         self.itemList.append(item)
 
     def  mouseDoubleClickEvent(self, event):
-        if event.button() == Qt.LeftButton:
+        if event.button() == Qt.MouseButton.LeftButton:
             self.ui.state_textBrowser.clear()
 
 
@@ -207,7 +207,7 @@ class MainController(QMainWindow):
             if not self.initMulticast():
                 self.ui.state_textBrowser.append("Multicast not initialized")
                 return
-        byteArray = self.get_byte_msg_to_send()
+        byteArray: bytearray | None = self.get_byte_msg_to_send()
         if byteArray is None:
             self.ui.state_textBrowser.append("Frame Data is None")
             return
