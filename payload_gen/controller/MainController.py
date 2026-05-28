@@ -4,9 +4,9 @@ import os
 import threading
 
 import pandas as pd
-from PyQt5 import uic
-from PyQt5.QtCore import QTimer, Qt
-from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
+from PyQt6 import uic
+from PyQt6.QtCore import QTimer, Qt
+from PyQt6.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
 from payload_gen.controller.FrameAnalyseController import FrameAnalyseController
 from payload_gen.controller.FrameConfigController import FrameConfigController
