@@ -260,10 +260,11 @@ class MainController(QMainWindow):
         self.configUtil.write_ini_config(ini_config_dict)
         return True
 
-    def frame_config(self):
+    @catch_errors
+    def frame_config(self, arg):
         frameConfig = FrameConfigController()
         frameConfig.setWindowTitle("帧结构设置")
-        result = frameConfig.exec_()
+        result = frameConfig.exec()
 
 
     def closeEvent(self, event):

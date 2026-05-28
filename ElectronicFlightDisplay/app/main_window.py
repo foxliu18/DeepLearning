@@ -27,12 +27,20 @@ from app.widgets.right_column import build_right_column
 class GroundStationWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
+        self.engine_stack = None
+        self.eicas_panel = None
+        self.telemetry_panel = None
+        self.phase_panel = None
+        self.vsd = None
+        self.nd = None
+        self.slip = None
+        self.heading = None
         self.tape_alt = None
         self.tape_ias = None
         self.center_command_bridge = None
         self.command_panel = None
         self.attitude = None
-        self.setWindowTitle("UAS GCS — PFD / ND / TELEM / EICAS (MIL-style)")
+        self.setWindowTitle("UAS GCS")
         self.resize(1920, 1080)  # 默认全高清布局基准
 
         self._sim = FlightSimulator()
@@ -45,7 +53,7 @@ class GroundStationWindow(QMainWindow):
 
         # ---------- 顶栏：说明文字 + MIL 绿系底/字/边框（与 mil_theme 协调）----------
         banner = QLabel(
-            "UAS 综合显控 — 中间：上 3/4 PFD|ND · 下 1/4 QML 快捷控制 | 右：EICAS + 完整指令/回报 | 模块化 + QML"
+            "UAS 综合显控"
         )
         banner.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
         banner.setFixedHeight(20)
@@ -84,10 +92,12 @@ class GroundStationWindow(QMainWindow):
         u = self._sim.uas
         s = self._sim.state
         lines = [
-            f"MODE:   {u.mode:<12}  ARM: {'YES' if u.armed else 'NO '}",
-            f"IAS:    {s.ias:6.1f} kt      HDG:  {s.heading:6.1f} deg",
-            f"ALT:    {s.altitude:8.1f} ft   PITCH:{s.pitch:+6.1f} deg  ROLL:{s.roll:+6.1f} deg",
-            f"BAT:    {u.battery_v:4.2f} V   {u.battery_pct:5.1f} %",
+            f"左副翼: {-s.heading:6.1f} deg  右副翼: {s.roll:6.1f} deg ",
+            f"左襟翼: {s.pitch:6.1f} deg  右襟翼: {s.pitch:6.1f} deg ",
+            f"方向舵: {s.ias:6.1f} deg  升降舵: {s.heading:6.1f} deg",
+            f"左油门: {s.altitude:8.1f} %  右油门: {s.pitch:+6.1f} deg  ",
+            f"选速杆:  {abs(s.roll):+6.1f} %",
+            f"航行灯:  {'YES' if u.battery_v > 45 else 'NO'} ",
             f"LINK:   {u.link_dbm:5.1f} dBm",
             f"GPS:    {u.gps_sats:2d} SV    FIX: {u.gps_fix}",
             f"AGL:    {u.agl_m:7.1f} m",

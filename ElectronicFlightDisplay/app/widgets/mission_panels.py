@@ -267,11 +267,11 @@ class DualEnginePanel(QWidget):
 
         self._vals: dict[str, tuple[QLabel, QLabel]] = {}
         rows = [
-            ("N1 %", "n1"),
-            ("N2 %", "n2"),
+            ("螺旋桨转速", "n1"),
+            ("燃气发生器", "n2"),
             ("EGT °C", "egt"),
-            ("FF kg/h", "ff"),
-            ("OIL PSI", "oil"),
+            ("扭矩", "ff"),
+            ("燃油压力", "oil"),
         ]
         for r, (name, key) in enumerate(rows, start=1):
             gl.addWidget(mk_lbl(name), r, 0)
@@ -454,12 +454,12 @@ class ValveAnnunciatorPanel(QWidget):
         gl.setVerticalSpacing(4)
 
         specs = [
-            ("bleed1", "BLEED 1\nLCV"),
-            ("bleed2", "BLEED 2\nLCV"),
-            ("start_air", "START\nAIR"),
-            ("fuel1", "FUEL\nSOV 1"),
-            ("fuel2", "FUEL\nSOV 2"),
-            ("hpsov1", "HPSOV\n1"),
+            ("bleed1", "左供油泵\nLCV"),
+            ("bleed2", "右供油泵\nLCV"),
+            ("start_air", "左供油切断阀\nAIR"),
+            ("fuel1", "左供油切断阀\nSOV 1"),
+            ("fuel2", "左放气活门\nSOV 2"),
+            ("hpsov1", "右放气活门\n1"),
             ("hpsov2", "HPSOV\n2"),
             ("ign", "IGN\nARM"),
         ]
@@ -506,10 +506,10 @@ class EngineLeftStack(QWidget):
         tv = QVBoxLayout(trends)
         tv.setContentsMargins(0, 0, 0, 0)
         tv.setSpacing(3)
-        self._tr_n1 = TrendDoubleStrip("N1 %", 45.0, 105.0)
-        self._tr_n2 = TrendDoubleStrip("N2 %", 88.0, 102.0)
+        self._tr_n1 = TrendDoubleStrip("螺旋桨转速 %", 45.0, 105.0)
+        self._tr_n2 = TrendDoubleStrip("燃气发生器转速", 88.0, 102.0)
         self._tr_egt = TrendDoubleStrip("EGT °C", 420.0, 980.0)
-        self._tr_ff = TrendDoubleStrip("FF kg/h", 250.0, 2200.0)
+        self._tr_ff = TrendDoubleStrip("扭矩", 250.0, 2200.0)
         for tr in (self._tr_n1, self._tr_n2, self._tr_egt, self._tr_ff):
             tv.addWidget(tr)
         lay.addWidget(trends)
