@@ -1,5 +1,5 @@
-from PyQt5 import QtWidgets, uic
-from PyQt5.QtCore import pyqtSignal
+from PyQt6 import QtWidgets, uic
+from PyQt6.QtCore import pyqtSignal
 
 from payload_gen.ui.SubDataItem_ui import Ui_SubDataWidget
 

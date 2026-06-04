@@ -2,25 +2,18 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-// 中间列底部 1/4：快捷控制条（样式与配色独立于 Python 样式表，便于改版）
+// 已迁移至 app/widgets/control_strip.py（PyQt 标签页）；保留本文件供参考或独立 QML 预览
 Rectangle {
     id: root
     color: "#0a100c"
     border.color: "#2a4034"
     border.width: 2
     radius: 2
-    // 定义一个共用的样式配置（减少代码冗余）
-        QtObject {
-            id: stripBtnStyle
-            property color normal: "#dce6dc"
-            property color hover: "#1a241c"
-            property color pressed: "#0c100c"
-        }
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 6
-        spacing: 6
+        anchors.margins: 2
+        spacing: 2
 
         Label {
             text: "CONTROL / 控制（快捷）"
@@ -80,8 +73,63 @@ Rectangle {
                 onClicked: commandBridge.send("CMD GOTO NEXT")
             }
         }
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 6
 
-        Button {
+            Button {
+                text: "RTL"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD RTL")
+            }
+            Button {
+                text: "HOLD"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD HOLD")
+            }
+            Button {
+                text: "MISSION"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD MISSION START")
+            }
+            Button {
+                text: "GOTO"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD GOTO NEXT")
+            }
+        }
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 6
+
+            Button {
+                text: "RTL"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD RTL")
+            }
+            Button {
+                text: "HOLD"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD HOLD")
+            }
+            Button {
+                text: "MISSION"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD MISSION START")
+            }
+            Button {
+                text: "GOTO"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD GOTO NEXT")
+            }
+             Button {
+                text: "GOTO"
+                Layout.fillWidth: true
+                onClicked: commandBridge.send("CMD GOTO NEXT")
+            }
+        }
+
+        /*Button {
             id: killBtn
             text: "KILL / 急停"
             Layout.fillWidth: true
@@ -95,7 +143,7 @@ Rectangle {
                 radius: 2
             }
             onClicked: commandBridge.send("CMD KILL EMERGENCY")
-        }
+        }*/
 
         Item {
             Layout.fillHeight: true

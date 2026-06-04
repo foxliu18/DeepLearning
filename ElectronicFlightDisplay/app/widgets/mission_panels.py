@@ -24,6 +24,7 @@ from PyQt6.QtWidgets import (
 )
 
 from app.mil_theme import CAS_ADVISORY, CAS_CAUTION, CAS_STATUS, CAS_WARNING, TEXT_SECOND, TEXT_TITLE
+from app.widgets.trim_gauges import ControlSurfaceGauges
 
 
 class CasLevel(Enum):
@@ -81,24 +82,50 @@ class FlightPhasePanel(QWidget):
 
 
 class TelemetryPanel(QWidget):
-    """等宽文字遥测。"""
+    """控制面 / 油门 TRIMS 仪表（占满面板）。"""
 
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent)
-        self._text = QPlainTextEdit()
-        self._text.setReadOnly(True)
-        self._text.setMaximumBlockCount(80)
-        self._text.setPlainText("TELEMETRY STALE\n")
+        inner = QFrame()
+        inner.setObjectName("MilInset")
+        il = QVBoxLayout(inner)
+        il.setContentsMargins(2, 2, 2, 2)
+        il.setSpacing(0)
 
-        box = _mil_frame("TELEM / 遥测", self._text)
+        self._gauges = ControlSurfaceGauges()
+        il.addWidget(self._gauges, stretch=1)
+
+        box = _mil_frame("TELEM / 遥测", inner)
         ml = QVBoxLayout(self)
         ml.setContentsMargins(0, 0, 0, 0)
         ml.addWidget(box)
 
-    def set_body(self, s: str) -> None:
-        self._text.setPlainText(s)
-        sb = self._text.verticalScrollBar()
-        sb.setValue(sb.maximum())
+    def set_surfaces(
+        self,
+        *,
+        elevator: float,
+        elevator_trim: float,
+        rudder: float,
+        rudder_trim: float,
+        aileron_l: float,
+        aileron_r: float,
+        flaps_l: float,
+        flaps_r: float,
+        throttle_l: float,
+        throttle_r: float,
+    ) -> None:
+        self._gauges.set_surfaces(
+            elevator=elevator,
+            elevator_trim=elevator_trim,
+            rudder=rudder,
+            rudder_trim=rudder_trim,
+            aileron_l=aileron_l,
+            aileron_r=aileron_r,
+            flaps_l=flaps_l,
+            flaps_r=flaps_r,
+            throttle_l=throttle_l,
+            throttle_r=throttle_r,
+        )
 
 
 class CommandSendPanel(QWidget):
@@ -112,33 +139,49 @@ class CommandSendPanel(QWidget):
         self._log.setReadOnly(True)
         self._log.setMaximumBlockCount(200)
         self._log.setPlaceholderText("CMD LOG / 指令回执与记录…")
-        self._log.setMaximumHeight(68)
-        self._log.setMinimumHeight(44)
+        self._log.setMaximumHeight(98)
+        self._log.setMinimumHeight(64)
 
         grid = QWidget()
         gl = QGridLayout(grid)
         gl.setSpacing(4)
         gl.setContentsMargins(0, 0, 0, 0)
         cmds = [
-            ("ARM / 预位", "CMD ARM"),
-            ("DISARM / 锁定", "CMD DISARM"),
-            ("TAKEOFF / 起飞", "CMD TAKEOFF"),
-            ("LAND / 降落", "CMD LAND"),
-            ("RTL / 返航", "CMD RTL"),
-            ("HOLD / 位置保持", "CMD HOLD"),
-            ("MISSION / 航线", "CMD MISSION START"),
-            ("GOTO / 航点", "CMD GOTO NEXT"),
-            ("SET_HOME", "CMD SET_HOME HERE"),
+            ("自主控制", "CMD 自主控制"),
+            ("姿态遥控", "CMD DISARM"),
+
+            ("舵面遥控", "CMD TAKEOFF"),
+            ("人工修正", "CMD LAND"),
+
+            ("地面等待", "CMD HOLD"),
             ("REBOOT FC", "CMD REBOOT FC"),
+
+            ("起飞", "CMD TAKEOFF"),
+            ("终止起飞", "CMD MISSION START"),
+
+            ("定高", "CMD GOTO NEXT"),
+            ("取消定高", "CMD REBOOT FC"),
+
+            ("定速", "CMD SET_HOME HERE"),
+            ("取消定速", "CMD REBOOT FC"),
+
+            ("刹车", "CMD REBOOT FC"),
+            ("松刹车", "CMD REBOOT FC"),
+
+            ("返航", "CMD REBOOT FC"),
+            ("恢复航线", "CMD REBOOT FC"),
+
+            ("允许着陆", "CMD REBOOT FC"),
+            ("禁止着陆", "CMD REBOOT FC"),
         ]
         for i, (label, payload) in enumerate(cmds):
             btn = QPushButton(label)
             btn.clicked.connect(lambda _, p=payload: self._emit_cmd(p))
             gl.addWidget(btn, i // 2, i % 2)
 
-        danger = QPushButton("KILL / 急停")
+        danger = QPushButton("复飞")
         danger.setObjectName("MilDanger")
-        danger.clicked.connect(lambda: self._emit_cmd("CMD KILL EMERGENCY"))
+        danger.clicked.connect(lambda: self._emit_cmd("CMD 复飞 EMERGENCY"))
         gl.addWidget(danger, (len(cmds) + 1) // 2, 0, 1, 2)
 
         inner = QWidget()
@@ -251,11 +294,11 @@ class DualEnginePanel(QWidget):
 
         self._vals: dict[str, tuple[QLabel, QLabel]] = {}
         rows = [
-            ("N1 %", "n1"),
-            ("N2 %", "n2"),
+            ("螺旋桨转速", "n1"),
+            ("燃气发生器", "n2"),
             ("EGT °C", "egt"),
-            ("FF kg/h", "ff"),
-            ("OIL PSI", "oil"),
+            ("扭矩", "ff"),
+            ("燃油压力", "oil"),
         ]
         for r, (name, key) in enumerate(rows, start=1):
             gl.addWidget(mk_lbl(name), r, 0)
@@ -438,12 +481,12 @@ class ValveAnnunciatorPanel(QWidget):
         gl.setVerticalSpacing(4)
 
         specs = [
-            ("bleed1", "BLEED 1\nLCV"),
-            ("bleed2", "BLEED 2\nLCV"),
-            ("start_air", "START\nAIR"),
-            ("fuel1", "FUEL\nSOV 1"),
-            ("fuel2", "FUEL\nSOV 2"),
-            ("hpsov1", "HPSOV\n1"),
+            ("bleed1", "左供油泵\nLCV"),
+            ("bleed2", "右供油泵\nLCV"),
+            ("start_air", "左供油切断阀\nAIR"),
+            ("fuel1", "左供油切断阀\nSOV 1"),
+            ("fuel2", "左放气活门\nSOV 2"),
+            ("hpsov1", "右放气活门\n1"),
             ("hpsov2", "HPSOV\n2"),
             ("ign", "IGN\nARM"),
         ]
@@ -490,10 +533,10 @@ class EngineLeftStack(QWidget):
         tv = QVBoxLayout(trends)
         tv.setContentsMargins(0, 0, 0, 0)
         tv.setSpacing(3)
-        self._tr_n1 = TrendDoubleStrip("N1 %", 45.0, 105.0)
-        self._tr_n2 = TrendDoubleStrip("N2 %", 88.0, 102.0)
+        self._tr_n1 = TrendDoubleStrip("螺旋桨转速 %", 45.0, 105.0)
+        self._tr_n2 = TrendDoubleStrip("燃气发生器转速", 88.0, 102.0)
         self._tr_egt = TrendDoubleStrip("EGT °C", 420.0, 980.0)
-        self._tr_ff = TrendDoubleStrip("FF kg/h", 250.0, 2200.0)
+        self._tr_ff = TrendDoubleStrip("扭矩", 250.0, 2200.0)
         for tr in (self._tr_n1, self._tr_n2, self._tr_egt, self._tr_ff):
             tv.addWidget(tr)
         lay.addWidget(trends)

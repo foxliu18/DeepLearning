@@ -45,6 +45,17 @@ class UASState:
     valve_hpsov_2: bool = True
     valve_ign_arm: bool = True
     selected_heading: float = 135.0
+    # 控制面 / 配平 / 襟翼 / 油门（归一化或档位，供 TRIMS 仪表）
+    elevator: float = 0.0
+    elevator_trim: float = 0.12
+    rudder: float = 0.0
+    rudder_trim: float = 0.18
+    aileron_l: float = 0.0
+    aileron_r: float = 0.0
+    flaps_l: float = 1.0  # 档位索引 0=0° 1=15° 2=25°
+    flaps_r: float = 1.0
+    throttle_l: float = 0.72
+    throttle_r: float = 0.70
 
 
 class FlightSimulator:
@@ -57,13 +68,19 @@ class FlightSimulator:
         self._ti, self._ta, self._th = 120.0, 3500.0, 45.0
         self._sp = 0.0
         self._tick_count = 0
+        self._tgt_elev = 0.0
+        self._tgt_rud = 0.0
+        self._tgt_ail = 0.0
+        self._tgt_flaps = 1.0
         self._cas_ttl: list[tuple[CasMessage, int]] = []
         self._flash_cas: list[tuple[CasMessage, int]] = []
         self._decay_cas()
 
     def tick(self) -> None:
+        """单仿真步：随机游走目标 + 一阶平滑到 FlightState，并派生 UAS 遥测字段。"""
         s = self.state
         u = self.uas
+        # 周期性随机化目标：俯仰/横滚、IAS/高度、航向（演示用，非物理模型）
         if random.random() < 0.04:
             self._tp = random.uniform(-18, 18)
             self._tr = random.uniform(-25, 25)
@@ -76,17 +93,20 @@ class FlightSimulator:
         def lerp(a: float, b: float, t: float) -> float:
             return a + (b - a) * t
 
-        t = 0.08
+        t = 0.08  # 平滑系数（越大跟随越快）
         s.pitch = lerp(s.pitch, self._tp, t)
         s.roll = lerp(s.roll, self._tr, t)
         s.ias = lerp(s.ias, self._ti, t * 0.7)
         s.altitude = lerp(s.altitude, self._ta, t * 0.5)
+        # 航向按最短角差转向目标 _th
         dh = ((self._th - s.heading + 540) % 360) - 180
         s.heading = (s.heading + dh * t * 0.6) % 360.0
+        # 侧滑：随机游走 + 横滚耦合，供 PFD 小球显示
         self._sp = max(-1.0, min(1.0, self._sp + random.uniform(-0.06, 0.06)))
         self._sp *= 0.92
         self._sp += s.roll * 0.0015
 
+        # 由飞行状态推导遥测（部分带噪声）
         u.gspeed_ms = max(0.0, s.ias * 0.5144 + random.uniform(-0.3, 0.3))
         u.vs_ms = s.pitch * 0.12 + random.uniform(-0.15, 0.15)
         u.agl_m = max(0.0, s.altitude * 0.3048 * 0.35 + random.uniform(-2, 2))
@@ -98,6 +118,7 @@ class FlightSimulator:
         u.lon += 1e-5 * random.uniform(-1, 1) + 1e-6 * u.gspeed_ms * random.uniform(0.5, 1.0)
 
         self._update_engines(s, u)
+        self._update_controls(s, u)
 
         self._update_phase()
         self._tick_count += 1
@@ -140,12 +161,60 @@ class FlightSimulator:
         dh = ((s.heading + 12.0 - u.selected_heading + 540.0) % 360.0) - 180.0
         u.selected_heading = (u.selected_heading + dh * 0.04) % 360.0
 
+    def _update_controls(self, s: FlightState, u: UASState) -> None:
+        """由姿态 / 侧滑 / 阶段推导舵面与油门演示值。"""
+        if random.random() < 0.025:
+            self._tgt_elev = random.uniform(-0.55, 0.55)
+            self._tgt_rud = random.uniform(-0.65, 0.65)
+            self._tgt_ail = random.uniform(-0.75, 0.75)
+
+        alt_ft = s.altitude
+        if alt_ft < 900:
+            self._tgt_flaps = 2.0  # 25°
+        elif alt_ft < 2200:
+            self._tgt_flaps = random.choice([1.0, 1.0, 0.0])  # 15° 或 0°
+        else:
+            self._tgt_flaps = 0.0
+
+        def lerp(a: float, b: float, t: float) -> float:
+            return a + (b - a) * t
+
+        tc = 0.14
+        u.elevator = lerp(u.elevator, max(-1.0, min(1.0, s.pitch / 18.0 + self._tgt_elev * 0.35)), tc)
+        roll_norm = max(-1.0, min(1.0, s.roll / 25.0 + self._tgt_ail * 0.4))
+        diff = max(-0.35, min(0.35, s.roll / 50.0))
+        tgt_l = max(-1.0, min(1.0, roll_norm + diff))
+        tgt_r = max(-1.0, min(1.0, roll_norm - diff))
+        u.aileron_l = lerp(u.aileron_l, tgt_l, tc)
+        u.aileron_r = lerp(u.aileron_r, tgt_r, tc)
+        u.rudder = lerp(
+            u.rudder,
+            max(-1.0, min(1.0, self._sp * 0.55 + self._tgt_rud * 0.45)),
+            tc,
+        )
+        u.elevator_trim = lerp(u.elevator_trim, self._tgt_elev * 0.5, tc * 0.35)
+        u.rudder_trim = lerp(u.rudder_trim, self._tgt_rud * 0.45, tc * 0.35)
+        flap_noise_l = random.uniform(-0.04, 0.04)
+        flap_noise_r = random.uniform(-0.04, 0.04)
+        u.flaps_l = lerp(u.flaps_l, max(0.0, min(2.0, self._tgt_flaps + flap_noise_l)), tc * 0.6)
+        u.flaps_r = lerp(u.flaps_r, max(0.0, min(2.0, self._tgt_flaps + flap_noise_r)), tc * 0.6)
+
+        thr = (s.ias - 55.0) / 115.0
+        thr = max(0.0, min(1.0, thr))
+        thr_norm = thr * 2.0 - 1.0
+        u.throttle_l = lerp(u.throttle_l, max(-1.0, min(1.0, thr_norm + (u.eng1_n1 - 78.0) * 0.008)), tc * 0.85)
+        u.throttle_r = lerp(u.throttle_r, max(-1.0, min(1.0, thr_norm + (u.eng2_n1 - 78.0) * 0.008)), tc * 0.85)
+
     def _update_phase(self) -> None:
         s = self.state
         u = self.uas
         alt_ft = s.altitude
-        if alt_ft < 1800:
-            u.flight_phase = "TAKEOFF / 起飞"
+        if alt_ft < 800:
+            u.flight_phase = "TAKEOFF / 起飞离地"
+        elif alt_ft < 1800:
+            u.flight_phase = "TAKEOFF / 爬升1"
+        elif alt_ft < 2000:
+            u.flight_phase = "TAKEOFF / 爬升2"
         elif alt_ft < 3200:
             u.flight_phase = "CLIMB / 上升"
         elif alt_ft < 4000:

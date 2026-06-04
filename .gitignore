@@ -178,3 +178,5 @@ cython_debug/
 /ClinicalTrack/*.db
 /ClinicalTrack/app-ui/.vscode
 /ClinicalTrack/vue-pure-admin
+/ElectronicFlightDisplay/.vscode
+.vscode

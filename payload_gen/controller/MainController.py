@@ -4,9 +4,9 @@ import os
 import threading
 
 import pandas as pd
-from PyQt5 import uic
-from PyQt5.QtCore import QTimer, Qt
-from PyQt5.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
+from PyQt6 import uic
+from PyQt6.QtCore import QTimer, Qt
+from PyQt6.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
 from payload_gen.controller.FrameAnalyseController import FrameAnalyseController
 from payload_gen.controller.FrameConfigController import FrameConfigController
@@ -183,7 +183,7 @@ class MainController(QMainWindow):
         self.itemList.append(item)
 
     def  mouseDoubleClickEvent(self, event):
-        if event.button() == Qt.LeftButton:
+        if event.button() == Qt.MouseButton.LeftButton:
             self.ui.state_textBrowser.clear()
 
 
@@ -207,7 +207,7 @@ class MainController(QMainWindow):
             if not self.initMulticast():
                 self.ui.state_textBrowser.append("Multicast not initialized")
                 return
-        byteArray = self.get_byte_msg_to_send()
+        byteArray: bytearray | None = self.get_byte_msg_to_send()
         if byteArray is None:
             self.ui.state_textBrowser.append("Frame Data is None")
             return
@@ -260,10 +260,11 @@ class MainController(QMainWindow):
         self.configUtil.write_ini_config(ini_config_dict)
         return True
 
-    def frame_config(self):
+    @catch_errors
+    def frame_config(self, arg):
         frameConfig = FrameConfigController()
         frameConfig.setWindowTitle("帧结构设置")
-        result = frameConfig.exec_()
+        result = frameConfig.exec()
 
 
     def closeEvent(self, event):

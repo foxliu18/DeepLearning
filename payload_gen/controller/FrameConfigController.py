@@ -1,15 +1,16 @@
-from PyQt5 import uic
-from PyQt5.QtWidgets import QDialog
+from PyQt6 import uic
+from PyQt6.QtWidgets import QDialog
 
+from payload_gen.ui.FrameConfig_ui import Ui_FrameConfigWidget
 from payload_gen.utils.ConfigUtil import ConfigUtil
 
 
 class FrameConfigController(QDialog):
     def __init__(self):
         super().__init__()
-        # self.ui = Ui_FrameConfigWidget()
-        # self.ui.setupUi(self)
-        self.ui = uic.loadUi('./ui/FrameConfig.ui', self)
+        self.ui = Ui_FrameConfigWidget()
+        self.ui.setupUi(self)
+        # self.ui = uic.loadUi('./ui/FrameConfig.ui', self)
         self.ConfigUtil = ConfigUtil()
 
         self.ui.fcount_comboBox.addItem("自增", 0)
