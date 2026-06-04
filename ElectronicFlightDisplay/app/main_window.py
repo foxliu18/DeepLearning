@@ -87,25 +87,6 @@ class GroundStationWindow(QMainWindow):
         self.command_panel.append_log(f">> {cmd}")
         self._on_uplink_cmd(cmd)
 
-    def _telemetry_text(self) -> str:
-        """左列遥测面板多行纯文本（由仿真 state / uas 拼装，非实时绘图）。"""
-        u = self._sim.uas
-        s = self._sim.state
-        lines = [
-            f"左副翼: {-s.heading:6.1f} deg  右副翼: {s.roll:6.1f} deg ",
-            f"左襟翼: {s.pitch:6.1f} deg  右襟翼: {s.pitch:6.1f} deg ",
-            f"方向舵: {s.ias:6.1f} deg  升降舵: {s.heading:6.1f} deg",
-            f"左油门: {s.altitude:8.1f} %  右油门: {s.pitch:+6.1f} deg  ",
-            f"选速杆:  {abs(s.roll):+6.1f} %",
-            f"航行灯:  {'YES' if u.battery_v > 45 else 'NO'} ",
-            f"LINK:   {u.link_dbm:5.1f} dBm",
-            f"GPS:    {u.gps_sats:2d} SV    FIX: {u.gps_fix}",
-            f"AGL:    {u.agl_m:7.1f} m",
-            f"GS/VS:  {u.gspeed_ms:5.1f} / {u.vs_ms:+5.2f} m/s",
-            f"LAT:    {u.lat:11.6f}  LON: {u.lon:11.6f}",
-        ]
-        return "\n".join(lines)
-
     def _on_tick(self) -> None:
         """单帧：先推进仿真，再把状态推到各自定义绘制控件与侧列面板。"""
         self._sim.tick()
@@ -128,7 +109,18 @@ class GroundStationWindow(QMainWindow):
         self.vsd.set_vertical_speed_fpm(u.vs_ms * 196.85)
 
         self.phase_panel.set_phase(self._sim.uas.flight_phase)
-        self.telemetry_panel.set_body(self._telemetry_text())
+        self.telemetry_panel.set_surfaces(
+            elevator=u.elevator,
+            elevator_trim=u.elevator_trim,
+            rudder=u.rudder,
+            rudder_trim=u.rudder_trim,
+            aileron_l=u.aileron_l,
+            aileron_r=u.aileron_r,
+            flaps_l=u.flaps_l,
+            flaps_r=u.flaps_r,
+            throttle_l=u.throttle_l,
+            throttle_r=u.throttle_r,
+        )
         self.eicas_panel.set_messages(self._sim.uas.eicas[:9])
         self.engine_stack.update_full(self._sim.uas)
 

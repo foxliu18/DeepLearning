@@ -22,7 +22,7 @@ class CenterRatioColumn(QWidget):
         self._vlay.addWidget(bottom)
 
     def _sync_heights(self) -> None:
-        """按当前总高度切分：上 75% 给 PFD+ND，下 25% 给 QML 条（最小总高 160 防除零）。"""
+        """按当前总高度切分：上 75% 给 PFD+ND，下 25% 给快捷控制条（最小总高 160 防除零）。"""
         m = self._vlay.contentsMargins()
         sp = self._vlay.spacing()
         avail = self.height() - m.top() - m.bottom() - sp

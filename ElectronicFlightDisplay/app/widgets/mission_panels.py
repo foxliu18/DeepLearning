@@ -24,6 +24,7 @@ from PyQt6.QtWidgets import (
 )
 
 from app.mil_theme import CAS_ADVISORY, CAS_CAUTION, CAS_STATUS, CAS_WARNING, TEXT_SECOND, TEXT_TITLE
+from app.widgets.trim_gauges import ControlSurfaceGauges
 
 
 class CasLevel(Enum):
@@ -81,24 +82,50 @@ class FlightPhasePanel(QWidget):
 
 
 class TelemetryPanel(QWidget):
-    """等宽文字遥测。"""
+    """控制面 / 油门 TRIMS 仪表（占满面板）。"""
 
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent)
-        self._text = QPlainTextEdit()
-        self._text.setReadOnly(True)
-        self._text.setMaximumBlockCount(80)
-        self._text.setPlainText("TELEMETRY STALE\n")
+        inner = QFrame()
+        inner.setObjectName("MilInset")
+        il = QVBoxLayout(inner)
+        il.setContentsMargins(2, 2, 2, 2)
+        il.setSpacing(0)
 
-        box = _mil_frame("TELEM / 遥测", self._text)
+        self._gauges = ControlSurfaceGauges()
+        il.addWidget(self._gauges, stretch=1)
+
+        box = _mil_frame("TELEM / 遥测", inner)
         ml = QVBoxLayout(self)
         ml.setContentsMargins(0, 0, 0, 0)
         ml.addWidget(box)
 
-    def set_body(self, s: str) -> None:
-        self._text.setPlainText(s)
-        sb = self._text.verticalScrollBar()
-        sb.setValue(sb.maximum())
+    def set_surfaces(
+        self,
+        *,
+        elevator: float,
+        elevator_trim: float,
+        rudder: float,
+        rudder_trim: float,
+        aileron_l: float,
+        aileron_r: float,
+        flaps_l: float,
+        flaps_r: float,
+        throttle_l: float,
+        throttle_r: float,
+    ) -> None:
+        self._gauges.set_surfaces(
+            elevator=elevator,
+            elevator_trim=elevator_trim,
+            rudder=rudder,
+            rudder_trim=rudder_trim,
+            aileron_l=aileron_l,
+            aileron_r=aileron_r,
+            flaps_l=flaps_l,
+            flaps_r=flaps_r,
+            throttle_l=throttle_l,
+            throttle_r=throttle_r,
+        )
 
 
 class CommandSendPanel(QWidget):

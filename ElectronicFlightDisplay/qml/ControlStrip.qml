@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-// 中间列底部 1/4：快捷控制条（样式与配色独立于 Python 样式表，便于改版）
+// 已迁移至 app/widgets/control_strip.py（PyQt 标签页）；保留本文件供参考或独立 QML 预览
 Rectangle {
     id: root
     color: "#0a100c"
