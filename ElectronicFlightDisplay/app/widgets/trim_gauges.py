@@ -201,7 +201,7 @@ class HorizontalTrimGauge(QWidget):
 class ArcFlapGauge(QWidget):
     """襟翼：枢轴固定，指针仅向下偏转 0° / 15° / 25°。"""
 
-    _FLAP_DEG = (0.0, 15.0, 25.0)
+    _FLAP_DEG = (0.0, 20.0, 90.0)
     _POS_LABELS = ("0°", "15°", "25°")
 
     def __init__(self, title: str, *, hinge_left: bool = True, parent: Optional[QWidget] = None):
@@ -350,22 +350,43 @@ class ControlSurfaceGauges(QWidget):
         grid = QGridLayout(self)
         grid.setContentsMargins(3, 3, 3, 3)
         grid.setSpacing(3)
-        # 五行网格：左右列同行等高（stretch 2+2+2+1+1）
-        # 左：ELEV(0–2) + THR L(3) + THR R(4)
-        grid.addWidget(self._elev, 0, 0, 3, 1)
-        grid.addWidget(self._thr_l, 3, 0)
-        grid.addWidget(self._thr_r, 4, 0)
-        # 右：RUD(0) + 副翼(1–2) + 襟翼(3–4)，纵向铺满与左列齐高
-        grid.addWidget(self._rud, 0, 1, 1, 2)
-        grid.addWidget(self._ail_l, 1, 1, 2, 1)
-        grid.addWidget(self._ail_r, 1, 2, 2, 1)
-        grid.addWidget(self._flap_l, 3, 1, 2, 1)
-        grid.addWidget(self._flap_r, 3, 2, 2, 1)
+
+        # 重新规划为 4 列：左侧(0,1列)，右侧(2,3列)
+        # ---------------------------------------------------------
+        # 左侧区域：ELEV + THR L/R
+        # ELEV 占据 0-2 行，横跨 0-1 两列
+        # addWidget(控件, 行, 列, 行跨度, 列跨度)
+        grid.addWidget(self._elev, 0, 0, 2, 2)
+
+        # THR L 和 THR R 并排，起始于第 3 行，向下跨 2 行（占据3和4行）
+        grid.addWidget(self._thr_l, 2, 0, 3, 1)
+        grid.addWidget(self._thr_r, 2, 1, 3, 1)
+
+        # ---------------------------------------------------------
+        # 右侧区域：RUD + AIL + FLAP
+        # RUD 占据第 0 行，横跨 2-3 两列
+        grid.addWidget(self._rud, 0, 2, 1, 2)
+
+        # 副翼 AIL L/R 占据 1-2 行
+        grid.addWidget(self._ail_l, 1, 2, 2, 1)
+        grid.addWidget(self._ail_r, 1, 3, 2, 1)
+
+        # 襟翼 FLAP L/R 占据 3-4 行，与左侧 THR 齐高
+        grid.addWidget(self._flap_l, 3, 2, 2, 1)
+        grid.addWidget(self._flap_r, 3, 3, 2, 1)
+
+        # ---------------------------------------------------------
+        # 行权重设置 (保持原有的 2+2+2+1+1 比例)
         for row, weight in enumerate((2, 2, 2, 1, 1)):
             grid.setRowStretch(row, weight)
-        grid.setColumnStretch(0, 1)
-        grid.setColumnStretch(1, 2)
-        grid.setColumnStretch(2, 2)
+
+        # 列权重设置
+        # 原比例是 左(1) : 右1(2) : 右2(2)
+        # 现在左边拆成两份，所以权重设为 0.5, 0.5, 2, 2 -> 扩大两倍得到 1, 1, 4, 4
+        grid.setColumnStretch(0, 1)  # THR L 宽度
+        grid.setColumnStretch(1, 1)  # THR R 宽度
+        grid.setColumnStretch(2, 4)  # 右侧列1
+        grid.setColumnStretch(3, 4)  # 右侧列2
 
     def set_surfaces(
         self,

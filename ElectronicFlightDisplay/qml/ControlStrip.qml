@@ -9,18 +9,11 @@ Rectangle {
     border.color: "#2a4034"
     border.width: 2
     radius: 2
-    // 定义一个共用的样式配置（减少代码冗余）
-        QtObject {
-            id: stripBtnStyle
-            property color normal: "#dce6dc"
-            property color hover: "#1a241c"
-            property color pressed: "#0c100c"
-        }
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 6
-        spacing: 6
+        anchors.margins: 2
+        spacing: 2
 
         Label {
             text: "CONTROL / 控制（快捷）"

@@ -118,7 +118,7 @@ QTabBar::tab:hover {{
 
 
 class ControlStripPanel(QWidget):
-    """CONTROL / 控制（快捷）— 多标签指令页。"""
+    """— 多标签指令页。"""
 
     def __init__(self, bridge: CommandBridge, parent: Optional[QWidget] = None):
         super().__init__(parent)
@@ -130,10 +130,10 @@ class ControlStripPanel(QWidget):
         outer.setContentsMargins(6, 4, 6, 4)
         outer.setSpacing(4)
 
-        title = QLabel("CONTROL / 控制（快捷）")
-        title.setFont(QFont("Consolas", 10, QFont.Weight.Bold))
-        title.setStyleSheet(f"color: {TEXT_TITLE};")
-        outer.addWidget(title)
+        # title = QLabel("CONTROL")
+        # title.setFont(QFont("Consolas", 10, QFont.Weight.Bold))
+        # title.setStyleSheet(f"color: {TEXT_TITLE};")
+        # outer.addWidget(title)
 
         frame = QFrame()
         frame.setStyleSheet(
@@ -143,9 +143,12 @@ class ControlStripPanel(QWidget):
         fl.setContentsMargins(4, 4, 4, 4)
 
         self._tabs = QTabWidget()
-        self._tabs.setDocumentMode(True)
         self._tabs.setStyleSheet(_TAB_QSS)
-        self._tabs.setFont(QFont("Consolas", 9))
+        self._tabs.setFont(QFont("B612 Mono", 9))
+        self._tabs.tabBar().setExpanding(True)
+        self._tabs.setDocumentMode(True)
+        self._tabs.setStyleSheet("QTabBar::tab { min-width: 158px; min-height: 30px;}")
+
 
         for tab_name, commands in CONTROL_PAGES:
             self._tabs.addTab(self._build_page(commands), tab_name)
@@ -163,7 +166,7 @@ class ControlStripPanel(QWidget):
         for i, (label, payload) in enumerate(commands):
             btn = QPushButton(label)
             btn.setMinimumHeight(28)
-            btn.setFont(QFont("Consolas", 9, QFont.Weight.DemiBold))
+            btn.setFont(QFont("B612 Mono", 9, QFont.Weight.DemiBold))
             btn.clicked.connect(lambda _, p=payload: self._bridge.send(p))
             grid.addWidget(btn, i // cols, i % cols)
         grid.setRowStretch((len(commands) + cols - 1) // cols, 1)
