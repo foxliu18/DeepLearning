@@ -3,7 +3,7 @@ import sys
 
 os.environ.pop("QT_QPA_PLATFORM_PLUGIN_PATH", None)
 from PyQt6 import QtWidgets
-from payload_gen.controller.MainController import MainController
+from controller.MainController import MainController
 if __name__ == '__main__':
 
     app = QtWidgets.QApplication(sys.argv)  # 创建一个QApplication，即将开发的软件app

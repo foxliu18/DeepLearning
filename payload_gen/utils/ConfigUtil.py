@@ -20,17 +20,19 @@ class ConfigUtil:
         config = configparser.ConfigParser()
         config.read(self.ini_config)
         ip = ""
+        bind_ip = ""
         local_port = ""
         host_port = ""
         if config.has_section("socket"):
             try:
                 ip = config.get('socket', 'ip')
+                bind_ip = config.get('socket', 'bind_ip')
                 local_port = config.getint('socket', 'local_port')
                 host_port = config.getint('socket', 'host_port')
             except  NoOptionError as e:
                 print(f"读取配置缺失{e}")
 
-            ini_config_dict = {'ip': ip, 'local_port': local_port, 'host_port': host_port}
+            ini_config_dict = {'ip': ip, 'bind_ip': bind_ip, 'local_port': local_port, 'host_port': host_port}
             ini_config_dict = self.clean_null_dict(ini_config_dict)
             return ini_config_dict
         else:
@@ -71,10 +73,11 @@ class ConfigUtil:
 
         if "socket" in config:
             ip = config['socket']['ip']
+            bind_ip = config['socket']['bind_ip']
             local_port = config['socket']['local_port']
             host_port = config['socket']['host_port']
 
-            ini_json_dict = {'ip': ip, 'local_port': local_port, 'host_port': host_port}
+            ini_json_dict = {'ip': ip, 'bind_ip': bind_ip,'local_port': local_port, 'host_port': host_port}
             ini_json_dict = self.clean_null_dict(ini_json_dict)
             return ini_json_dict
 
@@ -98,6 +101,7 @@ class ConfigUtil:
             config.add_section("socket")
         config['socket'] = {
             'ip': ini_config_dict["ip"],
+            'bind_ip': ini_config_dict["bind_ip"],
             'local_port': ini_config_dict["local_port"],
             'host_port': ini_config_dict["host_port"]
         }

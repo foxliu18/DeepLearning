@@ -1,7 +1,7 @@
 import xml.etree.ElementTree as ET
 import chardet
 
-from payload_gen.entity.NodeEntity import PackageNode, MessageNode, DataNode, SubDataNode, ReportNode
+from entity.NodeEntity import PackageNode, MessageNode, DataNode, SubDataNode, ReportNode
 
 
 class XMLParse:
@@ -9,11 +9,13 @@ class XMLParse:
         self.__clean_data()
         self.file_name = file_name
         self.root = None
+        encoding = "utf-8"
+        # 检测文件编码
+        # with open(file_name, 'rb') as f:
+            # result = chardet.detect(f.read())
+            # encoding = result['encoding']
+        print(f"File '{file_name}' code detected: {encoding}.")
         try:
-            # 检测文件编码
-            with open(file_name, 'rb') as f:
-                result = chardet.detect(f.read())
-                encoding = result['encoding']
 
             # 使用检测到的编码打开文件
             with open(file_name, 'r', encoding=encoding) as f:
@@ -21,7 +23,7 @@ class XMLParse:
                 self.root = self.tree.getroot()
 
         except FileNotFoundError:
-            raise Exception(f"File '{file_name}' not found.")
+            raise Exception(f"File '{file_name}' 123 not found.")
         except ET.ParseError as e:
             raise Exception(f"XML parsing error: {e}")
         except PermissionError:

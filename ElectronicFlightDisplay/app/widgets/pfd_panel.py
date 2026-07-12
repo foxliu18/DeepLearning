@@ -43,7 +43,7 @@ def build_pfd_panel(win: Any) -> QWidget:
         bl.setContentsMargins(2, 1, 2, 1)
         lbl = QLabel(txt)
         lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        lbl.setFont(QFont("Segoe UI", 8, QFont.Weight.Bold))
+        lbl.setFont(QFont("B612", 8, QFont.Weight.Bold))
         lbl.setStyleSheet("color:#40c860;")  # 模式/状态高亮绿
         bl.addWidget(lbl)
         fma.addWidget(box, stretch=1)

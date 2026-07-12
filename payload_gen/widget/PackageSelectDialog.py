@@ -2,7 +2,7 @@ from PyQt6 import uic
 from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import QDialog, QWidget, QCheckBox, QLabel, QHBoxLayout, QListWidgetItem, QRadioButton
 
-from payload_gen.entity.NodeEntity import PackageNode
+from entity.NodeEntity import PackageNode
 
 class PackageInfoWidget(QWidget):
     def __init__(self, package_item):

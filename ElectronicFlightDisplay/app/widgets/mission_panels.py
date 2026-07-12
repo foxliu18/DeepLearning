@@ -95,7 +95,7 @@ class TelemetryPanel(QWidget):
         self._gauges = ControlSurfaceGauges()
         il.addWidget(self._gauges, stretch=1)
 
-        box = _mil_frame("TELEM / 遥测", inner)
+        box = _mil_frame("TRIM / 舵控", inner)
         ml = QVBoxLayout(self)
         ml.setContentsMargins(0, 0, 0, 0)
         ml.addWidget(box)
@@ -148,22 +148,22 @@ class CommandSendPanel(QWidget):
         gl.setContentsMargins(0, 0, 0, 0)
         cmds = [
             ("自主控制", "CMD 自主控制"),
-            ("姿态遥控", "CMD DISARM"),
+            ("人工修正", "CMD DISARM"),
 
+            ("姿态遥控", "CMD LAND"),
             ("舵面遥控", "CMD TAKEOFF"),
-            ("人工修正", "CMD LAND"),
 
             ("地面等待", "CMD HOLD"),
             ("REBOOT FC", "CMD REBOOT FC"),
 
-            ("起飞", "CMD TAKEOFF"),
-            ("终止起飞", "CMD MISSION START"),
+            ("视距链路C", "CMD TAKEOFF"),
+            ("视距链路U", "CMD MISSION START"),
 
-            ("定高", "CMD GOTO NEXT"),
-            ("取消定高", "CMD REBOOT FC"),
+            ("卫通链路", "CMD GOTO NEXT"),
+            ("自动链路", "CMD REBOOT FC"),
 
-            ("定速", "CMD SET_HOME HERE"),
-            ("取消定速", "CMD REBOOT FC"),
+            ("应急刹车", "CMD SET_HOME HERE"),
+            ("应急顺桨", "CMD REBOOT FC"),
 
             ("刹车", "CMD REBOOT FC"),
             ("松刹车", "CMD REBOOT FC"),

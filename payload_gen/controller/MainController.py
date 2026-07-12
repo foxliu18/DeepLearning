@@ -8,15 +8,15 @@ from PyQt6 import uic
 from PyQt6.QtCore import QTimer, Qt
 from PyQt6.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
-from payload_gen.controller.FrameAnalyseController import FrameAnalyseController
-from payload_gen.controller.FrameConfigController import FrameConfigController
-from payload_gen.entity.NodeEntity import DataNode, PackageNode
-from payload_gen.ui.MainWindow_ui import Ui_MainWindow
-from payload_gen.utils.ConfigUtil import ConfigUtil
-from payload_gen.utils.FrameStruct import data_frame_construct
-from payload_gen.utils.MulticastTool import MulticastTool
-from payload_gen.utils.XMLParse import XMLParse
-from payload_gen.widget.InputWidget import InputWidget
+from controller.FrameAnalyseController import FrameAnalyseController
+from controller.FrameConfigController import FrameConfigController
+from entity.NodeEntity import DataNode, PackageNode
+from ui.MainWindow_ui import Ui_MainWindow
+from utils.ConfigUtil import ConfigUtil
+from utils.FrameStruct import data_frame_construct
+from utils.MulticastTool import MulticastTool
+from utils.XMLParse import XMLParse
+from widget.InputWidget import InputWidget
 
 
 def catch_errors(func):
@@ -34,7 +34,9 @@ def catch_errors(func):
 class MainController(QMainWindow):
     def __init__(self):
         super().__init__()
+        self.bind_ip = None
         self.configUtil = ConfigUtil()
+        self.ini_config_dict = None
         self.checked_package = None
         self.checked_message = None
         self.ui = Ui_MainWindow()
@@ -55,6 +57,7 @@ class MainController(QMainWindow):
 
     def __init_widget__(self):
         ini_config_dict = self.configUtil.read_ini_config()
+        self.ini_config_dict = ini_config_dict
         if ini_config_dict is not None:
             if ini_config_dict["ip"] is not None:
                 self.ui.group_ip_lineEdit.setText(ini_config_dict["ip"])
@@ -73,6 +76,8 @@ class MainController(QMainWindow):
 
 
         self.ui.send_pBtn.clicked.connect(self.send_msg)
+        ## 默认是带状态的click信号，参函数需要接收该bool参数，不带状态的按键是固定false，可以checked的会根据按键选中状态返回
+        # self.ui.conn_pBtn.clicked[()].connect(self.initMulticast)
         self.ui.conn_pBtn.clicked.connect(self.initMulticast)
         self.ui.action_add_file.triggered.connect(self.open_file_dialog)
         self.ui.f_action.triggered.connect(self.frame_config)
@@ -186,8 +191,12 @@ class MainController(QMainWindow):
         if event.button() == Qt.MouseButton.LeftButton:
             self.ui.state_textBrowser.clear()
 
-
+    @catch_errors
     def is_auto_send(self, state):
+        """
+        连续发送按键选中，设定连续发送间隔时间
+        :param state:
+        """
         ini_frame_dict = self.configUtil.read_ini_frame_config()
         if ini_frame_dict['time_interval'] == '' or ini_frame_dict['time_interval'] == 0:
             self.send_interval = 1000
@@ -197,15 +206,33 @@ class MainController(QMainWindow):
             except ValueError as e:
                 self.send_interval = 1000
         if state == 0:
+            """
+            按键未选中
+            """
             self.timer.stop()
+            self.ui.group_ip_lineEdit.setEnabled(True)
+            self.ui.local_port_lineEdit.setEnabled(True)
+            self.ui.group_port_lineEdit.setEnabled(True)
             self.ui.send_pBtn.setDisabled(False)
             self.ui.conn_pBtn.setDisabled(False)
+        elif state == 2:
+            """
+            按键选中
+            """
+            self.ui.group_ip_lineEdit.setEnabled(False)
+            self.ui.local_port_lineEdit.setEnabled(False)
+            self.ui.group_port_lineEdit.setEnabled(False)
 
     @catch_errors
     def send_msg(self,*args):
+        """
+        发送消息按键处理函数
+        :param args:
+        :return:
+        """
         if self.multicast is None:
             if not self.initMulticast():
-                self.ui.state_textBrowser.append("Multicast not initialized")
+                self.ui.state_textBrowser.append("Multicast not initialized, try to click the link button again")
                 return
         byteArray: bytearray | None = self.get_byte_msg_to_send()
         if byteArray is None:
@@ -237,16 +264,22 @@ class MainController(QMainWindow):
             self.ui.send_pBtn.setDisabled(False)
             self.ui.conn_pBtn.setDisabled(False)
 
-    def initMulticast(self):
+    @catch_errors
+    def initMulticast(self, *args):
+        """
+        初始化组播工具, 点击链接按键执行，发送按键不会新建multicast
+        :return:
+        """
         try:
             self.group_ip = self.ui.group_ip_lineEdit.text()
+            self.bind_ip = self.ini_config_dict["bind_ip"]
             ipaddress.ip_address(self.group_ip)
             self.group_port = int(self.ui.group_port_lineEdit.text())
             self.bind_port = int(self.ui.local_port_lineEdit.text())
         except ValueError as e:
             self.ui.state_textBrowser.append("Invalid socket setting")
             return False
-        self.multicast = MulticastTool(self.group_ip, self.group_port, self.bind_port)
+        self.multicast = MulticastTool(self.group_ip, self.group_port, self.bind_ip,self.bind_port)
         if self.multicast is None:
             self.ui.state_textBrowser.append("Multicast initialize failed")
             return False
@@ -255,13 +288,18 @@ class MainController(QMainWindow):
             pass
         else:
             self.multicast.setup_receive()
-            # self.multicast.start_receiving()
-        ini_config_dict = {"ip": self.group_ip, "local_port": self.bind_port, "host_port": self.group_port}
+        ini_config_dict = {"ip": self.group_ip, "bind_ip": self.bind_ip,"local_port": self.bind_port, "host_port": self.group_port}
         self.configUtil.write_ini_config(ini_config_dict)
+        if len(args) > 0:
+            self.ui.state_textBrowser.append("link success")
         return True
 
     @catch_errors
-    def frame_config(self, arg):
+    def frame_config(self, *arg):
+        """
+        打开帧结构设置界面
+        :param arg:
+        """
         frameConfig = FrameConfigController()
         frameConfig.setWindowTitle("帧结构设置")
         result = frameConfig.exec()
@@ -272,6 +310,10 @@ class MainController(QMainWindow):
             self.multicast.stop_receiving()
 
     def get_byte_msg_to_send(self):
+        """
+        获取用于发送的字节数组
+        :return:
+        """
         res_data_list = self.get_data_from_widget_list()
         if len(res_data_list) == 0:
             return None
@@ -300,8 +342,12 @@ class MainController(QMainWindow):
             return None
         return byteArray
 
-    def open_file_dialog(self):
 
+    def open_file_dialog(self) -> None:
+        """
+        打开选择proto文件窗口
+        :return:
+        """
         root_file = "D:/gc_system/services"
         if not os.path.exists(root_file):
             root_file = "../data/proto"
@@ -324,7 +370,7 @@ class MainController(QMainWindow):
             self.ui.state_textBrowser.append("文件不存在")
             return
         try:
-            self.xml_parser = XMLParse(file_path)
+            self.xml_parser = XMLParse(self.filePath)
             self.ui.state_textBrowser.append(f"文件解析成功")
         except Exception as e:
             self.ui.state_textBrowser.append(f"文件解析错误 -> {e}")

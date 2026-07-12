@@ -1,7 +1,7 @@
 from PyQt6 import uic
 from PyQt6.QtWidgets import QWidget
 
-from payload_gen.ui.FrameAnalyse_ui import Ui_FrameAnalyse
+from ui.FrameAnalyse_ui import Ui_FrameAnalyse
 
 
 class FrameAnalyseController(QWidget):

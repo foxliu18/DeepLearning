@@ -1,8 +1,8 @@
 from PyQt6 import uic
 from PyQt6.QtWidgets import QDialog
 
-from payload_gen.ui.FrameConfig_ui import Ui_FrameConfigWidget
-from payload_gen.utils.ConfigUtil import ConfigUtil
+from ui.FrameConfig_ui import Ui_FrameConfigWidget
+from utils.ConfigUtil import ConfigUtil
 
 
 class FrameConfigController(QDialog):

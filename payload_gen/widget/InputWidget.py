@@ -3,8 +3,8 @@ from PyQt6 import uic
 from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import QListWidgetItem
 
-from payload_gen.ui.ItemWidget_ui import Ui_Item_Form
-from payload_gen.widget.SubDataItemWidget import SubDataItemWidget
+from ui.ItemWidget_ui import Ui_Item_Form
+from widget.SubDataItemWidget import SubDataItemWidget
 
 
 class InputWidget(QtWidgets.QWidget):

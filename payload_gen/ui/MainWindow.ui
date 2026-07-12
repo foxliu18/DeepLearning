@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1373</width>
+    <width>1101</width>
     <height>742</height>
    </rect>
   </property>
@@ -55,7 +55,7 @@
              <string>组播地址</string>
             </property>
             <property name="alignment">
-             <set>Qt::AlignCenter</set>
+             <set>Qt::AlignmentFlag::AlignCenter</set>
             </property>
            </widget>
           </item>
@@ -109,7 +109,7 @@
              <string>组播端口</string>
             </property>
             <property name="alignment">
-             <set>Qt::AlignCenter</set>
+             <set>Qt::AlignmentFlag::AlignCenter</set>
             </property>
            </widget>
           </item>
@@ -160,7 +160,7 @@
              <string>本地端口</string>
             </property>
             <property name="alignment">
-             <set>Qt::AlignCenter</set>
+             <set>Qt::AlignmentFlag::AlignCenter</set>
             </property>
            </widget>
           </item>
@@ -189,7 +189,7 @@
           <item>
            <spacer name="horizontalSpacer">
             <property name="orientation">
-             <enum>Qt::Horizontal</enum>
+             <enum>Qt::Orientation::Horizontal</enum>
             </property>
             <property name="sizeHint" stdset="0">
              <size>
@@ -287,9 +287,15 @@
           </item>
           <item>
            <widget class="QComboBox" name="package_comboBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
             <property name="minimumSize">
              <size>
-              <width>400</width>
+              <width>200</width>
               <height>0</height>
              </size>
             </property>
@@ -322,9 +328,15 @@
           </item>
           <item>
            <widget class="QComboBox" name="msg_id_comboBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
             <property name="minimumSize">
              <size>
-              <width>400</width>
+              <width>200</width>
               <height>0</height>
              </size>
             </property>
@@ -377,7 +389,7 @@
           <item>
            <spacer name="horizontalSpacer_2">
             <property name="orientation">
-             <enum>Qt::Horizontal</enum>
+             <enum>Qt::Orientation::Horizontal</enum>
             </property>
             <property name="sizeHint" stdset="0">
              <size>
@@ -487,8 +499,8 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1373</width>
-     <height>30</height>
+     <width>1101</width>
+     <height>33</height>
     </rect>
    </property>
    <property name="font">
