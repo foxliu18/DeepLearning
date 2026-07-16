@@ -20,18 +20,18 @@ class MulticastTool:
     # 设置组播接收
     def setup_receive(self):
         self.receive_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
-        self.receive_socket.bind((self.bind_ip, self.bind_port))
+        # self.receive_socket.bind((self.bind_ip, self.bind_port))
         # 2. 设置 TTL (Time To Live)
         # 1 表示只在当前局域网传输，如果需要跨路由，可以调大这个值
         # ttl = struct.pack('b', 1)
         # self.receive_socket.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, ttl)
         # self.receive_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 
-        try:
-            self.receive_socket.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(self.bind_ip))
-        except OSError as e:
-            print(f"指定 IP 出错: {e}")
-            return
+        # try:
+            # self.receive_socket.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(self.bind_ip))
+        # except OSError as e:
+        #     print(f"指定 IP 出错: {e}")
+        #     return
 
         #
 
