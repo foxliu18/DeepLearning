@@ -1,5 +1,5 @@
-from PyQt6 import uic
-from PyQt6.QtWidgets import QDialog
+from PySide6 import uic
+from PySide6.QtWidgets import QDialog
 
 from ui.FrameConfig_ui import Ui_FrameConfigWidget
 from utils.ConfigUtil import ConfigUtil

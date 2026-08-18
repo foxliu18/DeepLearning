@@ -2,7 +2,7 @@ import os
 import sys
 
 os.environ.pop("QT_QPA_PLATFORM_PLUGIN_PATH", None)
-from PyQt6 import QtWidgets
+from PySide6 import QtWidgets
 from controller.MainController import MainController
 if __name__ == '__main__':
 

@@ -2,7 +2,7 @@ import socket
 import struct
 import threading
 
-from PyQt6.QtCore import QThread, pyqtSignal
+from PySide6.QtCore import QThread, pyqtSignal
 
 
 # 组播工具类
