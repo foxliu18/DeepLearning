@@ -1,6 +1,5 @@
-from PyQt6 import uic
-from PyQt6.QtCore import pyqtSignal
-from PyQt6.QtWidgets import QDialog, QWidget, QCheckBox, QLabel, QHBoxLayout, QListWidgetItem, QRadioButton
+from PySide6.QtCore import Signal
+from PySide6.QtWidgets import QDialog, QWidget, QCheckBox, QLabel, QHBoxLayout, QListWidgetItem, QRadioButton
 
 from entity.NodeEntity import PackageNode
 
@@ -25,7 +24,7 @@ class PackageInfoWidget(QWidget):
 
 class PackageSelectDialog(QDialog):
     # 定义一个信号
-    packageSelected = pyqtSignal(PackageNode)
+    packageSelected = Signal(PackageNode)
     def __init__(self, package_list):
         super().__init__()
         # self.ui = Ui_select_Dialog()
