@@ -1,15 +1,15 @@
-from PyQt6 import QtWidgets
-from PyQt6 import uic
-from PyQt6.QtCore import pyqtSignal
-from PyQt6.QtWidgets import QListWidgetItem
+from PySide6 import QtWidgets
+
+from PySide6.QtCore import Signal
+from PySide6.QtWidgets import QListWidgetItem
 
 from ui.ItemWidget_ui import Ui_Item_Form
 from widget.SubDataItemWidget import SubDataItemWidget
 
 
 class InputWidget(QtWidgets.QWidget):
-    input_error = pyqtSignal(str)
-    delete_requested = pyqtSignal(QListWidgetItem)
+    input_error = Signal(str)
+    delete_requested = Signal(QListWidgetItem)
     def __init__(self, item, data_node, parent=None):
         super().__init__(parent)
         self.ui = Ui_Item_Form()

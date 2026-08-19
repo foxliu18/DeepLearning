@@ -2,7 +2,7 @@ import socket
 import struct
 import threading
 
-from PySide6.QtCore import QThread, pyqtSignal
+from PySide6.QtCore import QThread, Signal
 
 
 # 组播工具类
@@ -101,7 +101,7 @@ class MulticastTool:
 
 # Qt 线程类，用于异步执行接收操作
 class ReceiverThread(QThread):
-    message_received = pyqtSignal(str)
+    message_received = Signal(str)
 
     def __init__(self, multicast_tool):
         super().__init__()

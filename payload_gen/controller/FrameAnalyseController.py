@@ -1,4 +1,4 @@
-from PySide6 import uic
+
 from PySide6.QtWidgets import QWidget
 
 from ui.FrameAnalyse_ui import Ui_FrameAnalyse

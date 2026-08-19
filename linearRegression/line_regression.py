@@ -1,5 +1,5 @@
 import numpy as np
-from utils.feature import prepare_for_train
+from linearRegression.utils import prepare_for_train
 
 class LineRegression:
 

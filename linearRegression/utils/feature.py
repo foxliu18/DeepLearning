@@ -1,6 +1,6 @@
 import numpy as np
 
-from utils.normalize import normalize
+from linearRegression.utils.normalize import normalize
 
 
 def generate_sinusoids(data_normalized, sinusoid_degree):

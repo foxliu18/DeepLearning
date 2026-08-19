@@ -1,8 +1,8 @@
-from PySide6 import uic
+
 from PySide6.QtWidgets import QDialog
 
 from ui.FrameConfig_ui import Ui_FrameConfigWidget
-from utils.ConfigUtil import ConfigUtil
+from utils import ConfigUtil
 
 
 class FrameConfigController(QDialog):

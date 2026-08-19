@@ -1,11 +1,11 @@
-from PyQt6 import QtWidgets, uic
-from PyQt6.QtCore import pyqtSignal
+from PySide6 import QtWidgets
+from PySide6.QtCore import Signal
 
 from ui.SubDataItem_ui import Ui_SubDataWidget
 
 
 class SubDataItemWidget(QtWidgets.QWidget):
-    error_signal = pyqtSignal(str)
+    error_signal = Signal(str)
     def __init__(self, data_node, widget_type="data", parent=None):
         super().__init__(parent)
         self.type = widget_type

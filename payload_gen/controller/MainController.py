@@ -4,7 +4,6 @@ import os
 import threading
 
 import pandas as pd
-from PySide6 import uic
 from PySide6.QtCore import QTimer, Qt
 from PySide6.QtWidgets import QMainWindow, QListWidgetItem, QFileDialog
 
@@ -12,10 +11,10 @@ from controller.FrameAnalyseController import FrameAnalyseController
 from controller.FrameConfigController import FrameConfigController
 from entity.NodeEntity import DataNode, PackageNode
 from ui.MainWindow_ui import Ui_MainWindow
-from utils.ConfigUtil import ConfigUtil
+from utils import ConfigUtil
 from utils.FrameStruct import data_frame_construct
-from utils.MulticastTool import MulticastTool
-from utils.XMLParse import XMLParse
+from utils import MulticastTool
+from utils import XMLParse
 from widget.InputWidget import InputWidget
 
 

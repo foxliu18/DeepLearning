@@ -1,6 +1,4 @@
-
-from utils.CRCUtils import *
-from utils.ConfigUtil import ConfigUtil
+from utils import ConfigUtil, CRC16, getChecksum
 
 def data_frame_construct(data_list, package_text, frame_size, msg_text, msg_id, frame_count, param=None):
     if frame_size == 0:
