@@ -180,3 +180,6 @@ cython_debug/
 /ClinicalTrack/vue-pure-admin
 /ElectronicFlightDisplay/.vscode
 .vscode
+imageformats
+/payload_gen/nuitka-crash-report.xml
+/payload_gen/nuitka/**

@@ -1,6 +1,6 @@
 
 input_file = "input.txt"
-def regName():
+def reg_name():
     with open(input_file, 'r', encoding="utf-8") as f:
         lines = f.readlines()
         for l in lines:
@@ -11,7 +11,7 @@ def regName():
             print(f"_vc_deli_data.RegisterInput(\"{item}\", _{item});")
 
 
-def teleName():
+def tele_name():
     with open(input_file, 'r', encoding="utf-8") as f:
         lines = f.readlines()
         for l in lines:
@@ -29,4 +29,4 @@ def teleName():
             # print(f"deli_val.insert_or_assign(\"{item}\", &_{item});")
 
 if __name__ == "__main__":
-    regName()
+    reg_name()

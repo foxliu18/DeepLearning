@@ -44,7 +44,7 @@ def predict(message, history, model_name, system_prompt, temperature, num_ctx):
         yield f"发生错误: {str(e)}"
 
 
-# 3. 构建 Gradio 界面
+# 3. 构建 gradio 界面
 with gr.Blocks(theme=gr.themes.Soft()) as demo:
     gr.Markdown("# 🚀 4070 Ti 本地大模型工作台 (Ollama + Gradio)")
 
