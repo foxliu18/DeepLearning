@@ -7,7 +7,7 @@
 
 from __future__ import annotations
 
-from PyQt6.QtGui import QColor, QPalette
+from PySide6.QtGui import QColor, QPalette
 
 # 窗口 / 面板背景（深绿黑系，夜视友好取向）
 BG_WINDOW = "#060806"

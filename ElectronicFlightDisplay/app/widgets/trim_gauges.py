@@ -6,9 +6,9 @@ from __future__ import annotations
 import math
 from typing import Optional
 
-from PyQt6.QtCore import QPointF, QRectF, Qt
-from PyQt6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
-from PyQt6.QtWidgets import QGridLayout, QSizePolicy, QWidget
+from PySide6.QtCore import QPointF, QRectF, Qt
+from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
+from PySide6.QtWidgets import QGridLayout, QSizePolicy, QWidget
 
 _TRIM_BG = QColor(0x3A, 0x3A, 0x3A)
 _TRIM_LINE = QColor(0xE8, 0xE8, 0xE8)

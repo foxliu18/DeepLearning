@@ -3,14 +3,14 @@
 
 from __future__ import annotations
 
-from PyQt6.QtCore import QObject, pyqtSignal, pyqtSlot
+from PySide6.QtCore import QObject, Signal, Slot
 
 
 class CommandBridge(QObject):
     """由 QML 调用 send(cmd)，转发为 Qt 信号供主窗口连接。"""
 
-    command_sent = pyqtSignal(str)
+    command_sent = Signal(str)
 
-    @pyqtSlot(str)
+    @Slot(str)
     def send(self, cmd: str) -> None:
         self.command_sent.emit(cmd)

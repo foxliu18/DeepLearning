@@ -8,9 +8,9 @@ from dataclasses import dataclass
 from enum import Enum, auto
 from typing import Optional
 
-from PyQt6.QtCore import QPointF, QRectF, Qt, pyqtSignal
-from PyQt6.QtGui import QColor, QFont, QPainter, QPen
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import QPointF, QRectF, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QPainter, QPen
+from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
     QLabel,
@@ -131,7 +131,7 @@ class TelemetryPanel(QWidget):
 class CommandSendPanel(QWidget):
     """常用地面站指令按钮 + 发送记录。"""
 
-    command_sent = pyqtSignal(str)
+    command_sent = Signal(str)
 
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent)
