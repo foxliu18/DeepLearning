@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1109</width>
-    <height>761</height>
+    <width>1117</width>
+    <height>780</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -499,7 +499,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1109</width>
+     <width>1117</width>
      <height>33</height>
     </rect>
    </property>
@@ -534,10 +534,16 @@
     </property>
     <addaction name="actionzu"/>
     <addaction name="f_action"/>
-    <addaction name="recev_action"/>
+   </widget>
+   <widget class="QMenu" name="menu123">
+    <property name="title">
+     <string>接收设置</string>
+    </property>
+    <addaction name="rece_action"/>
    </widget>
    <addaction name="file_menu"/>
    <addaction name="setting_menu"/>
+   <addaction name="menu123"/>
   </widget>
   <action name="action_add_file">
    <property name="text">
@@ -571,6 +577,11 @@
    </property>
   </action>
   <action name="recev_action">
+   <property name="text">
+    <string>接收数据</string>
+   </property>
+  </action>
+  <action name="rece_action">
    <property name="text">
     <string>接收数据</string>
    </property>

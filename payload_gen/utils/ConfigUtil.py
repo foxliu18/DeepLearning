@@ -23,10 +23,16 @@ class ConfigUtil:
         bind_ip = ""
         local_port = ""
         host_port = ""
+
+        if config.has_section("frame"):
+            try:
+                bind_ip = config.get('frame', 'bind_ip')
+            except  NoOptionError as e:
+                print(f"读取配置缺失{e}")
+
         if config.has_section("socket"):
             try:
                 ip = config.get('socket', 'ip')
-                bind_ip = config.get('frame', 'bind_ip')
                 local_port = config.getint('socket', 'local_port')
                 host_port = config.getint('socket', 'host_port')
             except  NoOptionError as e:

@@ -74,6 +74,13 @@ class MainController(QMainWindow):
                 self.ui.group_port_lineEdit.setText(str(ini_config_dict["host_port"]))
             else:
                 self.ui.group_port_lineEdit.setText("6062")
+        else:
+            self.ui.group_ip_lineEdit.setText("226.0.0.22")
+            self.ui.local_port_lineEdit.setText("7001")
+            self.ui.group_port_lineEdit.setText("7008")
+            ini_config_dict = {"ip": "226.0.0.22", "local_port": "7001",
+                               "host_port": "7008"}
+            self.configUtil.write_ini_config(ini_config_dict)
 
 
         self.ui.send_pBtn.clicked.connect(self.send_msg)
@@ -82,7 +89,7 @@ class MainController(QMainWindow):
         # self.ui.conn_pBtn.clicked.connect(self.initMulticast)
         self.ui.action_add_file.triggered.connect(self.open_file_dialog)
         self.ui.f_action.triggered.connect(self.frame_config)
-        self.ui.recev_action.triggered.connect(self.rec_data_func)
+        self.ui.rece_action.triggered.connect(self.rec_data_func)
         self.ui.action_name_out.triggered.connect(self.parameters_out)
         self.ui.action_cmd_out.triggered.connect(self.cmd_out)
         self.ui.actionzu.triggered.connect(self.open_frame_analyse)

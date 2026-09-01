@@ -26,7 +26,7 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(1109, 761)
+        MainWindow.resize(1117, 780)
         self.action_add_file = QAction(MainWindow)
         self.action_add_file.setObjectName(u"action_add_file")
         font = QFont()
@@ -43,6 +43,8 @@ class Ui_MainWindow(object):
         self.action_cmd_out.setObjectName(u"action_cmd_out")
         self.recev_action = QAction(MainWindow)
         self.recev_action.setObjectName(u"recev_action")
+        self.rece_action = QAction(MainWindow)
+        self.rece_action.setObjectName(u"rece_action")
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.gridLayout = QGridLayout(self.centralwidget)
@@ -255,7 +257,7 @@ class Ui_MainWindow(object):
         MainWindow.setCentralWidget(self.centralwidget)
         self.menuBar = QMenuBar(MainWindow)
         self.menuBar.setObjectName(u"menuBar")
-        self.menuBar.setGeometry(QRect(0, 0, 1109, 33))
+        self.menuBar.setGeometry(QRect(0, 0, 1117, 33))
         font6 = QFont()
         font6.setPointSize(11)
         self.menuBar.setFont(font6)
@@ -265,17 +267,20 @@ class Ui_MainWindow(object):
         self.setting_menu = QMenu(self.menuBar)
         self.setting_menu.setObjectName(u"setting_menu")
         self.setting_menu.setFont(font)
+        self.menu123 = QMenu(self.menuBar)
+        self.menu123.setObjectName(u"menu123")
         MainWindow.setMenuBar(self.menuBar)
 
         self.menuBar.addAction(self.file_menu.menuAction())
         self.menuBar.addAction(self.setting_menu.menuAction())
+        self.menuBar.addAction(self.menu123.menuAction())
         self.file_menu.addAction(self.action_add_file)
         self.file_menu.addSeparator()
         self.file_menu.addAction(self.action_name_out)
         self.file_menu.addAction(self.action_cmd_out)
         self.setting_menu.addAction(self.actionzu)
         self.setting_menu.addAction(self.f_action)
-        self.setting_menu.addAction(self.recev_action)
+        self.menu123.addAction(self.rece_action)
 
         self.retranslateUi(MainWindow)
 
@@ -293,6 +298,7 @@ class Ui_MainWindow(object):
         self.action_name_out.setText(QCoreApplication.translate("MainWindow", u"\u53d8\u91cf\u540d\u5bfc\u51fa", None))
         self.action_cmd_out.setText(QCoreApplication.translate("MainWindow", u"\u6307\u4ee4\u540d\u5bfc\u51fa", None))
         self.recev_action.setText(QCoreApplication.translate("MainWindow", u"\u63a5\u6536\u6570\u636e", None))
+        self.rece_action.setText(QCoreApplication.translate("MainWindow", u"\u63a5\u6536\u6570\u636e", None))
         self.group_ip_label.setText(QCoreApplication.translate("MainWindow", u"\u7ec4\u64ad\u5730\u5740", None))
         self.group_ip_lineEdit.setText("")
         self.group_port_label.setText(QCoreApplication.translate("MainWindow", u"\u7ec4\u64ad\u7aef\u53e3", None))
@@ -310,5 +316,6 @@ class Ui_MainWindow(object):
         self.label.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
         self.file_menu.setTitle(QCoreApplication.translate("MainWindow", u"\u6587\u4ef6", None))
         self.setting_menu.setTitle(QCoreApplication.translate("MainWindow", u"\u8bbe\u7f6e", None))
+        self.menu123.setTitle(QCoreApplication.translate("MainWindow", u"\u63a5\u6536\u8bbe\u7f6e", None))
     # retranslateUi
 
