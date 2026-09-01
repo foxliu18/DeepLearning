@@ -52,7 +52,8 @@ class MainController(QMainWindow):
         self.filePath = ''
         self.xml_parser = None
         self.frame_analyser = None
-        self.linked_state = False
+        self.linked_state = False  # 链接状态
+        self.rec_state = False # 接收数据状态
         self.__init_widget__()
 
     def __init_widget__(self):
@@ -81,6 +82,7 @@ class MainController(QMainWindow):
         # self.ui.conn_pBtn.clicked.connect(self.initMulticast)
         self.ui.action_add_file.triggered.connect(self.open_file_dialog)
         self.ui.f_action.triggered.connect(self.frame_config)
+        self.ui.recev_action.triggered.connect(self.rec_data_func)
         self.ui.action_name_out.triggered.connect(self.parameters_out)
         self.ui.action_cmd_out.triggered.connect(self.cmd_out)
         self.ui.actionzu.triggered.connect(self.open_frame_analyse)
@@ -94,6 +96,13 @@ class MainController(QMainWindow):
         self.ui.state_textBrowser.installEventFilter(self)
 
         self.ui.send_pBtn.setEnabled(False)
+
+    def rec_data_func(self):
+        if self.rec_state:
+            self.rec_state = False
+        else:
+            self.rec_state = True
+
 
 
     def cmd_out(self):
@@ -282,6 +291,7 @@ class MainController(QMainWindow):
             self.ui.group_ip_lineEdit.setEnabled(True)
             self.ui.local_port_lineEdit.setEnabled(True)
             self.ui.group_port_lineEdit.setEnabled(True)
+            self.multicast = None
             self.ui.conn_pBtn.setText("连接")
             self.linked_state = False
             self.ui.send_pBtn.setEnabled(False)

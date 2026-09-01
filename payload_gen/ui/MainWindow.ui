@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1101</width>
-    <height>742</height>
+    <width>1109</width>
+    <height>761</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -499,7 +499,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1101</width>
+     <width>1109</width>
      <height>33</height>
     </rect>
    </property>
@@ -534,6 +534,7 @@
     </property>
     <addaction name="actionzu"/>
     <addaction name="f_action"/>
+    <addaction name="recev_action"/>
    </widget>
    <addaction name="file_menu"/>
    <addaction name="setting_menu"/>
@@ -567,6 +568,11 @@
   <action name="action_cmd_out">
    <property name="text">
     <string>指令名导出</string>
+   </property>
+  </action>
+  <action name="recev_action">
+   <property name="text">
+    <string>接收数据</string>
    </property>
   </action>
  </widget>
