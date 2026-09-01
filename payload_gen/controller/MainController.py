@@ -52,6 +52,7 @@ class MainController(QMainWindow):
         self.filePath = ''
         self.xml_parser = None
         self.frame_analyser = None
+        self.linked_state = False
         self.__init_widget__()
 
     def __init_widget__(self):
@@ -76,8 +77,8 @@ class MainController(QMainWindow):
 
         self.ui.send_pBtn.clicked.connect(self.send_msg)
         ## 默认是带状态的click信号，参函数需要接收该bool参数，不带状态的按键是固定false，可以checked的会根据按键选中状态返回
-        # self.ui.conn_pBtn.clicked[()].connect(self.initMulticast)
-        self.ui.conn_pBtn.clicked.connect(self.initMulticast)
+        self.ui.conn_pBtn.clicked[()].connect(self.link_multicast)
+        # self.ui.conn_pBtn.clicked.connect(self.initMulticast)
         self.ui.action_add_file.triggered.connect(self.open_file_dialog)
         self.ui.f_action.triggered.connect(self.frame_config)
         self.ui.action_name_out.triggered.connect(self.parameters_out)
@@ -91,6 +92,8 @@ class MainController(QMainWindow):
         self.ui.add_pushButton.clicked.connect(self.add_blank_item)
         self.ui.minu_pushButton.clicked.connect(self.minus_item)
         self.ui.state_textBrowser.installEventFilter(self)
+
+        self.ui.send_pBtn.setEnabled(False)
 
 
     def cmd_out(self):
@@ -229,10 +232,10 @@ class MainController(QMainWindow):
         :param args:
         :return:
         """
-        if self.multicast is None:
-            if not self.initMulticast():
-                self.ui.state_textBrowser.append("Multicast not initialized, try to click the link button again")
-                return
+        # if self.multicast is None:
+        #     if not self.initMulticast():
+        #         self.ui.state_textBrowser.append("Multicast not initialized, try to click the link button again")
+        #         return
         byteArray: bytearray | None = self.get_byte_msg_to_send()
         if byteArray is None:
             self.ui.state_textBrowser.append("Frame Data is None")
@@ -264,11 +267,34 @@ class MainController(QMainWindow):
             self.ui.conn_pBtn.setDisabled(False)
 
     @catch_errors
+    def link_multicast(self):
+        if not self.linked_state:  # 未连接状态
+            if self.initMulticast():
+                self.ui.state_textBrowser.append("link success")
+                self.ui.group_ip_lineEdit.setEnabled(False)
+                self.ui.local_port_lineEdit.setEnabled(False)
+                self.ui.group_port_lineEdit.setEnabled(False)
+                self.ui.conn_pBtn.setText("断开")
+                self.linked_state = True
+                self.ui.send_pBtn.setEnabled(True)
+
+        else: # 连接状态
+            self.ui.group_ip_lineEdit.setEnabled(True)
+            self.ui.local_port_lineEdit.setEnabled(True)
+            self.ui.group_port_lineEdit.setEnabled(True)
+            self.ui.conn_pBtn.setText("连接")
+            self.linked_state = False
+            self.ui.send_pBtn.setEnabled(False)
+
+
+    @catch_errors
     def initMulticast(self, *args):
         """
         初始化组播工具, 点击链接按键执行，发送按键不会新建multicast
         :return:
         """
+        ## 更新发送数据配置
+        self.ini_config_dict = self.configUtil.read_ini_config()
         try:
             self.group_ip = self.ui.group_ip_lineEdit.text()
             self.bind_ip = self.ini_config_dict["bind_ip"]
@@ -289,8 +315,6 @@ class MainController(QMainWindow):
             self.multicast.setup_receive()
         ini_config_dict = {"ip": self.group_ip, "bind_ip": self.bind_ip,"local_port": self.bind_port, "host_port": self.group_port}
         self.configUtil.write_ini_config(ini_config_dict)
-        if len(args) > 0:
-            self.ui.state_textBrowser.append("link success")
         return True
 
     @catch_errors

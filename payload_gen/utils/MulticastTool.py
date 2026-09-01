@@ -16,7 +16,6 @@ class MulticastTool:
         self.receive_socket = None
         self.send_socket = None
         self.running = False
-        self.setup_send()
 
     # 设置组播接收
     def setup_receive(self):

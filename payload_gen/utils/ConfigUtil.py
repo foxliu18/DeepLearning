@@ -26,7 +26,7 @@ class ConfigUtil:
         if config.has_section("socket"):
             try:
                 ip = config.get('socket', 'ip')
-                bind_ip = config.get('socket', 'bind_ip')
+                bind_ip = config.get('frame', 'bind_ip')
                 local_port = config.getint('socket', 'local_port')
                 host_port = config.getint('socket', 'host_port')
             except  NoOptionError as e:
@@ -47,6 +47,7 @@ class ConfigUtil:
         count_type = ""
         count_value = ""
         time_interval = ""
+        bind_ip = ""
         if config.has_section("frame"):
             try:
                 frame_header = config.get('frame', 'frame_header')
@@ -55,13 +56,14 @@ class ConfigUtil:
                 count_type = config.get('frame', 'count_type')
                 count_value = config.get('frame', 'count_value')
                 time_interval = config.get('frame', 'time_interval')
+                bind_ip = config.get('frame', 'bind_ip')
             except NoOptionError as e:
                 print(f"读取配置缺失{e}")
 
 
             frame_config_dict = {'frame_header': frame_header, 'sender_info': sender_info,
                                  'rec_info': rec_info,  'count_type': count_type, 'count_value':count_value,
-                                 'time_interval': time_interval}
+                                 'time_interval': time_interval, 'bind_ip': bind_ip}
             frame_config_dict = self.clean_null_dict(frame_config_dict)
             return frame_config_dict
         else:
@@ -101,7 +103,7 @@ class ConfigUtil:
             config.add_section("socket")
         config['socket'] = {
             'ip': ini_config_dict["ip"],
-            'bind_ip': ini_config_dict["bind_ip"],
+            # 'bind_ip': ini_config_dict["bind_ip"],
             'local_port': ini_config_dict["local_port"],
             'host_port': ini_config_dict["host_port"]
         }
@@ -123,7 +125,8 @@ class ConfigUtil:
             'rec_info': frame_config_dict["rec_info"],
             'count_type': frame_config_dict["count_type"],
             'count_value': frame_config_dict["count_value"],
-            'time_interval': frame_config_dict["time_interval"]
+            'time_interval': frame_config_dict["time_interval"],
+            'bind_ip': frame_config_dict["bind_ip"]
         }
 
         with open(self.ini_config, 'w') as configfile:
