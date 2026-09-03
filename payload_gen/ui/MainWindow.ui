@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1117</width>
-    <height>780</height>
+    <width>868</width>
+    <height>774</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -34,13 +34,13 @@
            <widget class="QLabel" name="group_ip_label">
             <property name="minimumSize">
              <size>
-              <width>91</width>
+              <width>70</width>
               <height>0</height>
              </size>
             </property>
             <property name="maximumSize">
              <size>
-              <width>80</width>
+              <width>70</width>
               <height>16777215</height>
              </size>
             </property>
@@ -55,7 +55,7 @@
              <string>组播地址</string>
             </property>
             <property name="alignment">
-             <set>Qt::AlignmentFlag::AlignCenter</set>
+             <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
             </property>
            </widget>
           </item>
@@ -88,13 +88,13 @@
            <widget class="QLabel" name="group_port_label">
             <property name="minimumSize">
              <size>
-              <width>91</width>
+              <width>70</width>
               <height>31</height>
              </size>
             </property>
             <property name="maximumSize">
              <size>
-              <width>91</width>
+              <width>70</width>
               <height>31</height>
              </size>
             </property>
@@ -109,7 +109,7 @@
              <string>组播端口</string>
             </property>
             <property name="alignment">
-             <set>Qt::AlignmentFlag::AlignCenter</set>
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
             </property>
            </widget>
           </item>
@@ -139,13 +139,13 @@
            <widget class="QLabel" name="local_port_label">
             <property name="minimumSize">
              <size>
-              <width>91</width>
+              <width>7</width>
               <height>31</height>
              </size>
             </property>
             <property name="maximumSize">
              <size>
-              <width>91</width>
+              <width>70</width>
               <height>31</height>
              </size>
             </property>
@@ -160,7 +160,7 @@
              <string>本地端口</string>
             </property>
             <property name="alignment">
-             <set>Qt::AlignmentFlag::AlignCenter</set>
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
             </property>
            </widget>
           </item>
@@ -352,18 +352,21 @@
            <widget class="QLabel" name="label_6">
             <property name="minimumSize">
              <size>
-              <width>100</width>
+              <width>80</width>
               <height>31</height>
              </size>
             </property>
             <property name="maximumSize">
              <size>
-              <width>100</width>
+              <width>80</width>
               <height>16777215</height>
              </size>
             </property>
             <property name="text">
              <string>msg size</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
             </property>
            </widget>
           </item>
@@ -499,7 +502,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1117</width>
+     <width>868</width>
      <height>33</height>
     </rect>
    </property>

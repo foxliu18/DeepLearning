@@ -26,7 +26,7 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(1117, 780)
+        MainWindow.resize(868, 774)
         self.action_add_file = QAction(MainWindow)
         self.action_add_file.setObjectName(u"action_add_file")
         font = QFont()
@@ -63,14 +63,14 @@ class Ui_MainWindow(object):
         self.horizontalLayout.setObjectName(u"horizontalLayout")
         self.group_ip_label = QLabel(self.page)
         self.group_ip_label.setObjectName(u"group_ip_label")
-        self.group_ip_label.setMinimumSize(QSize(91, 0))
-        self.group_ip_label.setMaximumSize(QSize(80, 16777215))
+        self.group_ip_label.setMinimumSize(QSize(70, 0))
+        self.group_ip_label.setMaximumSize(QSize(70, 16777215))
         font2 = QFont()
         font2.setFamilies([u"\u5fae\u8f6f\u96c5\u9ed1"])
         font2.setPointSize(12)
         font2.setItalic(False)
         self.group_ip_label.setFont(font2)
-        self.group_ip_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.group_ip_label.setAlignment(Qt.AlignmentFlag.AlignLeading|Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter)
 
         self.horizontalLayout.addWidget(self.group_ip_label)
 
@@ -87,10 +87,10 @@ class Ui_MainWindow(object):
 
         self.group_port_label = QLabel(self.page)
         self.group_port_label.setObjectName(u"group_port_label")
-        self.group_port_label.setMinimumSize(QSize(91, 31))
-        self.group_port_label.setMaximumSize(QSize(91, 31))
+        self.group_port_label.setMinimumSize(QSize(70, 31))
+        self.group_port_label.setMaximumSize(QSize(70, 31))
         self.group_port_label.setFont(font2)
-        self.group_port_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.group_port_label.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
 
         self.horizontalLayout.addWidget(self.group_port_label)
 
@@ -104,10 +104,10 @@ class Ui_MainWindow(object):
 
         self.local_port_label = QLabel(self.page)
         self.local_port_label.setObjectName(u"local_port_label")
-        self.local_port_label.setMinimumSize(QSize(91, 31))
-        self.local_port_label.setMaximumSize(QSize(91, 31))
+        self.local_port_label.setMinimumSize(QSize(7, 31))
+        self.local_port_label.setMaximumSize(QSize(70, 31))
         self.local_port_label.setFont(font2)
-        self.local_port_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.local_port_label.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
 
         self.horizontalLayout.addWidget(self.local_port_label)
 
@@ -190,8 +190,9 @@ class Ui_MainWindow(object):
 
         self.label_6 = QLabel(self.page)
         self.label_6.setObjectName(u"label_6")
-        self.label_6.setMinimumSize(QSize(100, 31))
-        self.label_6.setMaximumSize(QSize(100, 16777215))
+        self.label_6.setMinimumSize(QSize(80, 31))
+        self.label_6.setMaximumSize(QSize(80, 16777215))
+        self.label_6.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
 
         self.horizontalLayout_2.addWidget(self.label_6)
 
@@ -257,7 +258,7 @@ class Ui_MainWindow(object):
         MainWindow.setCentralWidget(self.centralwidget)
         self.menuBar = QMenuBar(MainWindow)
         self.menuBar.setObjectName(u"menuBar")
-        self.menuBar.setGeometry(QRect(0, 0, 1117, 33))
+        self.menuBar.setGeometry(QRect(0, 0, 868, 33))
         font6 = QFont()
         font6.setPointSize(11)
         self.menuBar.setFont(font6)

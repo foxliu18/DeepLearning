@@ -59,7 +59,8 @@ class FrameConfigController(QDialog):
         self.ConfigUtil.write_ini_frame_config(frame_config_dict)
         super().accept()
 
-    def get_all_ipv4_addresses(self):
+    @staticmethod
+    def get_all_ipv4_addresses():
         """获取系统中所有活跃网卡的 IPv4 地址"""
         ip_list = []
         for interface, snics in psutil.net_if_addrs().items():
