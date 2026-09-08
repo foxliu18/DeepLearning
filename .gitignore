@@ -183,3 +183,6 @@ cython_debug/
 imageformats
 /payload_gen/nuitka-crash-report.xml
 /payload_gen/nuitka/**
+/AutoScript/wnd
+/AutoScript/*.txt
+/AutoScript/translation.xml
