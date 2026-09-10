@@ -54,7 +54,7 @@ def txt_to_xml(input_txt_path, output_xml_path):
 # ================= 使用配置 =================
 if __name__ == "__main__":
     # 输入的中英文对照 txt 路径
-    INPUT_TXT = "chinese_eng_strings.txt"
+    INPUT_TXT = "filter_ce_string.txt"
 
     # 输出的 xml 路径
     OUTPUT_XML = "translation.xml"
