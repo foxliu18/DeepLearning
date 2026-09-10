@@ -130,6 +130,6 @@ if __name__ == "__main__":
     IGNORE_FILE = r"input/name.txt"
 
     # 输出的 txt 文件路径
-    OUTPUT_FILE = r"filtered_chinese_strings.txt"
+    OUTPUT_FILE = r"input/filtered_chinese_strings.txt"
 
     process_cpp_chinese(TARGET_PATH, OUTPUT_FILE, IGNORE_FILE)

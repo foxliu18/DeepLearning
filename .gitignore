@@ -185,5 +185,5 @@ imageformats
 /payload_gen/nuitka/**
 /AutoScript/wnd
 /AutoScript/*.txt
-/AutoScript/translation.xml
+/AutoScript/input/translation.xml
 /AutoScript/input
