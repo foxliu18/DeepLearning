@@ -40,5 +40,5 @@ def parse_fault_xml(xml_file_path, excel_file_path):
 
 
 # --- 调用执行 ---
-# 假设你的文件名是 data.xml
+# 假设你的文件名是 data.txt
 parse_fault_xml('fault_list_fc.xml', '故障信息列表.xlsx')
