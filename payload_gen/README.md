@@ -1,18 +1,15 @@
 ```shell
 pyinstaller --add-data 'res/add.svg:res/img/'   -wF --hidden-import PyQt6.sip --name FrameGenTool  main.py
 pyinstaller  -wF --hidden-import PySide6.sip --paths='.' --collect-all PySide6 --name FrameGenTool  main.py
-python -m nuitka --standalone --onefile --output-filename=generator.exe --enable-plugin=pyside6 --include-package=chardet --nofollow-import-to=python-dateutil --show-anti-bloat-changes --windows-console-mode=disable --output-dir=nuitka main.py
+
+python -m nuitka --standalone --onefile --output-filename=generator.exe --enable-plugin=pyside6 --include-package=chardet --windows-console-mode=disable --output-dir=nuitka main.py
+
+
+nuitka --standalone --onefile --plugin-enable=pyside6 --include-package=chardet --windows-console-mode=disable  --output-dir=nuitka main.py
 ```
 
 ```shell
-nuitka --standalone --onefile \
-  --nofollow-import-to=pytest \
-  --nofollow-import-to=unittest \
-  --nofollow-import-to=IPython \
-  --nofollow-import-to=tkinter \
-  --nofollow-import-to=matplotlib \
-  --nofollow-import-to=setuptools \
-  main.py
+nuitka --standalone --onefile --nofollow-import-to=pytest   --nofollow-import-to=unittest   --nofollow-import-to=IPython   --nofollow-import-to=tkinter   --nofollow-import-to=matplotlib   --nofollow-import-to=setuptools   main.py
 
 --nofollow-import-to 排除不需要的模块
 ```

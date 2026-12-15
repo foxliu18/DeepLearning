@@ -360,12 +360,13 @@ class MainController(QMainWindow):
         try:
             ## 指令回报帧数据
             if self.checked_message is not None:
-                if self.checked_message.report == "true" and self.checked_message.data_list[0].type != "code":
-                   param = "report"
-                elif self.checked_message.report == "true" and self.checked_message.type == "command":
-                    param = "command"
+                if self.checked_message.report == "true" and self.checked_message.report_node is not None and self.checked_message.report_node != "":
+                   param = "report" ## 带回报结构
                 elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "code":
-                    param = "code"
+                   param = "code"  ## 开关指令
+                elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "data":
+                    param = "command" ## 开关
+
                 else:
                     param = self.checked_package.unpack
             else: ## 其他遥测数据
