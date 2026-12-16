@@ -8,6 +8,13 @@ python -m nuitka --standalone --zig --onefile --output-filename=generator.exe --
 nuitka --standalone --onefile --zig --plugin-enable=pyside6 --include-package=chardet --windows-console-mode=disable  --output-dir=nuitka --nofollow-import-to=python-dateutil --show-anti-bloat-changes  --output-filename=generator.exe main.py
 ```
 
+```
+python3 -m nuitka --standalone --macos-create-app --output-dir=nuitka --enable-plugin=pyside6 --include-package=chardet main.py
+
+python3 -m nuitka --standalone --onefile --output-filename=generator --output-dir=nuitka --enable-plugin=pyside6 --include-package=chardet main.py
+```
+
+
 ```shell
 nuitka --standalone --onefile --nofollow-import-to=pytest   --nofollow-import-to=unittest   --nofollow-import-to=IPython   --nofollow-import-to=tkinter   --nofollow-import-to=matplotlib   --nofollow-import-to=setuptools   main.py
 
