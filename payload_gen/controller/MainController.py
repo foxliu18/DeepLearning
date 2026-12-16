@@ -364,8 +364,10 @@ class MainController(QMainWindow):
                    param = "report" ## 带回报结构
                 elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "code":
                    param = "code"  ## 开关指令
+                elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "struct":
+                    param = "command"  ## 组合
                 elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "data":
-                    param = "command" ## 开关
+                    param = "command" ## 书局型开关
 
                 else:
                     param = self.checked_package.unpack
