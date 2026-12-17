@@ -2,10 +2,10 @@
 pyinstaller --add-data 'res/add.svg:res/img/'   -wF --hidden-import PyQt6.sip --name FrameGenTool  main.py
 pyinstaller  -wF --hidden-import PySide6.sip --paths='.' --collect-all PySide6 --name FrameGenTool  main.py
 
-python -m nuitka --standalone --zig --onefile --output-filename=generator.exe --enable-plugin=pyside6 --include-package=chardet --windows-console-mode=disable --nofollow-import-to=python-dateutil --show-anti-bloat-changes --output-dir=nuitka main.py
+python -m nuitka --standalone  --onefile --output-filename=generator.exe --enable-plugin=pyside6 --include-package=chardet --windows-console-mode=disable  --output-dir=nuitka main.py
 
 
-nuitka --standalone --onefile --zig --plugin-enable=pyside6 --include-package=chardet --windows-console-mode=disable  --output-dir=nuitka --nofollow-import-to=python-dateutil --show-anti-bloat-changes  --output-filename=generator.exe main.py
+nuitka --standalone --onefile  --plugin-enable=pyside6 --include-package=chardet --windows-console-mode=disable  --output-dir=nuitka --nofollow-import-to=python-dateutil --show-anti-bloat-changes  --output-filename=generator.exe main.py
 ```
 
 ```
