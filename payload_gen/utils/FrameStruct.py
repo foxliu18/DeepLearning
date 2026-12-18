@@ -118,7 +118,10 @@ def data_frame_construct(data_list, package_text, frame_size, msg_text, msg_id, 
             full_data_package[0] = 0xAA
             full_data_package[1] = 4
             full_data_package[2] = int(package_id, 0)
-            full_data_package[3] = int(msg_id, 0)
+            if msg_id == 0:
+                full_data_package[3] = 0x00
+            else:
+                full_data_package[3] = int(msg_id, 0)
             full_data_package[4] = 0
             full_data_package[5] = 0x00
     else:

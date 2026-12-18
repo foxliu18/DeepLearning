@@ -366,7 +366,7 @@ class MainController(QMainWindow):
                    param = "code"  ## 开关指令
                 elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "struct":
                     param = "command"  ## 组合
-                elif self.checked_message.report == "true" and self.checked_message.data_list[0].type == "data":
+                elif self.checked_message.report == "true":
                     param = "command" ## 书局型开关
 
                 else:
